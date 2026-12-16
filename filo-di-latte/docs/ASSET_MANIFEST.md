@@ -1,0 +1,26 @@
+# Manifesto de ativos
+
+Fonte única: `src/data/assets-manifest.json` (gerado por `scripts/build-manifest.mjs`). **37 ativos oficiais identificados, 0 baixados.**
+
+| Grupo | Qtde | IDs |
+|---|---|---|
+| Logo | 2 | `brand-logo` (`/logo.png`), `brand-logo-2` (`/logo2.png`) |
+| Fachada/ambiente | 1 | `store-interior` |
+| Hero | 1 | `hero-gelato-cherry` |
+| Grupos do cardápio | 6 | `grupo-*` |
+| Galeria | 24 | `galeria-*` |
+| Miniaturas de vídeo | 3 | `video-thumb-*` |
+
+Todos: `authorization = "Oficial aguardando autorização de utilização"`; `localPath/width/height/bytes/sha256 = null` até o download. `officialUrl` = origem + caminho original (validade do caminho direto **não verificada**).
+
+## Política de uso (`src/lib/assets.ts`)
+1. Existe arquivo local em `/media/*` → usa o local.
+2. Senão, só com `NEXT_PUBLIC_ASSET_MODE=official-remote` (demo interna) usa a URL oficial.
+3. Senão → placeholder identificado "Fotografia oficial" (nunca foto falsa, stock ou IA).
+
+## Como baixar (fora desta sandbox)
+```bash
+npm run assets:fetch -- --dry-run
+npm run assets:fetch
+```
+`public/media/` está no `.gitignore` de propósito. O script preenche bytes/sha256/dimensões e **não** altera `authorization`.

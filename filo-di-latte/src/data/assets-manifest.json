@@ -1,0 +1,1064 @@
+{
+  "generatedAt": "2026-12-16",
+  "origin": "https://www.gelateriafilodilatte.com.br",
+  "count": 37,
+  "assets": [
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "png",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "nav",
+        "hero",
+        "cardapio",
+        "footer"
+      ],
+      "effects": [
+        "M15"
+      ],
+      "id": "brand-logo",
+      "name": "Logotipo (logo.png)",
+      "type": "logo",
+      "originalPath": "/logo.png",
+      "product": null,
+      "alt": "Logotipo da Filo di Latte",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/logo.png"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "png",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "footer"
+      ],
+      "effects": [],
+      "id": "brand-logo-2",
+      "name": "Logotipo alternativo (logo2.png)",
+      "type": "logo",
+      "originalPath": "/logo2.png",
+      "product": null,
+      "alt": "Logotipo da Filo di Latte (versão alternativa)",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/logo2.png"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "essencia",
+        "visite-nos"
+      ],
+      "effects": [
+        "M04",
+        "M13"
+      ],
+      "id": "store-interior",
+      "name": "Interior da loja (store-bg.webp)",
+      "type": "ambiente",
+      "originalPath": "/store-bg.webp",
+      "product": null,
+      "alt": "Interior da Filo di Latte",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/store-bg.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "png",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "hero"
+      ],
+      "effects": [
+        "M03",
+        "M04"
+      ],
+      "id": "hero-gelato-cherry",
+      "name": "Gelato com cerejas (gelato-cherry.png)",
+      "type": "produto",
+      "originalPath": "/gelato-cherry.png",
+      "product": null,
+      "alt": "Gelato Filo di Latte com cerejas frescas",
+      "note": "Produto não identificado no cardápio — usar apenas como imagem de abertura do site original; confirmar sabor.",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gelato-cherry.png"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "universo",
+        "cardapio"
+      ],
+      "effects": [
+        "M10",
+        "M11",
+        "M13"
+      ],
+      "id": "grupo-bebidas-especiais",
+      "name": "Bebidas Especiais",
+      "type": "grupo-cardapio",
+      "originalPath": "/products/Bebidas Especiais.Criações Únicas e Maravilhosas da Casa.webp",
+      "product": null,
+      "alt": "Bebidas Especiais",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/products/Bebidas%20Especiais.Cria%C3%A7%C3%B5es%20%C3%9Anicas%20e%20Maravilhosas%20da%20Casa.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "universo",
+        "cardapio"
+      ],
+      "effects": [
+        "M10",
+        "M11",
+        "M13"
+      ],
+      "id": "grupo-bebidas-quentes-geladas",
+      "name": "Bebidas Quentes e Geladas",
+      "type": "grupo-cardapio",
+      "originalPath": "/products/Bebidas Quentes e Geladas.Opções de Cafés e Chocolates Quentinhos.webp",
+      "product": null,
+      "alt": "Bebidas Quentes e Geladas",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/products/Bebidas%20Quentes%20e%20Geladas.Op%C3%A7%C3%B5es%20de%20Caf%C3%A9s%20e%20Chocolates%20Quentinhos.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "universo",
+        "cardapio"
+      ],
+      "effects": [
+        "M10",
+        "M11",
+        "M13"
+      ],
+      "id": "grupo-bebidas-refrescantes",
+      "name": "Bebidas Refrescantes",
+      "type": "grupo-cardapio",
+      "originalPath": "/products/Bebidas Refrescantes.Sucos, Sodas e Drinks Gelados para o Verão.webp",
+      "product": null,
+      "alt": "Bebidas Refrescantes",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/products/Bebidas%20Refrescantes.Sucos,%20Sodas%20e%20Drinks%20Gelados%20para%20o%20Ver%C3%A3o.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "universo",
+        "cardapio"
+      ],
+      "effects": [
+        "M10",
+        "M11",
+        "M13"
+      ],
+      "id": "grupo-cascoes-cestinhas",
+      "name": "Cascão e Cestinhas Artigianale",
+      "type": "grupo-cardapio",
+      "originalPath": "/products/Cascão e Cestinhas Artigianalle.Gelatos com Cascão Artesanais e Crocantes.webp",
+      "product": null,
+      "alt": "Cascão e Cestinhas Artigianale",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/products/Casc%C3%A3o%20e%20Cestinhas%20Artigianalle.Gelatos%20com%20Casc%C3%A3o%20Artesanais%20e%20Crocantes.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "universo",
+        "cardapio"
+      ],
+      "effects": [
+        "M10",
+        "M11",
+        "M13"
+      ],
+      "id": "grupo-casquinha-cafe",
+      "name": "Casquinha com Café",
+      "type": "grupo-cardapio",
+      "originalPath": "/products/Casquinha com Café.O Gelato Perfeito e um Espresso Italiano.webp",
+      "product": null,
+      "alt": "Casquinha com Café",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/products/Casquinha%20com%20Caf%C3%A9.O%20Gelato%20Perfeito%20e%20um%20Espresso%20Italiano.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "universo",
+        "cardapio"
+      ],
+      "effects": [
+        "M10",
+        "M11",
+        "M13"
+      ],
+      "id": "grupo-ciabatas-croissants-focaccias",
+      "name": "Ciabatas, Croissants e Focaccias",
+      "type": "grupo-cardapio",
+      "originalPath": "/products/Ciabatas, Croissants e Focaccias.Sandwiches maravilhosos.webp",
+      "product": null,
+      "alt": "Ciabatas, Croissants e Focaccias",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/products/Ciabatas,%20Croissants%20e%20Focaccias.Sandwiches%20maravilhosos.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-atendimento",
+      "name": "Atendimento na Filo di Latte",
+      "type": "ambiente",
+      "originalPath": "/gallery/Atendimento FIlo di Latte.webp",
+      "product": null,
+      "alt": "Atendimento na Filo di Latte",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Atendimento%20FIlo%20di%20Latte.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-atendimento-especial",
+      "name": "Atendimento especial na Filo di Latte",
+      "type": "ambiente",
+      "originalPath": "/gallery/Atendimento especial Filo di Latte.webp",
+      "product": null,
+      "alt": "Atendimento especial na Filo di Latte",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Atendimento%20especial%20Filo%20di%20Latte.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-balcao",
+      "name": "Balcão de atendimento da Filo di Latte",
+      "type": "ambiente",
+      "originalPath": "/gallery/Balcão de atendimento da Filo di Latte.webp",
+      "product": null,
+      "alt": "Balcão de atendimento da Filo di Latte",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Balc%C3%A3o%20de%20atendimento%20da%20Filo%20di%20Latte.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience",
+        "cardapio"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-bebida-pistache-chocolate-branco-a",
+      "name": "Bebida de pistache com chocolate branco",
+      "type": "bebida",
+      "originalPath": "/gallery/Bebida de pistache com chocolante branco.webp",
+      "product": "bebida-pistache-chocolate-branco",
+      "alt": "Bebida de pistache com chocolate branco",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Bebida%20de%20pistache%20com%20chocolante%20branco.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience",
+        "cardapio"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-bebida-pistache-chocolate-branco-b",
+      "name": "Bebida de pistache com chocolate branco",
+      "type": "bebida",
+      "originalPath": "/gallery/Bebida de pistache com chocolate branco - delicioso.webp",
+      "product": "bebida-pistache-chocolate-branco",
+      "alt": "Bebida de pistache com chocolate branco",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Bebida%20de%20pistache%20com%20chocolate%20branco%20-%20delicioso.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience",
+        "cardapio"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-bebida-pistache-chocolate-branco-c",
+      "name": "Bebida de pistache com chocolate branco",
+      "type": "bebida",
+      "originalPath": "/gallery/Bebida deliciosa de pistache com chocolate branco.webp",
+      "product": "bebida-pistache-chocolate-branco",
+      "alt": "Bebida de pistache com chocolate branco",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Bebida%20deliciosa%20de%20pistache%20com%20chocolate%20branco.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience",
+        "cardapio"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-bebida-pistache-chocolate",
+      "name": "Bebida de pistache com chocolate",
+      "type": "bebida",
+      "originalPath": "/gallery/Bebida deliciosa de pistache com chocolate.webp",
+      "product": "bebida-pistache-chocolate",
+      "alt": "Bebida de pistache com chocolate",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Bebida%20deliciosa%20de%20pistache%20com%20chocolate.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience",
+        "cardapio"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-bebida-iogurte-frutas-vermelhas",
+      "name": "Bebida de iogurte com frutas vermelhas e café com Kinder Bueno",
+      "type": "bebida",
+      "originalPath": "/gallery/Bebida deliciosa de Iogurte com frutas vermelhas e café com kinder bueno.webp",
+      "product": "bebida-iogurte-frutas-vermelhas",
+      "alt": "Bebida de iogurte com frutas vermelhas e café com Kinder Bueno",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Bebida%20deliciosa%20de%20Iogurte%20com%20frutas%20vermelhas%20e%20caf%C3%A9%20com%20kinder%20bueno.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience",
+        "cardapio"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-cafe-mini-casquinha",
+      "name": "Café acompanhado de mini casquinha recheada",
+      "type": "cafe",
+      "originalPath": "/gallery/Café acompanhado de mini casquinha recheada.webp",
+      "product": "cafe-mini-casquinha",
+      "alt": "Café acompanhado de mini casquinha recheada",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Caf%C3%A9%20acompanhado%20de%20mini%20casquinha%20recheada.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience",
+        "cardapio"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-cafe-kinder-iogurte",
+      "name": "Café com Kinder Bueno e iogurte com frutas vermelhas",
+      "type": "cafe",
+      "originalPath": "/gallery/Café com kinder bueno e ogurte com Frutas Vermelhas.webp",
+      "product": "cafe-kinder-bueno",
+      "alt": "Café com Kinder Bueno e iogurte com frutas vermelhas",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Caf%C3%A9%20com%20kinder%20bueno%20e%20ogurte%20com%20Frutas%20Vermelhas.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience",
+        "cardapio"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-cafe-croissant-pistache-morango",
+      "name": "Café espresso e croissant com ganache de pistache e morango",
+      "type": "cafe",
+      "originalPath": "/gallery/Café expresso e croissant com ganache de pistache e morongo.webp",
+      "product": "croissant-ganache-pistache-morango",
+      "alt": "Café espresso e croissant com ganache de pistache e morango",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Caf%C3%A9%20expresso%20e%20croissant%20com%20ganache%20de%20pistache%20e%20morongo.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience",
+        "cardapio"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-cafe-croissant-morango-nutella",
+      "name": "Café espresso e croissant com morango e Nutella",
+      "type": "cafe",
+      "originalPath": "/gallery/Café expresso e croissant com morango e nutella.webp",
+      "product": "croissant-morango-nutella",
+      "alt": "Café espresso e croissant com morango e Nutella",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Caf%C3%A9%20expresso%20e%20croissant%20com%20morango%20e%20nutella.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience",
+        "cardapio"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-cafe-espresso-italiano",
+      "name": "Café espresso italiano",
+      "type": "cafe",
+      "originalPath": "/gallery/Café expresso italiano.webp",
+      "product": "espresso",
+      "alt": "Café espresso italiano",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Caf%C3%A9%20expresso%20italiano.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience",
+        "cardapio"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-cafe-espresso",
+      "name": "Café espresso",
+      "type": "cafe",
+      "originalPath": "/gallery/Café expresso.webp",
+      "product": "espresso",
+      "alt": "Café espresso",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Caf%C3%A9%20expresso.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience",
+        "cardapio"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-cascao-gelato-a",
+      "name": "Cascão Artigianale com gelato",
+      "type": "gelato",
+      "originalPath": "/gallery/Cascão Artigianale com gelato.webp",
+      "product": "cascao-artigianale",
+      "alt": "Cascão Artigianale com gelato",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Casc%C3%A3o%20Artigianale%20com%20gelato.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience",
+        "cardapio"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-cascao-nutella-morango",
+      "name": "Cascão Artigianale recheado de Nutella e gelato de morango",
+      "type": "gelato",
+      "originalPath": "/gallery/Cascão Artigianale recheado de nutella e gelato de morango.webp",
+      "product": "cascao-nutella-morango",
+      "alt": "Cascão Artigianale recheado de Nutella e gelato de morango",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Casc%C3%A3o%20Artigianale%20recheado%20de%20nutella%20e%20gelato%20de%20morango.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience",
+        "cardapio"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-cascao-ganache-pistache",
+      "name": "Cascão artesanal recheado com ganache de pistache",
+      "type": "gelato",
+      "originalPath": "/gallery/Cascão artesanal recheada com ganache de pistache.webp",
+      "product": "cascao-ganache-pistache",
+      "alt": "Cascão artesanal recheado com ganache de pistache",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Casc%C3%A3o%20artesanal%20recheada%20com%20ganache%20de%20pistache.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience",
+        "cardapio"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-cascao-gelato-b",
+      "name": "Cascão Artigianale com gelato",
+      "type": "gelato",
+      "originalPath": "/gallery/Cascão artigianale com gelato(1).webp",
+      "product": "cascao-artigianale",
+      "alt": "Cascão Artigianale com gelato",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Casc%C3%A3o%20artigianale%20com%20gelato(1).webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience",
+        "cardapio"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-cascao-gelato-morango",
+      "name": "Cascão Artigianale com gelato de morango",
+      "type": "gelato",
+      "originalPath": "/gallery/Cascão artigianali com gelato de morango.webp",
+      "product": "cascao-gelato-morango",
+      "alt": "Cascão Artigianale com gelato de morango",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Casc%C3%A3o%20artigianali%20com%20gelato%20de%20morango.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience",
+        "cardapio"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-cestinha",
+      "name": "Cestinha Artigianale",
+      "type": "gelato",
+      "originalPath": "/gallery/Cestinha Artigianale.webp",
+      "product": "cestinha-artigianale",
+      "alt": "Cestinha Artigianale",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Cestinha%20Artigianale.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience",
+        "cardapio"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-croissant-pistache-morango-especial",
+      "name": "Croissant especial com ganache de pistache e morango",
+      "type": "padaria",
+      "originalPath": "/gallery/Croissant  especial com ganache de pistache delicioso e morango.webp",
+      "product": "croissant-ganache-pistache-morango",
+      "alt": "Croissant especial com ganache de pistache e morango",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Croissant%20%20especial%20com%20ganache%20de%20pistache%20delicioso%20e%20morango.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience",
+        "cardapio"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-croissant-pistache-morango",
+      "name": "Croissant com ganache de pistache e morango",
+      "type": "padaria",
+      "originalPath": "/gallery/Croissant com ganache de pistache e morango.webp",
+      "product": "croissant-ganache-pistache-morango",
+      "alt": "Croissant com ganache de pistache e morango",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Croissant%20com%20ganache%20de%20pistache%20e%20morango.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience",
+        "cardapio"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-croissant-morango-nutella",
+      "name": "Croissant com morango e Nutella",
+      "type": "padaria",
+      "originalPath": "/gallery/Croissant com morango e nutella.webp",
+      "product": "croissant-morango-nutella",
+      "alt": "Croissant com morango e Nutella",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Croissant%20com%20morango%20e%20nutella.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience",
+        "cardapio"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-croissant-queijo-presunto-pesto",
+      "name": "Croissant de queijo, presunto e pesto de pistache",
+      "type": "padaria",
+      "originalPath": "/gallery/Croissant de queijo, presunto e pesto de pistache.webp",
+      "product": "croissant-queijo-presunto-pesto",
+      "alt": "Croissant de queijo, presunto e pesto de pistache",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Croissant%20de%20queijo,%20presunto%20e%20pesto%20de%20pistache.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience"
+      ],
+      "effects": [
+        "M10"
+      ],
+      "id": "video-thumb-cafe",
+      "name": "Miniatura do vídeo — O Café mais delicioso!",
+      "type": "video-thumb",
+      "originalPath": "/cafe-thumb.webp",
+      "product": null,
+      "alt": "O Café mais delicioso!",
+      "note": "Arquivo de vídeo não localizado no HTML renderizado (carregado sob interação). Pendente.",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/cafe-thumb.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience"
+      ],
+      "effects": [
+        "M10"
+      ],
+      "id": "video-thumb-gelateria",
+      "name": "Miniatura do vídeo — Filo Di Latte. Uma experiência incrível",
+      "type": "video-thumb",
+      "originalPath": "/gelateria-thumb.webp",
+      "product": null,
+      "alt": "Filo Di Latte. Uma experiência incrível",
+      "note": "Arquivo de vídeo não localizado no HTML renderizado (carregado sob interação). Pendente.",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gelateria-thumb.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Oficial aguardando autorização de utilização",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience"
+      ],
+      "effects": [
+        "M10"
+      ],
+      "id": "video-thumb-cascao",
+      "name": "Miniatura do vídeo — Sabores Especiais! Aproveite!",
+      "type": "video-thumb",
+      "originalPath": "/cascao-thumb.webp",
+      "product": null,
+      "alt": "Sabores Especiais! Aproveite!",
+      "note": "Arquivo de vídeo não localizado no HTML renderizado (carregado sob interação). Pendente.",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/cascao-thumb.webp"
+    }
+  ]
+}

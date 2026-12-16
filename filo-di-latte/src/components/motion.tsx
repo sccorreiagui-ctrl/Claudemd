@@ -1,0 +1,230 @@
+"use client";
+import Lenis from "lenis";
+import { type CSSProperties, type ElementType, type ReactNode, useEffect, useRef } from "react";
+import { isCoarsePointer, prefersReducedMotion, useVisibility } from "./hooks";
+
+/** Base: marca `data-in` (entrou) e `data-active` (visível agora). */
+export function InView({
+  as: Tag = "div",
+  className = "",
+  delay = 0,
+  children,
+  style,
+  ...rest
+}: {
+  as?: ElementType;
+  className?: string;
+  delay?: number;
+  children?: ReactNode;
+  style?: CSSProperties;
+  [k: string]: unknown;
+}) {
+  const ref = useRef<HTMLElement>(null);
+  const { seen, active } = useVisibility(ref);
+  return (
+    <Tag
+      ref={ref}
+      className={className}
+      data-in={seen}
+      data-active={active}
+      style={{ "--d": `${delay}ms`, ...style } as CSSProperties}
+      {...rest}
+    >
+      {children}
+    </Tag>
+  );
+}
+
+/** M05 Scroll Reveal */
+export function Reveal(props: Parameters<typeof InView>[0]) {
+  return <InView {...props} className={`reveal ${props.className ?? ""}`} />;
+}
+
+/** M10 Mask Reveal + M13 Cinematic Image Zoom aplicados a uma fotografia */
+export function MaskZoom({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
+  // O observador fica no invólucro: um alvo totalmente cortado por clip-path nunca é reportado como visível.
+  return (
+    <InView className={`maskwrap ${className}`} delay={delay}>
+      <div className="mask zoom">{children}</div>
+    </InView>
+  );
+}
+
+/** M06 Split Text Animation (por palavra, com máscara de linha) */
+export function SplitText({
+  text,
+  as: Tag = "span",
+  className = "",
+  base = 0,
+  eager = false,
+}: {
+  text: string;
+  as?: ElementType;
+  className?: string;
+  base?: number;
+  /** Acima da dobra: anima por CSS ao carregar, sem depender da hidratação (melhora o LCP). */
+  eager?: boolean;
+}) {
+  const ref = useRef<HTMLElement>(null);
+  const { seen } = useVisibility(ref, "0px");
+  const words = text.split(" ");
+  return (
+    <Tag ref={ref} className={`split ${eager ? "on-load" : ""} ${className}`} data-in={seen}>
+      <span className="sr">{text}</span>
+      {words.map((w, i) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: lista estática de palavras; a ordem nunca muda
+        <span className="w" aria-hidden="true" key={`${w}-${i}`}>
+          <span style={{ "--i": i + base } as CSSProperties}>{w}</span>
+          {i < words.length - 1 ? " " : ""}
+        </span>
+      ))}
+    </Tag>
+  );
+}
+
+/** M02 Magnetic: o filho se desloca levemente em direção ao ponteiro */
+export function Magnetic({ children, strength = 0.28 }: { children: ReactNode; strength?: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || prefersReducedMotion() || isCoarsePointer()) return;
+    const move = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - (r.left + r.width / 2)) * strength;
+      const y = (e.clientY - (r.top + r.height / 2)) * strength;
+      el.style.transform = `translate(${x}px, ${y}px)`;
+    };
+    const leave = () => {
+      el.style.transform = "";
+    };
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerleave", leave);
+    return () => {
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerleave", leave);
+    };
+  }, [strength]);
+  return (
+    <span ref={ref} style={{ display: "inline-block", transition: "transform .35s cubic-bezier(.22,1,.36,1)" }}>
+      {children}
+    </span>
+  );
+}
+
+/** M12 Tilt Card */
+export function Tilt({ children, className = "", max = 9 }: { children: ReactNode; className?: string; max?: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || prefersReducedMotion() || isCoarsePointer()) return;
+    const move = (e: PointerEvent) => {
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      el.style.transform = `rotateY(${px * max * 2}deg) rotateX(${-py * max * 2}deg)`;
+    };
+    const leave = () => {
+      el.style.transform = "";
+    };
+    el.addEventListener("pointermove", move);
+    el.addEventListener("pointerleave", leave);
+    return () => {
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerleave", leave);
+    };
+  }, [max]);
+  return (
+    <div ref={ref} className={`tilt ${className}`}>
+      {children}
+    </div>
+  );
+}
+
+/** M04 Multi-layer Parallax: cada camada usa `speed` (negativo sobe mais devagar). Só processa quando visível. */
+export function Parallax({ speed = 0.12, children, className = "", style }: { speed?: number; children: ReactNode; className?: string; style?: CSSProperties }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { active } = useVisibility(ref, "20% 0px 20% 0px");
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !active || prefersReducedMotion()) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const r = el.getBoundingClientRect();
+      const center = r.top + r.height / 2 - window.innerHeight / 2;
+      el.style.transform = `translate3d(0, ${(-center * speed).toFixed(1)}px, 0)`;
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [active, speed]);
+  return (
+    <div ref={ref} className={className} style={{ willChange: "transform", ...style }}>
+      {children}
+    </div>
+  );
+}
+
+/** M14 Rotating Circular Text — letras HTML em círculo (evita um único <text> SVG gigante como candidato a LCP). */
+export function RotatingText({ text, size, className = "" }: { text: string; size?: number; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { active } = useVisibility(ref, "0px");
+  const chars = [...`${text} · ${text} · `];
+  return (
+    <div
+      ref={ref}
+      role="img"
+      aria-label={text}
+      className={`ring-text ${className}`}
+      data-active={active}
+      style={{ ...(size ? { width: size, height: size } : {}), "--fs": `${(235 / chars.length).toFixed(2)}cqw` } as CSSProperties}
+    >
+      <div className="ring-spin" aria-hidden="true">
+        {chars.map((c, i) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: caracteres posicionados por índice; lista estática
+          <span key={i} style={{ "--a": `${(360 / chars.length) * i}deg` } as CSSProperties}>
+            {c === " " ? "\u00a0" : c}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** M08 Organic Liquid Transition: divisor cuja borda ondula/escorre ao entrar na viewport */
+export function LiquidDivider({ from = "var(--paper)", to = "var(--paper)", flip = false, className = "" }: { from?: string; to?: string; flip?: boolean; className?: string }) {
+  const ref = useRef<SVGSVGElement>(null);
+  const { seen } = useVisibility(ref, "0px");
+  const a = "M0,60 C180,10 330,110 520,70 C700,30 860,100 1040,60 C1200,28 1330,70 1440,40 L1440,120 L0,120 Z";
+  const b = "M0,80 C160,100 340,20 540,50 C720,80 880,20 1060,70 C1220,110 1340,40 1440,70 L1440,120 L0,120 Z";
+  return (
+    <svg ref={ref} className={`liquid ${className}`} viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" style={{ transform: flip ? "scaleY(-1)" : undefined, background: flip ? "transparent" : from, "--to": to } as CSSProperties}>
+      <path d={seen ? b : a} />
+    </svg>
+  );
+}
+
+/** M17 Smooth Scrolling (Lenis). Desligado com movimento reduzido. */
+export function SmoothScroll() {
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    const lenis = new Lenis({ duration: 1.1, smoothWheel: true, anchors: true });
+    let raf = 0;
+    const loop = (t: number) => {
+      lenis.raf(t);
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => {
+      cancelAnimationFrame(raf);
+      lenis.destroy();
+    };
+  }, []);
+  return null;
+}
