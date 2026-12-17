@@ -97,7 +97,7 @@ export default async function Home() {
               <RotatingText text="Gelatos · Cafés · Croissants" />
             </div>
             <Parallax speed={0.1} className="prod" style={{ position: "absolute", inset: "12%" }}>
-              <Photo src={hero.src} alt={hero.alt || "Gelato Filo di Latte"} label="Gelato da casa" priority />
+              <Photo src={hero.src} alt={hero.alt || "Gelato Filo di Latte"} label="Gelato da casa" priority sizes="(max-width: 900px) 80vw, 520px" />
             </Parallax>
           </InView>
         </div>
@@ -126,7 +126,7 @@ export default async function Home() {
                 <Tilt>
                   <a className="gcard" href={`/cardapio?grupo=${g.id}`}>
                     <MaskZoom>
-                      <Photo src={ph.src} alt={ph.alt || g.name} label={g.name} />
+                      <Photo src={ph.src} alt={ph.alt || g.name} label={g.name} sizes="(max-width: 760px) 70vw, 340px" />
                     </MaskZoom>
                     <span className="pill">{parentById(g.parent)?.name}</span>
                     <h3>{g.name}</h3>
@@ -170,7 +170,7 @@ export default async function Home() {
           <div className="parallax">
             <Parallax speed={0.07} style={{ position: "absolute", inset: 0 }}>
               <MaskZoom>
-                <Photo src={interior.src} alt={interior.alt || "Interior da Filo di Latte"} label="Interior da loja" />
+                <Photo src={interior.src} alt={interior.alt || "Interior da Filo di Latte"} label="Interior da loja" sizes="(max-width: 900px) 100vw, 50vw" />
               </MaskZoom>
             </Parallax>
           </div>
@@ -192,7 +192,7 @@ export default async function Home() {
                   <Tilt className="scard">
                     <div className="tilt-in">
                       <MaskZoom>
-                        <Photo src={ph.src} alt={ph.alt || p.name} label={p.name} />
+                        <Photo src={ph.src} alt={ph.alt || p.name} label={p.name} sizes="(max-width: 760px) 80vw, 320px" />
                       </MaskZoom>
                     </div>
                     <h3>{p.name}</h3>
@@ -205,9 +205,9 @@ export default async function Home() {
 
           <InView className="explode">
             <div className="stack" aria-hidden={ex.every((e) => !e.src) ? "true" : undefined}>
-              <div className="base"><Photo src={ex[0]?.src ?? null} alt={ex[0]?.alt ?? explode.name} label={explode.name} /></div>
-              <div className="l1 float" style={{ ["--t" as string]: "9s" }}><Photo src={ex[1]?.src ?? null} alt={ex[1]?.alt ?? explode.name} label="Outro ângulo" /></div>
-              <div className="l2 float" style={{ ["--t" as string]: "11s", ["--dl" as string]: "-4s" }}><Photo src={ex[2]?.src ?? null} alt={ex[2]?.alt ?? explode.name} label="Em composição" /></div>
+              <div className="base"><Photo src={ex[0]?.src ?? null} alt={ex[0]?.alt ?? explode.name} label={explode.name} sizes="(max-width: 900px) 70vw, 420px" /></div>
+              <div className="l1 float" style={{ ["--t" as string]: "9s" }}><Photo src={ex[1]?.src ?? null} alt={ex[1]?.alt ?? explode.name} label="Outro ângulo" sizes="(max-width: 900px) 35vw, 200px" /></div>
+              <div className="l2 float" style={{ ["--t" as string]: "11s", ["--dl" as string]: "-4s" }}><Photo src={ex[2]?.src ?? null} alt={ex[2]?.alt ?? explode.name} label="Em composição" sizes="(max-width: 900px) 35vw, 200px" /></div>
             </div>
             <div>
               <p className="eyebrow">Exploded view editorial</p>
@@ -233,7 +233,7 @@ export default async function Home() {
               const ph = photoOf(p.assetIds[0] ?? null);
               return (
                 <Reveal key={p.id} className="pcard" delay={(i % 3) * 90}>
-                  <Photo src={ph.src} alt={ph.alt || p.name} label={p.name} />
+                  <Photo src={ph.src} alt={ph.alt || p.name} label={p.name} sizes="(max-width: 760px) 90vw, (max-width: 1100px) 45vw, 360px" />
                   <div className="body">
                     <h3>{p.name}</h3>
                     <div className="meta">
@@ -266,7 +266,7 @@ export default async function Home() {
           <div className="videos">
             {videos.map((v) => (
               <Reveal key={v.id} className="vid">
-                <Photo src={v.src} alt={v.title} label={v.title} />
+                <Photo src={v.src} alt={v.title} label={v.title} sizes="(max-width: 760px) 90vw, 33vw" />
                 <h3>{v.title}</h3>
                 <a href={store.instagram.url} target="_blank" rel="noopener noreferrer" style={{ fontSize: ".85rem" }}>
                   Ver no Instagram oficial

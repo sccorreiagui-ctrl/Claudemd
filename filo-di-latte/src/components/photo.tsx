@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { store } from "@/data/store";
 
 /** Fotografia real (src resolvido no servidor) ou espaço claramente identificado — nunca uma imagem substituta falsa. */
@@ -7,23 +8,29 @@ export function Photo({
   label,
   className = "",
   priority = false,
+  sizes = "(max-width: 760px) 90vw, 400px",
 }: {
   src: string | null;
   alt: string;
   label?: string;
   className?: string;
   priority?: boolean;
+  /** Largura renderizada por breakpoint; define o srcset (evita baixar 1920px para um cartão de 340px). */
+  sizes?: string;
 }) {
   return (
     <div className={`photo ${className}`}>
       {src ? (
-        // biome-ignore lint/performance/noImgElement: fonte externa/local pré-otimizada; ver docs/ASSETS_PENDING.md
-        <img
+        // Arquivos locais passam pelo otimizador do Next (AVIF/WebP + srcset). URLs remotas (modo demo) ficam sem otimização.
+        <Image
           src={src}
           alt={alt}
-          loading={priority ? "eager" : "lazy"}
+          fill
+          sizes={sizes}
+          priority={priority}
           fetchPriority={priority ? "high" : "auto"}
-          decoding="async"
+          quality={72}
+          unoptimized={/^https?:/.test(src)}
         />
       ) : (
         <div className="slot" role="img" aria-label={`${alt} (fotografia oficial pendente)`}>
@@ -36,10 +43,26 @@ export function Photo({
 }
 
 /** Logotipo oficial quando disponível; caso contrário, assinatura tipográfica neutra e provisória (não é o logotipo). */
-export function Brand({ logoSrc, className = "" }: { logoSrc: string | null; className?: string }) {
+export function Brand({
+  logoSrc,
+  className = "",
+  priority = false,
+}: { logoSrc: string | null; className?: string; priority?: boolean }) {
   if (logoSrc) {
-    // biome-ignore lint/performance/noImgElement: logotipo oficial
-    return <img className={className} src={logoSrc} alt={`Logotipo da ${store.name}`} height={38} />;
+    // Logotipo 593×157 exibido a ~38px de altura: o otimizador entrega ~2× o tamanho real em vez do PNG de ~50 KB.
+    return (
+      <Image
+        className={className}
+        src={logoSrc}
+        alt={`Logotipo da ${store.name}`}
+        width={143}
+        height={38}
+        priority={priority}
+        quality={72}
+        unoptimized={/^https?:/.test(logoSrc)}
+        style={{ height: 38, width: "auto" }}
+      />
+    );
   }
   return (
     <span className={`wordmark ${className}`} title="Logotipo oficial pendente (docs/ASSETS_PENDING.md)">

@@ -22,7 +22,7 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
           <MaskZoom key={it.id} delay={(n % 4) * 90}>
             <button type="button" onClick={() => open(n)}>
               <span className="sr">Ampliar: </span>
-              <Photo src={it.src} alt={it.alt} />
+              <Photo src={it.src} alt={it.alt} sizes="(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 25vw" />
             </button>
           </MaskZoom>
         ))}
@@ -39,7 +39,7 @@ export function Gallery({ items }: { items: GalleryItem[] }) {
       >
         {cur && (
           <>
-            <Photo src={cur.src} alt={cur.alt} />
+            <Photo src={cur.src} alt={cur.alt} sizes="(max-width: 1000px) 92vw, 1000px" />
             <div className="bar">
               <span>{cur.alt}</span>
               <span style={{ display: "flex", gap: 8 }}>

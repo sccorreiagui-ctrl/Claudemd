@@ -59,7 +59,7 @@ export function FlavorExperience({ items }: { items: FlavorItem[] }) {
           <div className="layer bit float" style={{ top: "2%", left: "0%", ["--t" as string]: "8s" }} />
           <div className="layer bit float" style={{ bottom: "4%", right: "2%", width: "30%", ["--t" as string]: "10s", ["--dl" as string]: "-3s" }} />
           <Parallax speed={0.08} className="layer main" style={{ position: "absolute" }}>
-            <Photo key={cur.id} src={cur.src} alt={cur.alt} label={cur.name} />
+            <Photo key={cur.id} src={cur.src} alt={cur.alt} label={cur.name} sizes="(max-width: 900px) 90vw, 560px" />
           </Parallax>
         </div>
       </div>

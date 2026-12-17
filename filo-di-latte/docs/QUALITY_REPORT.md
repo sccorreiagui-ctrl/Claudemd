@@ -24,3 +24,22 @@ Orçamento inicial: ~249 KB transferidos na home (placeholders).
 
 ## Não verificado
 Safari/Firefox, dispositivos reais, WCAG 2.2 AA com leitor de tela real (só auditoria automática), mapa embed (bloqueado na sandbox).
+
+
+---
+
+## Atualização 2026-12-17 — otimização de imagens (fotos oficiais)
+
+**Mudança**: `Photo`/`Brand` passaram a usar `next/image` (AVIF/WebP + `srcset` por contexto via `sizes`), hero e primeiro cartão do cardápio com `fetchPriority="high"`, logo servido em ~2× do tamanho exibido, logo do rodapé em carregamento tardio e primeiros cartões do cardápio sem animação de entrada (que atrasava o LCP até a hidratação).
+
+**Método e limite importante**: a sandbox não alcança o site oficial, então as medições abaixo usaram imagens **sintéticas** com as mesmas dimensões e o mesmo peso em bytes dos originais baixados no build da Vercel (log do build: 37 arquivos). Servem para comparar antes/depois; **não** substituem a medição com as fotos reais. Lighthouse 12, mobile, build de produção local.
+
+| Cenário | Home | Cardápio |
+|---|---|---|
+| Antes (`<img>` com os originais): Perf / LCP simulado / transferido | 78 / 5,3 s / 892 KB | 75 / 7,2 s / 1516 KB |
+| Depois: Perf / LCP simulado / transferido | 95–98 / 2,2–2,8 s / 307 KB | 90–91 / 3,3–3,5 s / 454 KB |
+| Depois, throttling aplicado (devtools): Perf / LCP | 94 / 1,7 s | 94 / 1,9 s |
+
+- Acessibilidade 100 e boas práticas 100 mantidas; CLS ≤ 0,001.
+- **LCP simulado do cardápio (3,3–3,5 s) continua acima de 2,5 s**; com throttling aplicado ficou em 1,9 s. A home oscila em torno da meta no modo simulado (2,2–2,8 s entre execuções).
+- Ressalva: fotos reais comprimem diferente das sintéticas; repetir com a prévia da Vercel.

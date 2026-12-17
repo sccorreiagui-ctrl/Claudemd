@@ -142,7 +142,7 @@ export function MenuExplorer({ products, groups }: { products: MenuProduct[]; gr
       ) : (
         <div className="pgrid">
           {list.map((p, i) => (
-            <InView key={p.id} className="reveal pcard" delay={(i % 6) * 60} id={p.slug}>
+            <InView key={p.id} className={i < 2 ? "pcard" : "reveal pcard"} delay={(i % 6) * 60} id={p.slug}>
               <div className="acts">
                 <GlassButton
                   className="lg-icon"
@@ -156,7 +156,7 @@ export function MenuExplorer({ products, groups }: { products: MenuProduct[]; gr
                   ↗
                 </GlassButton>
               </div>
-              <Photo src={p.photos[0]?.src ?? null} alt={p.photos[0]?.alt ?? p.name} label={p.name} />
+              <Photo src={p.photos[0]?.src ?? null} alt={p.photos[0]?.alt ?? p.name} label={p.name} priority={i === 0} sizes="(max-width: 600px) 90vw, (max-width: 1100px) 45vw, 360px" />
               <div className="body">
                 <h2>{p.name}</h2>
                 <p style={{ fontSize: ".86rem", opacity: 0.8 }}>{p.description}</p>
@@ -182,7 +182,7 @@ export function MenuExplorer({ products, groups }: { products: MenuProduct[]; gr
       >
         {sel && (
           <>
-            <Photo src={sel.photos[0]?.src ?? null} alt={sel.photos[0]?.alt ?? sel.name} label={sel.name} />
+            <Photo src={sel.photos[0]?.src ?? null} alt={sel.photos[0]?.alt ?? sel.name} label={sel.name} sizes="(max-width: 760px) 100vw, 480px" />
             <div className="body">
               <p className="eyebrow">{sel.groupName}</p>
               <h2>{sel.name}</h2>

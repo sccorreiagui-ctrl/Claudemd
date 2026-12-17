@@ -32,7 +32,7 @@ export function SiteNav({ logoSrc }: { logoSrc: string | null }) {
           go("/", e);
         }}
       >
-        <Brand logoSrc={logoSrc} />
+        <Brand logoSrc={logoSrc} priority />
       </a>
       <nav aria-label="Principal">
         <ul>
