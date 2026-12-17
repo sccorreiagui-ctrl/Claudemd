@@ -9,6 +9,7 @@ export function Photo({
   className = "",
   priority = false,
   sizes = "(max-width: 760px) 90vw, 400px",
+  focus,
 }: {
   src: string | null;
   alt: string;
@@ -17,6 +18,8 @@ export function Photo({
   priority?: boolean;
   /** Largura renderizada por breakpoint; define o srcset (evita baixar 1920px para um cartão de 340px). */
   sizes?: string;
+  /** object-position do recorte (ex.: "50% 12%") para manter o assunto da foto visível. */
+  focus?: string;
 }) {
   return (
     <div className={`photo ${className}`}>
@@ -31,6 +34,7 @@ export function Photo({
           fetchPriority={priority ? "high" : "auto"}
           quality={72}
           unoptimized={/^https?:/.test(src)}
+          style={focus ? { objectPosition: focus } : undefined}
         />
       ) : (
         <div className="slot" role="img" aria-label={`${alt} (fotografia oficial pendente)`}>

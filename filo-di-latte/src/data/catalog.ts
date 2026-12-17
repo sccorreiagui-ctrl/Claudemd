@@ -17,6 +17,8 @@ export type Group = {
   /** "site" = apareceu na home oficial; "briefing" = listado pela CTG, ainda não observado nas páginas públicas. */
   evidence: "site" | "briefing";
   assetId: string | null;
+  /** object-position do recorte da foto do grupo em cartões (assunto da foto; vide docs/QUALITY_REPORT.md). */
+  photoFocus?: string;
   order: number;
 };
 
@@ -52,13 +54,13 @@ export const parents: Parent[] = [
 ];
 
 export const groups: Group[] = [
-  { id: "cascoes-cestinhas", parent: "gelatos", name: "Cascão e Cestinhas Artigianale", tagline: "Gelatos com cascão artesanais e crocantes", officialTagline: "Gelatos com Cascão Artesanais e Crocantes", evidence: "site", assetId: "grupo-cascoes-cestinhas", order: 1 },
-  { id: "casquinha-com-cafe", parent: "gelatos", name: "Casquinha com Café", tagline: "O gelato perfeito e um espresso italiano", officialTagline: "O Gelato Perfeito e um Espresso Italiano", evidence: "site", assetId: "grupo-casquinha-cafe", order: 2 },
+  { id: "cascoes-cestinhas", parent: "gelatos", name: "Cascão e Cestinhas Artigianale", tagline: "Gelatos com cascão artesanais e crocantes", officialTagline: "Gelatos com Cascão Artesanais e Crocantes", evidence: "site", assetId: "grupo-cascoes-cestinhas", photoFocus: "50% 12%", order: 1 },
+  { id: "casquinha-com-cafe", parent: "gelatos", name: "Casquinha com Café", tagline: "O gelato perfeito e um espresso italiano", officialTagline: "O Gelato Perfeito e um Espresso Italiano", evidence: "site", assetId: "grupo-casquinha-cafe", photoFocus: "50% 35%", order: 2 },
   { id: "gelatos-de-frutas", parent: "gelatos", name: "Gelatos de frutas", tagline: "Grupo informado pela CTG; aguardando confirmação no cardápio oficial", officialTagline: null, evidence: "briefing", assetId: null, order: 3 },
-  { id: "bebidas-especiais", parent: "cafeteria", name: "Bebidas Especiais", tagline: "Criações únicas e maravilhosas da casa", officialTagline: "Criações Únicas e Maravilhosas da Casa", evidence: "site", assetId: "grupo-bebidas-especiais", order: 4 },
-  { id: "bebidas-quentes-e-geladas", parent: "cafeteria", name: "Bebidas Quentes e Geladas", tagline: "Opções de cafés e chocolates quentinhos", officialTagline: "Opções de Cafés e Chocolates Quentinhos", evidence: "site", assetId: "grupo-bebidas-quentes-geladas", order: 5 },
-  { id: "bebidas-refrescantes", parent: "cafeteria", name: "Bebidas Refrescantes", tagline: "Sucos, sodas e drinks gelados para o verão", officialTagline: "Sucos, Sodas e Drinks Gelados para o Verão", evidence: "site", assetId: "grupo-bebidas-refrescantes", order: 6 },
-  { id: "ciabattas-croissants-focaccias", parent: "padaria", name: "Ciabattas, Croissants e Focaccias", tagline: "Sanduíches maravilhosos", officialTagline: "Sandwiches maravilhosos", evidence: "site", assetId: "grupo-ciabatas-croissants-focaccias", order: 7 },
+  { id: "bebidas-especiais", parent: "cafeteria", name: "Bebidas Especiais", tagline: "Criações únicas e maravilhosas da casa", officialTagline: "Criações Únicas e Maravilhosas da Casa", evidence: "site", assetId: "grupo-bebidas-especiais", photoFocus: "45% 40%", order: 4 },
+  { id: "bebidas-quentes-e-geladas", parent: "cafeteria", name: "Bebidas Quentes e Geladas", tagline: "Opções de cafés e chocolates quentinhos", officialTagline: "Opções de Cafés e Chocolates Quentinhos", evidence: "site", assetId: "grupo-bebidas-quentes-geladas", photoFocus: "50% 40%", order: 5 },
+  { id: "bebidas-refrescantes", parent: "cafeteria", name: "Bebidas Refrescantes", tagline: "Sucos, sodas e drinks gelados para o verão", officialTagline: "Sucos, Sodas e Drinks Gelados para o Verão", evidence: "site", assetId: "grupo-bebidas-refrescantes", photoFocus: "50% 38%", order: 6 },
+  { id: "ciabattas-croissants-focaccias", parent: "padaria", name: "Ciabattas, Croissants e Focaccias", tagline: "Sanduíches maravilhosos", officialTagline: "Sandwiches maravilhosos", evidence: "site", assetId: "grupo-ciabatas-croissants-focaccias", photoFocus: "58% 55%", order: 7 },
   { id: "croissants-salgados", parent: "padaria", name: "Croissants salgados", tagline: "Grupo informado pela CTG; aguardando confirmação no cardápio oficial", officialTagline: null, evidence: "briefing", assetId: null, order: 8 },
   { id: "croissants", parent: "padaria", name: "Croissants", tagline: "Croissants doces e combinações da casa", officialTagline: null, evidence: "briefing", assetId: null, order: 9 },
   { id: "edicao-kids", parent: "kids", name: "Edição Kids", tagline: "Grupo informado pela CTG; aguardando confirmação no cardápio oficial", officialTagline: null, evidence: "briefing", assetId: null, order: 10 },

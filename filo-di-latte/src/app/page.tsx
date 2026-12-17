@@ -126,7 +126,7 @@ export default async function Home() {
                 <Tilt>
                   <a className="gcard" href={`/cardapio?grupo=${g.id}`}>
                     <MaskZoom>
-                      <Photo src={ph.src} alt={ph.alt || g.name} label={g.name} sizes="(max-width: 760px) 70vw, 340px" />
+                      <Photo src={ph.src} alt={ph.alt || g.name} label={g.name} focus={g.photoFocus} sizes="(max-width: 760px) 70vw, 340px" />
                     </MaskZoom>
                     <span className="pill">{parentById(g.parent)?.name}</span>
                     <h3>{g.name}</h3>

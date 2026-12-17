@@ -17,7 +17,7 @@ export type MenuGroup = {
   count: number;
   evidence: "site" | "briefing";
   /** Foto oficial do grupo (ou null → bloco de cor, sem foto substituta). */
-  photo: { src: string | null; alt: string };
+  photo: { src: string | null; alt: string; focus?: string };
 };
 
 const FAV_KEY = "fdl:favoritos";
@@ -145,7 +145,7 @@ export function MenuExplorer({ products, groups }: { products: MenuProduct[]; gr
           {groups.map((g) => (
             <div key={g.id} className="gtile" data-on={group === g.id} data-empty={g.count === 0} data-photo={Boolean(g.photo.src)}>
               {g.photo.src ? (
-                <Photo src={g.photo.src} alt="" sizes="(max-width: 760px) 160px, 220px" />
+                <Photo src={g.photo.src} alt="" focus={g.photo.focus} sizes="(max-width: 760px) 160px, 220px" />
               ) : null}
               <span className="gname">{g.name}</span>
               <span className="gcount">{g.count === 0 ? "consulte a loja" : `${g.count} ${g.count === 1 ? "item" : "itens"}`}</span>
