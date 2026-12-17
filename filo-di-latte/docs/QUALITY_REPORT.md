@@ -43,3 +43,12 @@ Safari/Firefox, dispositivos reais, WCAG 2.2 AA com leitor de tela real (só aud
 - Acessibilidade 100 e boas práticas 100 mantidas; CLS ≤ 0,001.
 - **LCP simulado do cardápio (3,3–3,5 s) continua acima de 2,5 s**; com throttling aplicado ficou em 1,9 s. A home oscila em torno da meta no modo simulado (2,2–2,8 s entre execuções).
 - Ressalva: fotos reais comprimem diferente das sintéticas; repetir com a prévia da Vercel.
+
+
+## Atualização 2026-12-17 (2) — Vitrine de categorias no cardápio
+
+O menu fixo (barra de vidro com chips sobre as fotos) foi substituído por uma **vitrine de categorias**: cartões de foto (sem Liquid Glass) que filtram a lista, com a barra de busca/ordenação/favoritos estática acima. Nada fica fixo no cardápio. No celular a vitrine é um carrossel horizontal com scroll-snap (sem travar a rolagem).
+
+- Foto de cada cartão = imagem oficial do grupo; grupos sem foto oficial (Gelatos de frutas, Croissants salgados, Croissants, Edição Kids) usam bloco de cor, nunca foto substituta. Grupos sem itens confirmados ficam desabilitados com "consulte a loja".
+- `?grupo=` e o link direto por produto continuam funcionando; "Limpar categoria" remove o filtro.
+- Verificação: 30/30 interações (inclui: 11 cartões, nada `sticky`/`fixed`, sem vidro nos cartões). Lighthouse mobile do cardápio com fotos **sintéticas**: Perf 96, LCP simulado 2,6 s, com throttling aplicado 2,0 s, CLS 0,001, peso 513 KB. Contraste do texto sobre as **fotos reais** dos cartões não foi verificado (há gradiente escuro sob o texto).

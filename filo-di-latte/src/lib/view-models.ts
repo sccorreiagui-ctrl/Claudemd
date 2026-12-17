@@ -27,6 +27,7 @@ export function toMenuGroups(list: Product[]): MenuGroup[] {
     id: g.id,
     name: g.name,
     evidence: g.evidence,
+    photo: photoOf(g.assetId),
     count: list.filter((p) => p.groupId === g.id).length,
   }));
 }

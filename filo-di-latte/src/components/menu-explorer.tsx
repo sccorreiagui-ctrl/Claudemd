@@ -11,7 +11,14 @@ export type MenuProduct = Product & {
   groupOrder: number;
   photos: { src: string | null; alt: string }[];
 };
-export type MenuGroup = { id: string; name: string; count: number; evidence: "site" | "briefing" };
+export type MenuGroup = {
+  id: string;
+  name: string;
+  count: number;
+  evidence: "site" | "briefing";
+  /** Foto oficial do grupo (ou null → bloco de cor, sem foto substituta). */
+  photo: { src: string | null; alt: string };
+};
 
 const FAV_KEY = "fdl:favoritos";
 
@@ -86,6 +93,15 @@ export function MenuExplorer({ products, groups }: { products: MenuProduct[]; gr
     return sortProducts(filtered, sort, (id) => groupOrder.get(id) ?? 99);
   }, [products, q, group, sort, onlyFav, favs, groupOrder]);
 
+  const listTop = useRef<HTMLParagraphElement>(null);
+  const pickGroup = (id: string | null) => {
+    setGroup(id);
+    // leva o olhar à lista sem travar a rolagem; respeita movimento reduzido
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    requestAnimationFrame(() => listTop.current?.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" }));
+  };
+  const activeGroup = groups.find((g) => g.id === group) ?? null;
+
   const open = (p: MenuProduct) => {
     setSel(p);
     dlg.current?.showModal();
@@ -112,29 +128,56 @@ export function MenuExplorer({ products, groups }: { products: MenuProduct[]; gr
           <GlassButton aria-pressed={onlyFav} onClick={() => setOnlyFav((v) => !v)}>
             ♥ Favoritos{favs.length ? ` (${favs.length})` : ""}
           </GlassButton>
-          <fieldset className="chips">
-            <legend className="sr">Grupos do cardápio</legend>
-            <GlassButton aria-pressed={group === null} onClick={() => setGroup(null)}>
-              Todos
-            </GlassButton>
-            {groups.map((g) => (
-              <GlassButton
-                key={g.id}
-                aria-pressed={group === g.id}
-                disabled={g.count === 0}
-                title={g.count === 0 ? "Itens deste grupo ainda não confirmados — consulte a loja" : undefined}
-                onClick={() => setGroup(group === g.id ? null : g.id)}
-              >
-                {g.name}
-                {g.count === 0 ? " · consulte a loja" : ` · ${g.count}`}
-              </GlassButton>
-            ))}
-          </fieldset>
         </GlassBar>
       </div>
 
-      <p className="status" role="status" aria-live="polite">
+      {/* Vitrine de categorias: cartões de foto (sem vidro) que filtram a lista; nada fica fixo na tela. */}
+      <fieldset className="vitrine">
+        <legend className="sr">Categorias do cardápio</legend>
+        <div className="vitrine-track">
+          <div className="gtile all" data-on={group === null}>
+            <span className="gname">Todo o cardápio</span>
+            <span className="gcount">{products.length} itens</span>
+            <button type="button" className="ghit" aria-pressed={group === null} onClick={() => pickGroup(null)}>
+              <span className="sr">Mostrar todo o cardápio</span>
+            </button>
+          </div>
+          {groups.map((g) => (
+            <div key={g.id} className="gtile" data-on={group === g.id} data-empty={g.count === 0} data-photo={Boolean(g.photo.src)}>
+              {g.photo.src ? (
+                <Photo src={g.photo.src} alt="" sizes="(max-width: 760px) 160px, 220px" />
+              ) : null}
+              <span className="gname">{g.name}</span>
+              <span className="gcount">{g.count === 0 ? "consulte a loja" : `${g.count} ${g.count === 1 ? "item" : "itens"}`}</span>
+              <button
+                type="button"
+                className="ghit"
+                aria-pressed={group === g.id}
+                disabled={g.count === 0}
+                title={g.count === 0 ? "Itens deste grupo ainda não confirmados — consulte a loja" : undefined}
+                onClick={() => pickGroup(group === g.id ? null : g.id)}
+              >
+                <span className="sr">
+                  {g.name}
+                  {g.count === 0 ? " — itens ainda não confirmados, consulte a loja" : ""}
+                </span>
+              </button>
+            </div>
+          ))}
+        </div>
+      </fieldset>
+
+      <p ref={listTop} className="status" role="status" aria-live="polite">
+        {activeGroup ? `${activeGroup.name}: ` : ""}
         {list.length} {list.length === 1 ? "item" : "itens"} · valores ainda não confirmados — consulte a loja.
+        {group ? (
+          <>
+            {" "}
+            <button type="button" className="linkbtn" onClick={() => setGroup(null)}>
+              Limpar categoria
+            </button>
+          </>
+        ) : null}
       </p>
 
       {list.length === 0 ? (

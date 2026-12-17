@@ -273,14 +273,34 @@ p { margin: 0; }
 /* ===== Cardápio ===== */
 .menu-open { padding: calc(var(--nav-h) + 56px) 0 36px; background: radial-gradient(800px 420px at 85% 0%, #fff6e8, transparent 70%), var(--paper); }
 .menu-open h1 { font-size: clamp(3rem, 8vw, 6.6rem); }
-.mbar { position: sticky; top: calc(var(--nav-h) + 6px); z-index: 20; margin-top: 28px; }
+.mbar { margin-top: 28px; }
 .mbar .search { flex: 1 1 220px; min-width: 0; border: 0; background: rgba(255,255,255,0.55); border-radius: 999px; padding: 13px 18px; font: 600 0.95rem var(--sans); color: var(--ink); min-height: 48px; box-shadow: inset 0 1px 3px rgba(84,29,18,0.18); }
 .mbar .search::placeholder { color: rgba(84,29,18,0.6); }
 .mbar select { appearance: none; border: 0; background: rgba(255,255,255,0.55); border-radius: 999px; padding: 13px 18px; font: 700 0.85rem var(--sans); color: var(--ink); min-height: 48px; }
 fieldset { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
-.chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px; scrollbar-width: none; flex-basis: 100%; }
-.chips .lg { padding: 10px 16px; min-height: 42px; font-size: 0.82rem; white-space: nowrap; }
-.chips .lg[disabled] { opacity: 0.5; cursor: not-allowed; }
+/* Vitrine de categorias — cartões de foto (sem Liquid Glass), nada fixo */
+.vitrine { margin-top: 22px; }
+.vitrine-track { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 12px; }
+.gtile { position: relative; isolation: isolate; overflow: hidden; border-radius: 22px; min-height: 132px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; color: #fff; background: linear-gradient(150deg, #7a3b27, var(--espresso, #483426)); box-shadow: 0 18px 34px -26px rgba(84,29,18,0.6); transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease); }
+.gtile:hover { transform: translateY(-3px); }
+.gtile > .photo { position: absolute; inset: 0; z-index: -2; border-radius: 0; }
+.gtile[data-photo="true"]::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(30,12,8,0) 28%, rgba(30,12,8,0.78)); }
+.gtile.all { background: linear-gradient(150deg, var(--gold), #b8995c); color: var(--ink); }
+.gtile[data-photo="false"]:not(.all) { background: linear-gradient(150deg, var(--cappuccino), #cdb591); color: var(--ink); }
+.gtile[data-empty="true"] { opacity: 0.75; }
+.gname { font: 600 1.18rem/1.1 var(--serif); text-wrap: balance; }
+.gcount { font: 700 0.7rem/1.2 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.9; }
+.gtile[data-on="true"] { outline: 3px solid var(--gold); outline-offset: 2px; box-shadow: 0 22px 40px -22px rgba(84,29,18,0.75); }
+.gtile[data-on="true"] .gname::after { content: " ✓"; }
+.ghit { position: absolute; inset: 0; z-index: 3; border: 0; background: transparent; cursor: pointer; border-radius: inherit; }
+.ghit[disabled] { cursor: not-allowed; }
+.ghit:focus-visible { outline: 3px solid var(--ink); outline-offset: -5px; }
+.linkbtn { all: unset; cursor: pointer; text-decoration: underline; font-weight: 700; }
+.linkbtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .vitrine-track { display: flex; overflow-x: auto; scroll-snap-type: x proximity; gap: 10px; padding: 2px 2px 10px; scrollbar-width: none; }
+  .gtile { flex: 0 0 150px; min-height: 150px; scroll-snap-align: start; }
+}
 .status { margin: 22px 0 14px; font-size: 0.9rem; opacity: 0.8; }
 .empty { padding: 60px 0; text-align: center; opacity: 0.8; }
 .drawer { border: 0; border-radius: 26px; padding: 0; width: min(560px, 94vw); background: var(--bianco); color: var(--ink); }
