@@ -40,7 +40,7 @@ test("assets:fetch baixa, mede e registra hash/dimensÃµes sem tocar na autorizaÃ
     const g = m.assets.find((a: { id: string }) => a.id === "galeria-balcao");
     assert.equal(g.width, 640);
     assert.equal(g.height, 480);
-    assert.ok(m.assets.every((a: { authorization: string }) => /aguardando/i.test(a.authorization)));
+    assert.ok(m.assets.every((a: { authorization: string }) => /autoriza/i.test(a.authorization)));
   } finally {
     server.close();
     rmSync(tmp, { recursive: true, force: true });

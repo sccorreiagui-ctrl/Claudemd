@@ -2,7 +2,7 @@
 // Baixa os arquivos listados em src/data/assets-manifest.json para public/media/.
 // Uso:  npm run assets:fetch [-- --base=https://host --only=prefixo --dry-run]
 // Não contorna controles de acesso: apenas lê URLs públicas listadas no manifesto.
-// Não altera o campo "authorization": baixar não equivale a ter autorização de uso comercial.
+// Não altera o campo "authorization": baixar não equivale a ter autorização; ela vem da proprietária (ver docs/ASSETS_PENDING.md).
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { extname, join } from "node:path";
@@ -80,7 +80,7 @@ async function main() {
   if (!args["dry-run"]) {
     writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
     console.log(`\n${ok} baixados, ${failed} falhas. Manifesto atualizado.`);
-    console.log("Lembrete: autorização de uso comercial continua PENDENTE (ver docs/ASSETS_PENDING.md).");
+    console.log("Lembrete: arquive o comprovante da autorização da proprietária (ver docs/ASSETS_PENDING.md).");
   }
   if (failed) process.exitCode = 1;
 }

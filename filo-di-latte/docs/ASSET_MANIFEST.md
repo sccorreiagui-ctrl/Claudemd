@@ -1,6 +1,6 @@
 # Manifesto de ativos
 
-Fonte única: `src/data/assets-manifest.json` (gerado por `scripts/build-manifest.mjs`). **37 ativos oficiais identificados, 0 baixados.**
+Fonte única: `src/data/assets-manifest.json` (gerado por `scripts/build-manifest.mjs`). **37 ativos oficiais identificados. Os 24 caminhos da galeria foram confirmados em 2026-12-17 (`/gallery/<nome>.webp`, 1920×1280); os demais caminhos ainda não foram validados individualmente.**
 
 | Grupo | Qtde | IDs |
 |---|---|---|
@@ -11,7 +11,7 @@ Fonte única: `src/data/assets-manifest.json` (gerado por `scripts/build-manifes
 | Galeria | 24 | `galeria-*` |
 | Miniaturas de vídeo | 3 | `video-thumb-*` |
 
-Todos: `authorization = "Oficial aguardando autorização de utilização"`; `localPath/width/height/bytes/sha256 = null` até o download. `officialUrl` = origem + caminho original (validade do caminho direto **não verificada**).
+Todos: `authorization` registra a autorização da proprietária informada pela CTG em 2026-12-17 (comprovante a arquivar); `localPath/width/height/bytes/sha256 = null` até o download. `officialUrl` = origem + caminho original (validade do caminho direto **não verificada**).
 
 ## Política de uso (`src/lib/assets.ts`)
 1. Existe arquivo local em `/media/*` → usa o local.
@@ -23,4 +23,4 @@ Todos: `authorization = "Oficial aguardando autorização de utilização"`; `lo
 npm run assets:fetch -- --dry-run
 npm run assets:fetch
 ```
-`public/media/` está no `.gitignore` de propósito. O script preenche bytes/sha256/dimensões e **não** altera `authorization`.
+`public/media/` está no `.gitignore` de propósito: as fotos **não** entram no GitHub; a Vercel as baixa a cada build (`vercel.json`). O script preenche bytes/sha256/dimensões e **não** altera `authorization`.

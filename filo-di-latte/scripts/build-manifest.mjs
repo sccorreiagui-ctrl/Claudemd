@@ -48,7 +48,7 @@ const base = (o) => ({
   sourcePage: `${ORIGIN}/`,
   consultedAt: CONSULTED,
   authenticity: "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
-  authorization: "Oficial aguardando autorização de utilização",
+  authorization: "Autorização da proprietária informada pela CTG em 2026-12-17 — comprovante a arquivar (escopo: ativos publicados no site oficial)",
   localPath: null,
   width: null,
   height: null,

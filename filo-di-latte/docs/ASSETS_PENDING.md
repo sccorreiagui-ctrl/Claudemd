@@ -2,8 +2,8 @@
 
 | Item | Situação | Ação necessária |
 |---|---|---|
-| Download dos 37 ativos | Bloqueado: host `www.gelateriafilodilatte.com.br` não liberado na sandbox (o usuário negou a liberação) | Rodar `npm run assets:fetch` em máquina com acesso |
-| Autorização de uso comercial das fotos/logo | Pendente | Confirmação escrita do cliente; só então atualizar `authorization` |
+| Download dos 37 ativos | Sandbox de desenvolvimento não alcança o host oficial. **Em 2026-12-17** o download passou a ocorrer no build da Vercel (`vercel.json`: `npm run assets:fetch; npm run build`); falhas de download são toleradas e viram placeholder | Conferir no log do build quantos ativos baixaram |
+| Autorização de uso das fotos/logo | **Informada pela CTG em 2026-12-17** (autorização da proprietária); manifesto atualizado com essa anotação. Escopo assumido: ativos publicados no site oficial. **Não** cobre Instagram/Google/terceiros | Arquivar o comprovante (mensagem/e-mail) e confirmar o escopo, inclusive logo e uso comercial |
 | Logo oficial | Identificado, não integrado; wordmark neutro provisório | Baixar `/logo.png`, validar versão vetorial |
 | Fotos adicionais da galeria | Carregamento dinâmico ("Carregando mais fotos…") | Enumerar com navegador completo |
 | Vídeos (café, gelateria, cascão) | Só miniaturas | Obter fontes/autorização |
