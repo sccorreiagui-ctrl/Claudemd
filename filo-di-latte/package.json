@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
     "assets:manifest": "node scripts/build-manifest.mjs",
-    "assets:fetch": "node scripts/fetch-official-assets.mjs"
+    "assets:fetch": "node scripts/fetch-official-assets.mjs",
+    "seq:fetch": "node scripts/fetch-sequence.mjs"
   },
   "dependencies": {
     "@fontsource-variable/cormorant-garamond": "5.3.1",

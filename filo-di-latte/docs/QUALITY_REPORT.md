@@ -82,3 +82,9 @@ A CTG pediu que o gelato da tela inicial gire com a rolagem, mantendo a transiç
 - **Verificação (figura sintética com texto assimétrico no lugar da foto):** 16 pontos da rolagem; a componente m11 da matriz nunca ficou negativa (mínimo 0,009), ou seja, nunca espelhado; terminou em 720° de frente. 30/30 interações, movimento reduzido sem giro, quadros de 16,7 ms, Lighthouse da home Perf 95 / LCP 2,8 s / CLS 0,001.
 - **Limite:** é uma ilusão de giro de uma foto plana (coin spin), não uma rotação 3D real do gelato. Um giro real exige uma sequência 360° (turntable), vídeo ou modelo 3D do produto, fornecido ou autorizado pela proprietária; não foi inventado.
 
+### M19 — componente de sequência de frames 360° (2026-12-18)
+Preparado o `FrameSequence` (giro real do pote por fotografias, controlado pela rolagem), **desligado por padrão** até a casa fotografar o pote em turntable. Detalhes, roteiro de captura, comando de conversão e como habilitar: `docs/FRAME_SEQUENCE.md`.
+- Estado padrão (`enabled: false`): nenhuma mudança para o visitante; 30/30 interações; 0 requisições de quadros; 15 testes (inclui `frameIndex`/`frameUrl` e o script `seq:fetch`).
+- Testado com 36 quadros **sintéticos**: ativação após o load, crossfade, quadro certo por posição de rolagem, fallback com quadro ausente, nada baixado com movimento reduzido ou no celular; Lighthouse desktop Perf 100 / LCP 0,6 s.
+- Pendências: fotos reais 360° e autorização; hospedagem dos quadros (`SEQUENCE_BASE_URL` ou repositório privado); peso real (estimado 0,9–1,4 MB) e memória em aparelho real.
+

@@ -1,6 +1,6 @@
 "use client";
 import Lenis from "lenis";
-import { type CSSProperties, type ElementType, type ReactNode, useEffect, useRef } from "react";
+import { type CSSProperties, type ElementType, type ReactNode, createContext, useEffect, useMemo, useRef } from "react";
 import { isCoarsePointer, prefersReducedMotion, useVisibility } from "./hooks";
 
 /** Base: marca `data-in` (entrou) e `data-active` (visível agora). */
@@ -210,6 +210,10 @@ export function LiquidDivider({ from = "var(--paper)", to = "var(--paper)", flip
   );
 }
 
+/** Progresso do hero para quem precisa acompanhar a rolagem (ex.: sequência de quadros). `spin` = progresso do giro (0..1). */
+export type HeroProgressFn = (p: number, spin: number) => void;
+export const HeroProgressContext = createContext<{ subscribe: (fn: HeroProgressFn) => () => void } | null>(null);
+
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
@@ -222,6 +226,18 @@ const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 
  */
 export function HeroScrub({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
+  const listeners = useRef(new Set<HeroProgressFn>());
+  const progress = useMemo(
+    () => ({
+      subscribe: (fn: HeroProgressFn) => {
+        listeners.current.add(fn);
+        return () => {
+          listeners.current.delete(fn);
+        };
+      },
+    }),
+    [],
+  );
   useEffect(() => {
     const track = ref.current;
     if (!track || prefersReducedMotion()) return;
@@ -271,7 +287,8 @@ export function HeroScrub({ children }: { children: ReactNode }) {
       set("--el", lead.toFixed(4));
       // Giro do medalhão da foto no eixo vertical (2 voltas, como uma moeda de dois lados). Entre 90° e 270° o lado de trás
       // é espelhado de volta (`--flip`), então a foto e o logotipo nunca aparecem invertidos; termina de frente.
-      const ry = easeInOut(clamp01(p / 0.55)) * 720;
+      const spin = easeInOut(clamp01(p / 0.55));
+      const ry = spin * 720;
       const turn = ry % 360;
       set("--ry", ry.toFixed(1));
       set("--flip", turn > 90 && turn < 270 ? -1 : 1);
@@ -282,6 +299,7 @@ export function HeroScrub({ children }: { children: ReactNode }) {
       set("--cue", (1 - clamp01(p / 0.06)).toFixed(4));
       // Texto já invisível sai da ordem de tabulação e dos cliques.
       track.dataset.gone = pin && fo >= 1 ? "true" : "false";
+      for (const fn of listeners.current) fn(p, spin);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -308,9 +326,11 @@ export function HeroScrub({ children }: { children: ReactNode }) {
     };
   }, []);
   return (
-    <div ref={ref} className="hero-track">
-      {children}
-    </div>
+    <HeroProgressContext.Provider value={progress}>
+      <div ref={ref} className="hero-track">
+        {children}
+      </div>
+    </HeroProgressContext.Provider>
   );
 }
 

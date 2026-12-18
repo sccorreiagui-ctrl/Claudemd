@@ -13,3 +13,4 @@
 | Avaliações de clientes | Nenhuma autorizável/verificável | Cliente autoriza trechos do Google Maps |
 | Domínio definitivo e QR Code | Não definido | Definir URL; QR aponta para `?origem=qr` |
 | Banco remoto | Não provisionado | Aplicar `supabase/schema.sql` só com autorização |
+| Fotografias 360° do pote de gelato (turntable) | Não produzidas | Sessão de fotos pela casa; roteiro em `docs/FRAME_SEQUENCE.md`; componente pronto e desligado |

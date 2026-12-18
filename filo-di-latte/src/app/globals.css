@@ -183,6 +183,12 @@ p { margin: 0; }
   .hero-track[data-scrub="on"] .hero .stage { transform: translate3d(calc(var(--dx) * var(--e)), 0, 0) scale(calc(1 + var(--e) * var(--zs))); opacity: var(--so); will-change: transform, opacity; }
   .hero-track[data-scrub="on"] .hero .ring .ring-text { transform: rotate(calc(var(--p) * 420deg)); }
   .hero-track[data-scrub="on"] .hero .prod .photo { transform: perspective(1100px) rotateY(calc(var(--ry) * 1deg)) scaleX(var(--flip)); will-change: transform; }
+  /* Sequência 360° (FrameSequence): só aparece quando todos os quadros carregaram; aí substitui a foto estática e o giro de moeda. */
+  .hero .prod .seq { position: absolute; width: 100%; height: 100%; inset: 0; opacity: 0; transition: opacity 0.5s var(--ease); pointer-events: none; }
+  .hero .prod .seq-circle { border-radius: 50%; }
+  .hero .prod .seq-free { inset: -8%; width: 116%; height: 116%; }
+  .hero .prod .seq[data-ready="true"] { opacity: 1; }
+  .hero-track[data-seq="on"] .hero .prod .photo { transform: none; opacity: 0; transition: opacity 0.5s var(--ease); }
 }
 @supports (background: color-mix(in srgb, red 50%, blue)) {
   @media (prefers-reduced-motion: no-preference) {

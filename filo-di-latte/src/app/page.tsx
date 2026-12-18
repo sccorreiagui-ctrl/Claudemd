@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import { FlavorExperience } from "@/components/flavor-experience";
+import { FrameSequence } from "@/components/frame-sequence";
 import { Gallery } from "@/components/gallery";
 import { GlassLink } from "@/components/glass";
 import { HeroScrub, InView, LiquidDivider, MaskZoom, Parallax, Reveal, RotatingText, SplitText, Tilt } from "@/components/motion";
@@ -102,6 +103,7 @@ export default async function Home() {
             </div>
             <Parallax speed={0.1} className="prod" style={{ position: "absolute", inset: "12%" }}>
               <Photo src={hero.src} alt={hero.alt || "Gelato Filo di Latte"} label="Gelato da casa" priority sizes="(max-width: 900px) 80vw, 520px" />
+              <FrameSequence />
             </Parallax>
           </InView>
         </div>

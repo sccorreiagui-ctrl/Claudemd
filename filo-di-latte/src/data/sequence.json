@@ -1,0 +1,14 @@
+{
+  "id": "hero-turntable",
+  "enabled": false,
+  "count": 36,
+  "dir": "/media/seq/hero",
+  "pattern": "{n}.webp",
+  "pad": 3,
+  "width": 720,
+  "height": 720,
+  "turns": 1,
+  "shape": "free",
+  "alt": "Pote de gelato Filo di Latte girando 360°",
+  "authorization": "PENDENTE — fotografias 360° ainda não produzidas; só habilitar com autorização da proprietária para uso comercial deste material"
+}
