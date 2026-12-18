@@ -76,3 +76,9 @@ A pedido da CTG a animação do hero ficou mais intensa (desktop; o modo sem pin
 - Medição do centro do disco passou a usar geometria de layout (`offset*`), imune ao zoom/deslocamento (testado com resize no meio da animação).
 - Verificação (imagens sintéticas): 30/30 interações, movimento reduzido/âncora/reload ok, quadros 16,7 ms, Lighthouse da home Perf 95–96 / LCP 2,8–2,9 s / CLS 0,001 / TBT 60–90 ms (sem mudança frente à versão anterior). **Custo:** mais rolagem antes do conteúdo (≈2 telas); se parecer demais, reduzir a altura da trilha.
 
+### M19 — giro do gelato com a rolagem (2026-12-18)
+A CTG pediu que o gelato da tela inicial gire com a rolagem, mantendo a transição existente.
+- **Decisão técnica:** a foto oficial do hero é uma **foto lateral** (copo marrom com gelato rosa e cerejas, fundo desfocado), não uma vista de cima. Girar no plano da tela deixaria o copo deitado/invertido e o logotipo ilegível. O medalhão circular da foto gira então no **eixo vertical (rotateY)**, 720° entre 0% e 55% da trilha, como uma moeda de dois lados; entre 90° e 270° aplica-se `scaleX(-1)` para que o "verso" mostre a mesma foto sem espelhar. Termina de frente. No instante de borda aparece só o disco dourado.
+- **Verificação (figura sintética com texto assimétrico no lugar da foto):** 16 pontos da rolagem; a componente m11 da matriz nunca ficou negativa (mínimo 0,009), ou seja, nunca espelhado; terminou em 720° de frente. 30/30 interações, movimento reduzido sem giro, quadros de 16,7 ms, Lighthouse da home Perf 95 / LCP 2,8 s / CLS 0,001.
+- **Limite:** é uma ilusão de giro de uma foto plana (coin spin), não uma rotação 3D real do gelato. Um giro real exige uma sequência 360° (turntable), vídeo ou modelo 3D do produto, fornecido ou autorizado pela proprietária; não foi inventado.
+

@@ -218,7 +218,7 @@ const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 
  * - Desktop (≥861px, ≥700px de altura): hero fixado com `position: sticky` dentro de uma trilha alta (sem scroll-lock; a página rola livremente).
  * - Demais telas: sem pin; o disco se expande enquanto o hero rola para fora.
  * - `prefers-reduced-motion` e sem JS: tudo estático (o CSS só ativa o efeito em `no-preference`).
- * Anima só transform/opacity/clip-path. O hero é completo em scroll 0 (não depende desta animação).
+ * Anima só transform/opacity/clip-path; o medalhão da foto gira 720° em Y. O hero é completo em scroll 0 (não depende desta animação).
  */
 export function HeroScrub({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -269,6 +269,12 @@ export function HeroScrub({ children }: { children: ReactNode }) {
       set("--p", p.toFixed(4));
       set("--e", e.toFixed(4));
       set("--el", lead.toFixed(4));
+      // Giro do medalhão da foto no eixo vertical (2 voltas, como uma moeda de dois lados). Entre 90° e 270° o lado de trás
+      // é espelhado de volta (`--flip`), então a foto e o logotipo nunca aparecem invertidos; termina de frente.
+      const ry = easeInOut(clamp01(p / 0.55)) * 720;
+      const turn = ry % 360;
+      set("--ry", ry.toFixed(1));
+      set("--flip", turn > 90 && turn < 270 ? -1 : 1);
       set("--fo", fo.toFixed(4));
       set("--so", pin ? (1 - clamp01((p - 0.4) / 0.22)).toFixed(4) : 1);
       set("--cm", clamp01((p - 0.3) / 0.5).toFixed(4));

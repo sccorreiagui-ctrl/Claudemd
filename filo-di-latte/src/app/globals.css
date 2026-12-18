@@ -167,7 +167,7 @@ p { margin: 0; }
 
 /* ===== M19 Hero Scroll Expansion — o disco dourado se expande com a rolagem até virar o fundo da próxima seção =====
    Estático por padrão (sem JS e com prefers-reduced-motion). Só anima transform, opacity e clip-path. */
-.hero-track { --p: 0; --e: 0; --el: 0; --fo: 0; --so: 1; --cm: 0; --a2: 0; --cue: 1; --dx: 0px; --zs: 0.18; --cx: 75%; --cy: 50%; --r0: 0px; --rmax: 150vmax; }
+.hero-track { --ry: 0; --flip: 1; --p: 0; --e: 0; --el: 0; --fo: 0; --so: 1; --cm: 0; --a2: 0; --cue: 1; --dx: 0px; --zs: 0.18; --cx: 75%; --cy: 50%; --r0: 0px; --rmax: 150vmax; }
 .hero { position: relative; }
 .hero .wrap { position: relative; z-index: 1; }
 .hero-flood, .hero-act2, .scrollcue { display: none; }
@@ -182,6 +182,7 @@ p { margin: 0; }
   }
   .hero-track[data-scrub="on"] .hero .stage { transform: translate3d(calc(var(--dx) * var(--e)), 0, 0) scale(calc(1 + var(--e) * var(--zs))); opacity: var(--so); will-change: transform, opacity; }
   .hero-track[data-scrub="on"] .hero .ring .ring-text { transform: rotate(calc(var(--p) * 420deg)); }
+  .hero-track[data-scrub="on"] .hero .prod .photo { transform: perspective(1100px) rotateY(calc(var(--ry) * 1deg)) scaleX(var(--flip)); will-change: transform; }
 }
 @supports (background: color-mix(in srgb, red 50%, blue)) {
   @media (prefers-reduced-motion: no-preference) {
