@@ -1,4 +1,4 @@
-# Status dos efeitos M01–M18 (nomes conforme a especificação V2.0)
+# Status dos efeitos M01–M18 (nomes conforme a especificação V2.0) + M19 (extensão CTG)
 
 Verificação: build/typecheck/lint/9 testes unitários, 26 verificações de interação em Chromium (Playwright) e screenshots em 1440/1920/820/390/360. **Fotos reais ausentes** (ver ASSETS_PENDING): efeitos que dependem de foto foram validados apenas com placeholders — "implementado" aqui não significa "validado com fotografia oficial".
 
@@ -24,3 +24,4 @@ Verificação: build/typecheck/lint/9 testes unitários, 26 verificações de in
 | M18 | Cinematic Page Transition | ⚠️ | View Transitions API: só Chromium; demais navegadores navegam normalmente |
 
 `prefers-reduced-motion`: conteúdo visível e sem animação (testado).
+| M19 | Hero Scroll Expansion (extensão CTG, fora da especificação) | ✅ | Entrada conduzida pela rolagem: o disco dourado do hero se expande até virar o fundo da seção seguinte. Desktop ≥861×700: hero com `position: sticky` numa trilha de 230svh (sem scroll-lock). Telas menores: sem pin, o disco se expande enquanto o hero rola. Sem JS e com `prefers-reduced-motion`: hero estático. Só `transform`/`opacity`/`clip-path`. |

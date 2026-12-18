@@ -55,3 +55,14 @@ O menu fixo (barra de vidro com chips sobre as fotos) foi substituído por uma *
 
 ### Enquadramento das fotos de grupo (2026-12-17)
 Cada grupo tem `photoFocus` (object-position) em `src/data/catalog.ts`, aplicado nos cartões da vitrine e no carrossel da home: cascão `50% 12%` (foto 3:4, casquinha com gelato no topo), casquinha `50% 35%`, bebidas especiais `45% 40%`, bebidas quentes `50% 40%`, refrescantes `50% 38%`, ciabattas `58% 55%`. Os valores foram escolhidos a partir do recorte que o site oficial usa para as mesmas imagens (captura da home oficial) e do texto na base do cartão; **não foram conferidos pixel a pixel no render final com as fotos reais** (a sandbox não carrega as imagens). Ajustes finos são feitos só nesse campo.
+
+## Atualização 2026-12-18 — Entrada por rolagem (M19 Hero Scroll Expansion)
+
+Pedido: animação de entrada impactante e profissional, conduzida pela rolagem do mouse. Implementada como **M19** (extensão da CTG; não consta na especificação V2.0).
+
+- **Como funciona:** no desktop (≥861×700 px) o hero fica fixo por ~1,3 tela de rolagem (`position: sticky` numa trilha de 230svh, a página rola livremente, sem scroll-lock). O texto sai, o disco dourado se expande até preencher a tela e a cor converge para o `--paper` (o mesmo fundo do divisor líquido da seção seguinte); aparece a frase "A verdadeira essência da gelateria italiana" (trecho do texto oficial do hero). Ícone de mouse ("Role para descobrir"; "Deslize…" em tela de toque) some ao primeiro movimento. Em telas menores não há pin: o disco se expande enquanto o hero rola para fora.
+- **Fallbacks:** sem JS e com `prefers-reduced-motion` o hero é o mesmo de antes (estático); o CSS só ativa o efeito quando o JS marca `data-scrub="on"`, então não há trilha alta sem animação. Texto já invisível recebe `visibility: hidden` (sai da ordem de tabulação).
+- **Desempenho (imagens sintéticas, Lighthouse mobile simulado):** home antes Perf 94–95 / LCP 2,8–2,9 s / CLS 0,001 / TBT 70–90 ms; depois Perf 95 / LCP 2,8–2,9 s / CLS 0,001 / TBT 60 ms, 309 KB (+1 KB). Rolagem contínua em Chromium headless: quadros de 16,7 ms (p95 16,7 ms). O LCP não muda porque o hero continua completo em scroll 0 e não há opacidade 0 nem cortina.
+- **Verificação:** 30/30 interações; movimento reduzido (sem pin, sem inundação, sem ícone); âncora `/#visite-nos`; recarregar no meio da trilha restaura o estado certo; sem overflow horizontal em 1440, 1024 e 390 px.
+- **Não verificado:** render com a foto real do gelato; Safari/Firefox; aparelhos reais (inércia de toque); leitor de tela. Em telas desktop com menos de 700 px de altura (ex.: notebook com barras do navegador) o efeito cai para o modo sem pin.
+

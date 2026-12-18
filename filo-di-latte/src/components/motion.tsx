@@ -210,6 +210,95 @@ export function LiquidDivider({ from = "var(--paper)", to = "var(--paper)", flip
   );
 }
 
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+
+/**
+ * M19 Hero Scroll Expansion — a rolagem conduz a entrada: o disco dourado do hero se expande até virar o fundo da seção seguinte.
+ * - Desktop (≥861px, ≥700px de altura): hero fixado com `position: sticky` dentro de uma trilha alta (sem scroll-lock; a página rola livremente).
+ * - Demais telas: sem pin; o disco se expande enquanto o hero rola para fora.
+ * - `prefers-reduced-motion` e sem JS: tudo estático (o CSS só ativa o efeito em `no-preference`).
+ * Anima só transform/opacity/clip-path. O hero é completo em scroll 0 (não depende desta animação).
+ */
+export function HeroScrub({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const track = ref.current;
+    if (!track || prefersReducedMotion()) return;
+    const hero = track.querySelector<HTMLElement>(".hero");
+    const disc = track.querySelector<HTMLElement>(".hero .disc");
+    if (!hero || !disc) return;
+    const pinQuery = window.matchMedia("(min-width: 861px) and (min-height: 700px)");
+    let pin = pinQuery.matches;
+    let raf = 0;
+    const set = (k: string, v: number | string) => track.style.setProperty(k, String(v));
+
+    const measure = () => {
+      pin = pinQuery.matches;
+      const h = hero.getBoundingClientRect();
+      const d = disc.getBoundingClientRect();
+      const cx = d.left - h.left + d.width / 2;
+      const cy = d.top - h.top + d.height / 2;
+      const rmax = Math.hypot(Math.max(cx, h.width - cx), Math.max(cy, h.height - cy)) + 4;
+      set("--cx", `${cx.toFixed(1)}px`);
+      set("--cy", `${cy.toFixed(1)}px`);
+      set("--r0", `${Math.max(0, d.width / 2 - 2).toFixed(1)}px`);
+      set("--rmax", `${rmax.toFixed(1)}px`);
+    };
+
+    const update = () => {
+      raf = 0;
+      let p: number;
+      if (pin) {
+        const r = track.getBoundingClientRect();
+        p = clamp01(-r.top / Math.max(1, r.height - window.innerHeight));
+      } else {
+        const r = hero.getBoundingClientRect();
+        p = clamp01(-r.top / Math.max(1, r.height * 0.8));
+      }
+      const e = easeInOut(clamp01(p / 0.7));
+      const fo = pin ? clamp01((p - 0.04) / 0.26) : 0;
+      set("--p", p.toFixed(4));
+      set("--e", e.toFixed(4));
+      set("--fo", fo.toFixed(4));
+      set("--so", pin ? (1 - clamp01((p - 0.35) / 0.25)).toFixed(4) : 1);
+      set("--cm", clamp01((p - 0.3) / 0.5).toFixed(4));
+      set("--a2", pin ? clamp01((p - 0.62) / 0.2).toFixed(4) : 0);
+      set("--cue", (1 - clamp01(p / 0.06)).toFixed(4));
+      // Texto já invisível sai da ordem de tabulação e dos cliques.
+      track.dataset.gone = pin && fo >= 1 ? "true" : "false";
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    const onResize = () => {
+      measure();
+      onScroll();
+    };
+
+    measure();
+    update();
+    track.dataset.scrub = "on";
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize);
+    // Fontes e imagem do hero podem mudar o tamanho depois do primeiro quadro.
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(onResize) : null;
+    ro?.observe(hero);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+      ro?.disconnect();
+      if (raf) cancelAnimationFrame(raf);
+      delete track.dataset.scrub;
+    };
+  }, []);
+  return (
+    <div ref={ref} className="hero-track">
+      {children}
+    </div>
+  );
+}
+
 /** M17 Smooth Scrolling (Lenis). Desligado com movimento reduzido. */
 export function SmoothScroll() {
   useEffect(() => {

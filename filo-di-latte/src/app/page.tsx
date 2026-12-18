@@ -1,7 +1,7 @@
 import { FlavorExperience } from "@/components/flavor-experience";
 import { Gallery } from "@/components/gallery";
 import { GlassLink } from "@/components/glass";
-import { InView, LiquidDivider, MaskZoom, Parallax, Reveal, RotatingText, SplitText, Tilt } from "@/components/motion";
+import { HeroScrub, InView, LiquidDivider, MaskZoom, Parallax, Reveal, RotatingText, SplitText, Tilt } from "@/components/motion";
 import { Brand, Photo } from "@/components/photo";
 import { groupById, groups, parentById, products as staticProducts } from "@/data/catalog";
 import { addressLine, store } from "@/data/store";
@@ -69,8 +69,10 @@ export default async function Home() {
       {/* biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD estático, sem entrada de usuário; "<" escapado */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
-      {/* CENA 1 — Hero Experience */}
+      {/* CENA 1 — Hero Experience (M19: a rolagem expande o disco dourado até o fundo da próxima seção) */}
+      <HeroScrub>
       <section className="hero" id="hero" aria-labelledby="hero-h">
+        <div className="hero-flood" aria-hidden="true" />
         <div className="wrap grid">
           <div>
             <p className="eyebrow">Gelateria e cafeteria artesanal · Águas Claras, Brasília</p>
@@ -101,7 +103,17 @@ export default async function Home() {
             </Parallax>
           </InView>
         </div>
+        <p className="hero-act2" aria-hidden="true">
+          <span className="eyebrow">Brasília · Águas Claras</span>
+          <span className="act2-line">A verdadeira essência da gelateria italiana</span>
+        </p>
+        <div className="scrollcue" aria-hidden="true">
+          <span className="mouse"><i /></span>
+          <span className="cue-mouse">Role para descobrir</span>
+          <span className="cue-touch">Deslize para descobrir</span>
+        </div>
       </section>
+      </HeroScrub>
 
       {/* CENA 2 — Sensory Flavor Experience */}
       <FlavorExperience items={flavors} />
