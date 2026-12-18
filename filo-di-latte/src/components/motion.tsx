@@ -226,24 +226,31 @@ export function HeroScrub({ children }: { children: ReactNode }) {
     const track = ref.current;
     if (!track || prefersReducedMotion()) return;
     const hero = track.querySelector<HTMLElement>(".hero");
-    const disc = track.querySelector<HTMLElement>(".hero .disc");
-    if (!hero || !disc) return;
+    const stage = track.querySelector<HTMLElement>(".hero .stage");
+    if (!hero || !stage) return;
     const pinQuery = window.matchMedia("(min-width: 861px) and (min-height: 700px)");
     let pin = pinQuery.matches;
     let raf = 0;
     const set = (k: string, v: number | string) => track.style.setProperty(k, String(v));
 
+    // Medida por geometria de layout (offset*): ignora transform, então não é afetada pelo zoom/deslocamento do palco.
     const measure = () => {
       pin = pinQuery.matches;
-      const h = hero.getBoundingClientRect();
-      const d = disc.getBoundingClientRect();
-      const cx = d.left - h.left + d.width / 2;
-      const cy = d.top - h.top + d.height / 2;
-      const rmax = Math.hypot(Math.max(cx, h.width - cx), Math.max(cy, h.height - cy)) + 4;
+      let cx = stage.offsetWidth / 2;
+      let cy = stage.offsetHeight / 2;
+      for (let node: HTMLElement | null = stage; node && node !== hero; node = node.offsetParent as HTMLElement | null) {
+        cx += node.offsetLeft;
+        cy += node.offsetTop;
+      }
+      const w = hero.offsetWidth;
+      const h = hero.offsetHeight;
+      const rmax = Math.hypot(Math.max(cx, w - cx), Math.max(cy, h - cy)) + 4;
       set("--cx", `${cx.toFixed(1)}px`);
       set("--cy", `${cy.toFixed(1)}px`);
-      set("--r0", `${Math.max(0, d.width / 2 - 2).toFixed(1)}px`);
+      set("--r0", `${Math.max(0, stage.offsetWidth * 0.43 - 2).toFixed(1)}px`); // disco = inset 7% do palco
       set("--rmax", `${rmax.toFixed(1)}px`);
+      // No desktop o disco migra para o centro da tela enquanto cresce.
+      set("--dx", `${pin ? ((w / 2 - cx) * 0.8).toFixed(1) : 0}px`);
     };
 
     const update = () => {
@@ -257,13 +264,15 @@ export function HeroScrub({ children }: { children: ReactNode }) {
         p = clamp01(-r.top / Math.max(1, r.height * 0.8));
       }
       const e = easeInOut(clamp01(p / 0.7));
-      const fo = pin ? clamp01((p - 0.04) / 0.26) : 0;
+      const lead = easeInOut(clamp01(p / 0.55)); // onda que antecede a expansão principal
+      const fo = pin ? clamp01((p - 0.03) / 0.24) : 0;
       set("--p", p.toFixed(4));
       set("--e", e.toFixed(4));
+      set("--el", lead.toFixed(4));
       set("--fo", fo.toFixed(4));
-      set("--so", pin ? (1 - clamp01((p - 0.35) / 0.25)).toFixed(4) : 1);
+      set("--so", pin ? (1 - clamp01((p - 0.4) / 0.22)).toFixed(4) : 1);
       set("--cm", clamp01((p - 0.3) / 0.5).toFixed(4));
-      set("--a2", pin ? clamp01((p - 0.62) / 0.2).toFixed(4) : 0);
+      set("--a2", pin ? clamp01((p - 0.6) / 0.3).toFixed(4) : 0);
       set("--cue", (1 - clamp01(p / 0.06)).toFixed(4));
       // Texto já invisível sai da ordem de tabulação e dos cliques.
       track.dataset.gone = pin && fo >= 1 ? "true" : "false";

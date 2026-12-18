@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { FlavorExperience } from "@/components/flavor-experience";
 import { Gallery } from "@/components/gallery";
 import { GlassLink } from "@/components/glass";
@@ -72,6 +73,7 @@ export default async function Home() {
       {/* CENA 1 — Hero Experience (M19: a rolagem expande o disco dourado até o fundo da próxima seção) */}
       <HeroScrub>
       <section className="hero" id="hero" aria-labelledby="hero-h">
+        <div className="hero-flood echo" aria-hidden="true" />
         <div className="hero-flood" aria-hidden="true" />
         <div className="wrap grid">
           <div>
@@ -105,7 +107,15 @@ export default async function Home() {
         </div>
         <p className="hero-act2" aria-hidden="true">
           <span className="eyebrow">Brasília · Águas Claras</span>
-          <span className="act2-line">A verdadeira essência da gelateria italiana</span>
+          <span className="act2-line">
+            {["A", "verdadeira", "essência", "da", "gelateria", "italiana"].map((w, i) => (
+              <Fragment key={w}>
+                <span className="act2-w" style={{ ["--i" as string]: i }}>
+                  {w}
+                </span>{" "}
+              </Fragment>
+            ))}
+          </span>
         </p>
         <div className="scrollcue" aria-hidden="true">
           <span className="mouse"><i /></span>

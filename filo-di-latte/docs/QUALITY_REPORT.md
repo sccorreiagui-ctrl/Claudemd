@@ -66,3 +66,13 @@ Pedido: animação de entrada impactante e profissional, conduzida pela rolagem 
 - **Verificação:** 30/30 interações; movimento reduzido (sem pin, sem inundação, sem ícone); âncora `/#visite-nos`; recarregar no meio da trilha restaura o estado certo; sem overflow horizontal em 1440, 1024 e 390 px.
 - **Não verificado:** render com a foto real do gelato; Safari/Firefox; aparelhos reais (inércia de toque); leitor de tela. Em telas desktop com menos de 700 px de altura (ex.: notebook com barras do navegador) o efeito cai para o modo sem pin.
 
+### M19 — intensidade aumentada (2026-12-18)
+A pedido da CTG a animação do hero ficou mais intensa (desktop; o modo sem pin mantém a versão leve):
+- Trilha de rolagem de 230svh → **300svh** (~2 telas de rolagem); parâmetro `height` em `.hero-track[data-scrub="on"]` (`globals.css`).
+- Zoom do palco **1,16× → 1,5×** (`--zs`) e o disco **migra para o centro da tela** enquanto cresce (`--dx`); a expansão acompanha o disco.
+- **Onda cappuccino** à frente da expansão dourada (`.hero-flood.echo`), ambas convergindo para o `--paper`.
+- Anel de texto gira **420°** (antes 160°); coluna de texto sai com deslocamento lateral e leve redução de escala.
+- Frase final entra **palavra por palavra**.
+- Medição do centro do disco passou a usar geometria de layout (`offset*`), imune ao zoom/deslocamento (testado com resize no meio da animação).
+- Verificação (imagens sintéticas): 30/30 interações, movimento reduzido/âncora/reload ok, quadros 16,7 ms, Lighthouse da home Perf 95–96 / LCP 2,8–2,9 s / CLS 0,001 / TBT 60–90 ms (sem mudança frente à versão anterior). **Custo:** mais rolagem antes do conteúdo (≈2 telas); se parecer demais, reduzir a altura da trilha.
+

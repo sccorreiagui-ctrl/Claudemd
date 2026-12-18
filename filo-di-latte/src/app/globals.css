@@ -167,35 +167,40 @@ p { margin: 0; }
 
 /* ===== M19 Hero Scroll Expansion — o disco dourado se expande com a rolagem até virar o fundo da próxima seção =====
    Estático por padrão (sem JS e com prefers-reduced-motion). Só anima transform, opacity e clip-path. */
-.hero-track { --p: 0; --e: 0; --fo: 0; --so: 1; --cm: 0; --a2: 0; --cue: 1; --cx: 75%; --cy: 50%; --r0: 0px; --rmax: 150vmax; }
+.hero-track { --p: 0; --e: 0; --el: 0; --fo: 0; --so: 1; --cm: 0; --a2: 0; --cue: 1; --dx: 0px; --zs: 0.18; --cx: 75%; --cy: 50%; --r0: 0px; --rmax: 150vmax; }
 .hero { position: relative; }
 .hero .wrap { position: relative; z-index: 1; }
 .hero-flood, .hero-act2, .scrollcue { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .hero-track[data-scrub="on"] .hero-flood {
-    display: block; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-    background: var(--gold);
-    clip-path: circle(calc(var(--r0) + (var(--rmax) - var(--r0)) * var(--e)) at var(--cx) var(--cy));
+    display: block; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: var(--gold);
+    clip-path: circle(calc(var(--r0) + (var(--rmax) - var(--r0)) * var(--e)) at calc(var(--cx) + var(--dx) * var(--e)) var(--cy));
   }
-  .hero-track[data-scrub="on"] .hero .stage { transform: scale(calc(1 + var(--e) * 0.16)); opacity: var(--so); will-change: transform, opacity; }
-  .hero-track[data-scrub="on"] .hero .ring .ring-text { transform: rotate(calc(var(--p) * 160deg)); }
+  .hero-track[data-scrub="on"] .hero-flood.echo {
+    background: var(--cappuccino);
+    clip-path: circle(calc(var(--r0) + (var(--rmax) - var(--r0)) * var(--el)) at calc(var(--cx) + var(--dx) * var(--el)) var(--cy));
+  }
+  .hero-track[data-scrub="on"] .hero .stage { transform: translate3d(calc(var(--dx) * var(--e)), 0, 0) scale(calc(1 + var(--e) * var(--zs))); opacity: var(--so); will-change: transform, opacity; }
+  .hero-track[data-scrub="on"] .hero .ring .ring-text { transform: rotate(calc(var(--p) * 420deg)); }
 }
 @supports (background: color-mix(in srgb, red 50%, blue)) {
   @media (prefers-reduced-motion: no-preference) {
     .hero-track[data-scrub="on"] .hero-flood { background: color-mix(in srgb, var(--gold) calc((1 - var(--cm)) * 100%), var(--paper)); }
+    .hero-track[data-scrub="on"] .hero-flood.echo { background: color-mix(in srgb, var(--cappuccino) calc((1 - var(--cm)) * 100%), var(--paper)); }
   }
 }
 @media (prefers-reduced-motion: no-preference) and (min-width: 861px) and (min-height: 700px) {
-  .hero-track[data-scrub="on"] { height: 230svh; }
+  .hero-track { --zs: 0.5; }
+  .hero-track[data-scrub="on"] { height: 300svh; }
   .hero-track[data-scrub="on"] .hero { position: sticky; top: 0; height: 100svh; min-height: 0; }
   .hero-track[data-scrub="on"] .hero .stage { width: min(560px, 100%, 64svh); }
-  .hero-track[data-scrub="on"] .hero .grid > div:first-child { opacity: calc(1 - var(--fo)); transform: translate3d(0, calc(var(--fo) * -36px), 0); will-change: transform, opacity; }
+  .hero-track[data-scrub="on"] .hero .grid > div:first-child { opacity: calc(1 - var(--fo)); transform: translate3d(calc(var(--fo) * -90px), calc(var(--fo) * -34px), 0) scale(calc(1 - var(--fo) * 0.07)); transform-origin: 0 50%; will-change: transform, opacity; }
   .hero-track[data-gone="true"] .hero .grid > div:first-child { visibility: hidden; }
-  .hero-track[data-scrub="on"] .hero-act2 {
-    position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 18px; padding: 0 24px; text-align: center; pointer-events: none;
-    color: var(--ink); opacity: var(--a2); transform: translate3d(0, calc((1 - var(--a2)) * 28px), 0);
-  }
-  .act2-line { font: 500 clamp(2.6rem, 6vw, 5.6rem)/1.02 var(--serif); letter-spacing: -0.01em; max-width: 14ch; }
+  .hero-track[data-scrub="on"] .hero-act2 { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 22px; padding: 0 24px; text-align: center; pointer-events: none; color: var(--ink); }
+  .hero-track[data-scrub="on"] .hero-act2 .eyebrow { opacity: var(--a2); }
+  .act2-line { font: 500 clamp(3rem, 7.2vw, 7rem)/1 var(--serif); letter-spacing: -0.015em; max-width: 13ch; }
+  /* palavra a palavra: cada uma sobe e aparece um pouco depois da anterior */
+  .act2-w { display: inline-block; --k: clamp(0, calc(var(--a2) * 2.6 - var(--i) * 0.28), 1); opacity: var(--k); transform: translate3d(0, calc((1 - var(--k)) * 46px), 0); }
   .hero-track[data-scrub="on"] .scrollcue {
     position: absolute; left: 50%; bottom: 24px; z-index: 2; translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: 10px; pointer-events: none;
     opacity: var(--cue); font: 700 0.68rem/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase;
