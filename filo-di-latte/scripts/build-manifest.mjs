@@ -33,7 +33,7 @@ const gallery = [
   ["croissant-queijo-presunto-pesto", "/gallery/Croissant de queijo, presunto e pesto de pistache.webp", "padaria", "croissant-queijo-presunto-pesto", "Croissant de queijo, presunto e pesto de pistache"],
   // Fotos adicionais publicadas na galeria oficial (conferidas em 2026-12-19; legenda = nome do arquivo oficial).
   ["edicao-kids-negresco-nutella", "/gallery/Edição Kids - Gelato com negresco e recheio de nutella.webp", "gelato", "edicao-kids-negresco-nutella", "Edição Kids — gelato com negresco e recheio de Nutella"],
-  ["soda-maca-verde", "/gallery/Soda italiana de maçã verde.webp", "bebida", "soda-italiana-maca-verde", "Soda italiana de maçã verde"],
+  ["soda-maca-verde", "/gallery/Soda italiana de maça verde.webp", "bebida", "soda-italiana-maca-verde", "Soda italiana de maçã verde"],
   ["soda-frutas-vermelhas", "/gallery/Soda italiana de frutas vermelhas.webp", "bebida", "soda-italiana-frutas-vermelhas", "Soda italiana de frutas vermelhas"],
   ["soda-refrescante", "/gallery/Soda italiana refrescante.webp", "bebida", null, "Soda italiana refrescante"],
   ["soda-italiana", "/gallery/Soda italiana.webp", "bebida", null, "Soda italiana"],
