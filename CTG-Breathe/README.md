@@ -1,0 +1,62 @@
+# CTG Breathe — Operation Breathe V1.0
+
+Aplicativo web de bem-estar com **exercícios guiados de respiração**, organizados pela forma como a pessoa se sente.
+Funciona inteiramente no navegador: sem conta, sem backend, sem anúncios, sem analytics.
+
+> Prática de bem-estar. Não é tratamento, não faz diagnóstico e não substitui acompanhamento profissional.
+> **Status: V1.0 homologada localmente; NÃO publicada.** Leia `docs/VALIDATION.md` (o que foi e o que **não** foi verificado) e `docs/SAFETY.md` (decisões clínicas em aberto) antes de qualquer publicação.
+
+## Conteúdo
+
+- 8 categorias emocionais × 4 sessões = **32 sessões**; 10 protocolos (BR-06 e BR-10 reservados); 6 motores (M01–M06).
+- Tema escuro (padrão), claro e do sistema; movimento reduzido; português do Brasil.
+- Botão permanente **"Estou sentindo desconforto"**; SAMU 192 / CVV 188 em `/sobre`.
+- Autoavaliação opcional (0–10) e histórico local opcional — **ambos desativados por padrão**, apagáveis.
+
+## Rodando
+
+Requisitos: Node.js ≥ 20 (testado com 22).
+
+```bash
+cd CTG-Breathe
+npm install
+npm run dev            # desenvolvimento em http://localhost:3000
+npm run build          # exporta o site estático para out/ (44 páginas)
+npm start              # serve out/ (node scripts/serve-static.mjs [porta])
+```
+
+Qualidade:
+
+```bash
+npm run typecheck
+npm run lint
+npm test                                   # 222 testes unitários (Vitest)
+npm run test:e2e                           # 148 testes e2e (Playwright); precisa de `npm run build` antes
+CHROMIUM_PATH=/caminho/chromium npm run test:e2e   # se o Chromium do Playwright não estiver instalado
+npm run check                              # typecheck + lint + unitários + build + e2e
+```
+
+Para desativar a telemetria **de build** do Next.js (não existe telemetria no app): `npx next telemetry disable`.
+
+## Estrutura
+
+```
+src/data        dados puros (protocolos, sessões, textos de segurança)
+src/engines     motores, controlador de sessão, relógio, driver de quadros
+src/components  layout · emotions · exercises · breathing · session · safety · settings
+src/app         rotas: /  /explorar/[categoria]  /sessao/[id]  /sobre
+src/styles      tokens.css (tokens centralizados) · globals.css
+tests/unit      Vitest        tests/e2e   Playwright + axe-core
+docs/           PROTOCOLS · ARCHITECTURE · SAFETY · VALIDATION
+```
+
+## Publicação (NÃO executada)
+
+O site é estático (`out/`). Para a Vercel: projeto Next.js padrão, `vercel.json` já define `Referrer-Policy: no-referrer`, `nosniff`, `X-Frame-Options: DENY` e `Permissions-Policy` restritiva. **Só publicar após** a revisão clínica/profissional e a re-medição de Lighthouse em produção. Slugs de página são legíveis (spec), o que expõe nomes de exercícios em logs de hospedagem — ver `docs/ARCHITECTURE.md`.
+
+## Limitações conhecidas
+
+- Testado apenas em Chromium (desktop + emulação móvel). Safari/iOS, Firefox e aparelhos físicos **não** foram testados.
+- Sem Wake Lock: se a tela apagar, a sessão pausa (retomada voluntária).
+- Marca tipográfica provisória (não há ativos oficiais da CTG no ambiente).
+- Respaldo científico limitado a 3 referências conferidas; as sessões não foram avaliadas individualmente.

@@ -1,0 +1,14 @@
+{
+  "name": "CTG Breathe",
+  "short_name": "CTG Breathe",
+  "description": "Exercícios guiados de respiração para o seu bem-estar. Funciona neste dispositivo, sem conta e sem coleta de dados.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0D151C",
+  "theme_color": "#0D151C",
+  "icons": [
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
