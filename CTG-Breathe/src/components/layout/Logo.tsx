@@ -1,6 +1,6 @@
 /**
  * Representação tipográfica provisória: CTG (semibold) + Breathe (light).
- * Não é um logotipo institucional — ver docs/ARCHITECTURE.md (recursos institucionais indisponíveis).
+ * Não é um logotipo institucional: nenhum ativo oficial da CTG existe no repositório (public/brand vazio). Quando houver, substituir aqui.
  * O texto visível é "CTG Breathe" (com espaço real), para que o nome acessível o contenha.
  */
 export function Logo({ className = "" }: { className?: string }) {

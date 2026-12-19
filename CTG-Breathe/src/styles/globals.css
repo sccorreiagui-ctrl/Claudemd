@@ -65,13 +65,8 @@
     transition: transform var(--motion-fast) var(--ease-out), border-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease, background-color var(--motion-fast) ease;
   }
   .card-link:hover,
-  .card-link:focus-visible,
-  .card-link:active {
-    transform: translateY(-2px);
-    border-color: color-mix(in srgb, var(--accent, var(--color-primary)) 70%, var(--color-border));
-    box-shadow: 0 10px 28px -14px color-mix(in srgb, var(--accent, var(--color-primary)) 55%, transparent);
-  }
-  .card-link:active { transform: translateY(0) scale(0.99); }
+  .card-link:focus-visible { border-color: var(--color-border-strong); }
+  .card-link:active { transform: scale(0.99); }
   .panel { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: var(--space-5); }
   .inset { background: var(--color-elevated); border-radius: var(--radius-md); padding: var(--space-4); }
   .inset .type-secondary, .inset .type-meta { color: var(--color-muted-on-elevated); }
@@ -79,8 +74,8 @@
   .accent-badge {
     display: inline-grid; place-items: center;
     width: 44px; height: 44px; border-radius: var(--radius-md);
-    background: color-mix(in srgb, var(--accent, var(--color-primary)) 20%, transparent);
-    color: color-mix(in srgb, var(--accent, var(--color-primary)) 62%, var(--color-text));
+    background: var(--color-elevated);
+    color: var(--color-primary);
     flex: none;
   }
 
@@ -108,7 +103,7 @@
   .btn:active { transform: translateY(0) scale(0.98); }
   .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; transform: none; }
   .btn-primary { background: var(--color-primary); color: var(--color-on-primary); }
-  .btn-primary:hover:not(:disabled) { background: color-mix(in srgb, var(--color-primary) 88%, var(--color-text)); }
+  .btn-primary:hover:not(:disabled) { background: var(--color-primary-hover); }
   .btn-secondary { background: transparent; color: var(--color-text); border-color: var(--color-border-strong); }
   .btn-secondary:hover:not(:disabled) { background: var(--color-elevated); }
   .btn-ghost { background: transparent; color: var(--color-text); }
@@ -142,7 +137,7 @@
     transition: border-color var(--motion-fast) ease, background-color var(--motion-fast) ease;
   }
   .radio-card .type-secondary { color: var(--color-muted-on-elevated); }
-  .radio-card:has(input:checked) { border-color: var(--color-primary); background: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface)); box-shadow: inset 0 0 0 1px var(--color-primary); }
+  .radio-card:has(input:checked) { border-color: var(--color-primary); background: var(--color-selected); box-shadow: inset 0 0 0 1px var(--color-primary); }
   .radio-card:has(input:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 3px; }
   .radio-card input { margin-top: 4px; width: 20px; height: 20px; accent-color: var(--color-primary); flex: none; }
 
@@ -151,7 +146,7 @@
     border-radius: var(--radius-full); font-size: var(--text-meta); font-weight: 500;
     background: var(--color-elevated); color: var(--color-muted-on-elevated);
   }
-  .tag-accent { background: color-mix(in srgb, var(--color-primary) 18%, transparent); color: var(--color-text); }
+  .tag-accent { background: var(--color-selected); color: var(--color-text); }
   .tag-safety { background: var(--color-safety-bg); color: var(--color-safety); }
 
   /* Interruptores acessíveis */
@@ -161,14 +156,46 @@
   .switch:checked { background: var(--color-primary); border-color: var(--color-primary); }
   .switch:checked::after { transform: translateX(20px); background: var(--color-on-primary); }
 
+  /* ---------- Início: "Como você está se sentindo?" (mobile first) ---------- */
+  .feel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); list-style: none; margin: 0; padding: 0; }
+  @media (min-width: 768px) { .feel-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); } }
+  .feel-card {
+    position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: var(--space-3);
+    width: 100%; min-height: 92px; padding: var(--space-3) var(--space-4); text-align: left;
+    background: var(--color-surface); color: var(--color-text);
+    border: 1px solid var(--color-border-strong); border-radius: var(--radius-lg);
+    cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--motion-fast) ease, border-color var(--motion-fast) ease, transform var(--motion-fast) var(--ease-out);
+  }
+  .feel-card:hover { background: var(--color-elevated); }
+  .feel-card:active { transform: scale(0.985); }
+  .feel-card .feel-icon { color: var(--color-primary); flex: none; }
+  .feel-card .feel-name { font-size: 0.9375rem; font-weight: 600; line-height: 1.25; text-wrap: balance; }
+  /* Selecionado: borda de 2 px + fundo suave + marca de verificação (nunca só cor) */
+  .feel-card[aria-pressed="true"] { background: var(--color-selected); border-color: var(--color-primary); box-shadow: inset 0 0 0 1px var(--color-primary); }
+  .feel-card .feel-check { position: absolute; top: var(--space-3); right: var(--space-3); color: var(--color-primary); opacity: 0; transform: scale(0.6); transition: opacity var(--motion-fast) ease, transform var(--motion-fast) var(--ease-out); }
+  .feel-card[aria-pressed="true"] .feel-check { opacity: 1; transform: none; }
+
+  .exercise-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); list-style: none; margin: 0; padding: 0; }
+  @media (min-width: 640px) { .exercise-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); } }
+  .exercise-item { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-3) var(--space-4) var(--space-4); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
+  .quick-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+  .btn-tonal { background: var(--color-elevated); color: var(--color-text); border-color: var(--color-border-strong); }
+  .btn-tonal:hover:not(:disabled) { background: var(--color-selected); border-color: var(--color-primary); }
+  .btn-sm { min-height: 44px; padding: 0 var(--space-4); font-size: var(--text-secondary); }
+
   /* ---------- Painéis modais (configurações) ---------- */
   dialog.sheet {
     margin: auto auto 0 auto; padding: 0; border: 1px solid var(--color-border);
     background: var(--color-surface); color: var(--color-text);
-    width: 100%; max-width: none; max-height: 92dvh; overflow: hidden;
+    width: 100%; max-width: none; max-height: calc(100dvh - max(var(--space-5), env(safe-area-inset-top))); overflow: hidden;
+    padding-bottom: env(safe-area-inset-bottom);
     border-radius: var(--radius-xl) var(--radius-xl) 0 0;
   }
   dialog.sheet::backdrop { background: var(--color-overlay); }
+  /* Alça visual da folha inferior (somente celular; a folha também fecha pelo botão, ESC e toque fora) */
+  .sheet-grabber { align-self: center; width: 40px; height: 4px; margin-top: var(--space-2); border-radius: var(--radius-full); background: var(--color-border-strong); flex: none; }
+  @media (min-width: 768px) { .sheet-grabber { display: none; } }
   dialog.sheet[open] { display: flex; flex-direction: column; animation: sheet-up var(--motion-slow) var(--ease-out) both; }
   @media (min-width: 768px) {
     dialog.sheet { margin: auto; width: min(34rem, calc(100vw - 2rem)); max-height: min(44rem, 90dvh); border-radius: var(--radius-xl); }
@@ -215,9 +242,9 @@
   .run-shell::before {
     content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background: radial-gradient(ellipse 70% 45% at 50% 38%, var(--orb-glow), transparent 70%);
-    opacity: 0.9;
+    opacity: var(--ambient-strength);
   }
-  [data-dim="true"].run-shell::before { opacity: 0.45; }
+  [data-dim="true"].run-shell::before { opacity: calc(var(--ambient-strength) * 0.5); }
 
   .link-underline { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
   .link-underline:hover { text-decoration-thickness: 2px; }

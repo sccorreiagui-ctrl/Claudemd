@@ -2,11 +2,10 @@ import { expect, test } from "@playwright/test";
 import { expectTimerNear, freezeClock, installClock, openDetails, openSession, runState, startNow } from "./helpers";
 
 test.describe("fluxo principal", () => {
-  test("três interações: categoria → exercício → começar", async ({ page }) => {
+  test("duas interações: sentimento → exercício + duração (a duração já inicia a respiração)", async ({ page }) => {
     await page.goto("/");
-    await page.getByTestId("emotion-ansiedade").click(); // 1
-    await page.getByTestId("session-ansiedade-desacelerar").click(); // 2
-    await page.getByTestId("start-60").click(); // 3 — a duração já inicia a respiração
+    await page.getByTestId("emotion-ansiedade").click(); // 1 — o catálogo abre na mesma página
+    await page.getByTestId("quick-60-ansiedade-desacelerar").click(); // 2
     await expect(page.getByTestId("run-shell")).toBeVisible();
     // Nenhuma escolha extra foi exigida: a prática começa direto, em fase de respiração.
     await expect(page.getByTestId("phase-label")).toHaveText("Inspire");

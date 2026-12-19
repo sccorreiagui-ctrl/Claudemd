@@ -12,9 +12,9 @@ import { formatElapsed } from "@/utils/format";
 import { useSettings } from "./SettingsContext";
 
 const THEMES: { value: UserPreferences["theme"]; label: string }[] = [
-  { value: "dark", label: "Escuro" },
   { value: "light", label: "Claro" },
-  { value: "system", label: "Sistema" },
+  { value: "dark", label: "Escuro" },
+  { value: "system", label: "Automático" },
 ];
 const MOTION: { value: "system" | "reduced" | "full"; label: string }[] = [
   { value: "system", label: "Seguir o sistema" },
@@ -117,7 +117,8 @@ export function SettingsPanel() {
       }}
       data-testid="settings-dialog"
     >
-      <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-4">
+      <div className="sheet-grabber" aria-hidden="true" />
+      <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-3">
         <h2 id="settings-title" className="type-component">
           Configurações
         </h2>
@@ -127,7 +128,7 @@ export function SettingsPanel() {
       </div>
 
       <div className="flex flex-col gap-6 overflow-y-auto px-5 py-5">
-        <Segmented legend="Tema" name="theme" options={THEMES} value={prefs.theme} onChange={(theme) => updatePreferences({ theme })} />
+        <Segmented legend="Aparência" name="theme" options={THEMES} value={prefs.theme} onChange={(theme) => updatePreferences({ theme })} />
         <Segmented
           legend="Movimento"
           name="motion"
@@ -221,7 +222,7 @@ export function SettingsPanel() {
           <h3 id="reset-title" className="type-body font-medium">
             Restaurar padrões
           </h3>
-          <p className="type-secondary">Volta tema, movimento e preferências ao padrão e apaga o histórico local.</p>
+          <p className="type-secondary">Volta a aparência (automática), movimento e preferências ao padrão e apaga o histórico local.</p>
           {confirm === "all" ? (
             <div className="inset flex flex-col gap-3" role="alert">
               <p className="type-body">Restaurar tudo e apagar os dados locais do CTG Breathe neste navegador?</p>

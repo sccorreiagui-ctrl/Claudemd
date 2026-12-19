@@ -12,9 +12,12 @@ async function finishQuickSession(page: import("@playwright/test").Page, id = "a
 }
 
 test.describe("configurações e privacidade", () => {
-  test("padrão: tema escuro, nada gravado no armazenamento local", async ({ page }) => {
+  test("padrão: tema automático (segue o dispositivo), nada gravado no armazenamento local", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "dark" });
     await page.goto("/");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await page.emulateMedia({ colorScheme: "light" });
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     expect(await page.evaluate((k) => localStorage.getItem(k), STORAGE_PREFS)).toBeNull();
     expect(await page.evaluate((k) => localStorage.getItem(k), STORAGE_HISTORY)).toBeNull();
   });
@@ -36,13 +39,13 @@ test.describe("configurações e privacidade", () => {
     await expect(dlg).not.toContainText(/\b(som|voz|vibra\w*)\b|áudio/i);
   });
 
-  test("tema claro aplica e persiste após recarregar, sem piscar o tema padrão", async ({ page }) => {
+  test("tema escolhido manualmente (Escuro) aplica e persiste após recarregar", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("button", { name: "Configurações" }).click();
-    await page.getByRole("radio", { name: "Claro" }).check({ force: true });
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await page.getByRole("radio", { name: "Escuro" }).check({ force: true });
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await page.reload();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   });
 
   test("movimento reduzido: preferência explícita aplica data-motion", async ({ page }) => {
@@ -115,13 +118,15 @@ test.describe("configurações e privacidade", () => {
     await page.goto("/");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     await page.getByRole("button", { name: "Configurações" }).click();
+    await page.emulateMedia({ colorScheme: "dark" });
     await page.getByTestId("reset-all").click();
     await page.getByTestId("confirm-reset-all").click();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark"); // volta ao automático = dispositivo (escuro)
     expect(await page.evaluate((k) => localStorage.getItem(k), STORAGE_PREFS)).toBeNull();
   });
 
   test("dados corrompidos no LocalStorage não quebram o app (voltam ao padrão)", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "dark" });
     await seedStorage(page, { [STORAGE_PREFS]: "{isto não é json", [STORAGE_HISTORY]: JSON.stringify({ v: 99, d: "x" }) });
     await page.goto("/");
     await expect(page.locator('[data-testid^="emotion-"]')).toHaveCount(8);
@@ -141,8 +146,8 @@ test.describe("configurações e privacidade", () => {
     await page.goto("/");
     await expect(page.locator('[data-testid^="emotion-"]')).toHaveCount(8);
     await page.getByRole("button", { name: "Configurações" }).click();
-    await page.getByRole("radio", { name: "Claro" }).check({ force: true });
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await page.getByRole("radio", { name: "Escuro" }).check({ force: true });
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     expect(errors).toEqual([]);
   });
 });

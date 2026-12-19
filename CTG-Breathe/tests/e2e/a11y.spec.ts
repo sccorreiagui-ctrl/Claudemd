@@ -45,6 +45,26 @@ for (const theme of ["dark", "light"] as const) {
       await audit(page, "tela de exercício expandida");
     });
 
+    test("início: sentimento selecionado + 'Mais durações' aberto (catálogo integrado)", async ({ page }) => {
+      await page.goto("/");
+      await audit(page, "início sem seleção");
+      await page.getByTestId("emotion-ansiedade").click();
+      await page.getByTestId("more-ansiedade-desacelerar").click();
+      await settle(page);
+      await audit(page, "catálogo integrado");
+      await page.getByTestId("emotion-medo-ansiedade-intensa").click();
+      await settle(page);
+      await audit(page, "catálogo — medo e ansiedade intensa");
+    });
+
+    test("início no celular (390 px): sentimento selecionado", async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto("/");
+      await page.getByTestId("emotion-estresse").click();
+      await settle(page);
+      await audit(page, "catálogo em 390 px");
+    });
+
     test("configurações abertas", async ({ page }) => {
       await page.goto("/");
       await page.getByRole("button", { name: "Configurações" }).click();
@@ -71,6 +91,27 @@ for (const theme of ["dark", "light"] as const) {
     });
   });
 }
+
+test("navegação por teclado no início: Tab até um sentimento, Enter abre o catálogo, Tab alcança '30 segundos' e Enter inicia", async ({ page }) => {
+  await page.goto("/");
+  const card = page.getByTestId("emotion-ansiedade");
+  for (let i = 0; i < 10; i++) {
+    await page.keyboard.press("Tab");
+    if (await card.evaluate((el) => el === document.activeElement)) break;
+  }
+  await expect(card).toBeFocused();
+  await expect(card).toHaveCSS("outline-style", "solid"); // foco visível
+  await page.keyboard.press("Enter");
+  await expect(card).toHaveAttribute("aria-pressed", "true");
+  const start = page.getByTestId("quick-30-ansiedade-desacelerar");
+  for (let i = 0; i < 40; i++) {
+    await page.keyboard.press("Tab");
+    if (await start.evaluate((el) => el === document.activeElement)) break;
+  }
+  await expect(start).toBeFocused();
+  await page.keyboard.press("Space");
+  await expect(page.getByTestId("run-shell")).toBeVisible();
+});
 
 test("navegação por teclado: Tab alcança '30 segundos' e Enter inicia", async ({ page }) => {
   await page.goto("/sessao/ansiedade-desacelerar/");

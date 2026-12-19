@@ -19,6 +19,13 @@ for (const w of WIDTHS) {
       }
     });
 
+    test("catálogo integrado: sentimento selecionado e 'Mais durações' aberto sem overflow", async ({ page }) => {
+      await page.goto("/");
+      await page.getByTestId("emotion-dispersao-concentracao").click();
+      await page.getByTestId("more-foco-organizar-a-atencao").click();
+      await noHorizontalOverflow(page);
+    });
+
     test("sessão em execução: sem overflow e botão de desconforto alcançável", async ({ page }) => {
       await installClock(page);
       await openSession(page, "estresse-aliviar-a-pressao"); // BR-02: o mais alto

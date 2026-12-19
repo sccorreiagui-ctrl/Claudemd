@@ -8,9 +8,9 @@ Medições feitas em **19/12/2026** em contêiner Linux, Chromium 1243 (Playwrig
 npm install
 npm run typecheck        # tsc --noEmit
 npm run lint             # eslint
-npm test                 # vitest (304 testes)
+npm test                 # vitest (310 testes)
 npm run build            # export estático → out/ (44 páginas)
-CHROMIUM_PATH=/caminho/do/chromium npm run test:e2e   # Playwright (220 testes); sem CHROMIUM_PATH usa o Chromium do Playwright (npx playwright install chromium)
+CHROMIUM_PATH=/caminho/do/chromium npm run test:e2e   # Playwright (328 testes); sem CHROMIUM_PATH usa o Chromium do Playwright (npx playwright install chromium)
 ```
 
 ## Resultados
@@ -19,47 +19,45 @@ CHROMIUM_PATH=/caminho/do/chromium npm run test:e2e   # Playwright (220 testes);
 |---|---|
 | TypeScript estrito (+ `noUncheckedIndexedAccess`) | 0 erros |
 | ESLint (regras do React Compiler incluídas) | 0 erros / 0 avisos |
-| Testes unitários (Vitest) | **304 / 304** em 8 arquivos |
+| Testes unitários (Vitest) | **310 / 310** em 8 arquivos |
 | Build `next build` | OK — 44 páginas estáticas (`/`, `/sobre`, 8 categorias, 32 sessões, 404) |
-| Testes e2e (Playwright) | **220 / 220**, 0 falhas, 0 instáveis, `retries: 0` (desktop 1280×800 e emulação Pixel 7), ≈ 2 min |
+| Testes e2e (Playwright) | **328 / 328**, 0 falhas, 0 instáveis, `retries: 0` (desktop 1280×800 e emulação Pixel 7), ≈ 2 min |
 | Acessibilidade automatizada (axe-core, WCAG 2.0/2.1/2.2 A+AA) | 0 violações em 11 telas/estados × 2 temas (home, 2 categorias, 2 aberturas de sessão, /sobre, 404, abertura com "Mais durações" + "Informações e ajustes" expandidos, configurações, sessão em execução, painel de desconforto, resumo) |
 | Contraste (cálculo WCAG, tokens reais) | todos os pares ≥ 4,5:1 nos dois temas (`tests/unit/contrast.test.ts`) |
 | Overflow horizontal | nenhum em 320/375/390/430/768/1024/1440/1920 px (home, categoria, setup, sobre, sessão, configurações) |
 | Requisições externas na navegação | 0 (teste e2e) |
 | Modo dev do Next (React Strict Mode, efeitos em dobro) | cronômetro avançou ≈ 9–10 s em 10 s reais (sem duplicação de loop), painel de desconforto abre, 0 erros/avisos de console (verificação manual com Playwright, não automatizada na suíte) |
 
-### Lighthouse (v. instalada em 19/12/2026; servidor estático local; headless Chromium)
+### Lighthouse (V1.2; Lighthouse instalado em 19/12/2026; servidor estático local; headless Chromium)
 
 | Página | Perfil | Perf. | A11y | Boas práticas | SEO | FCP | LCP | CLS | TBT |
 |---|---|---|---|---|---|---|---|---|---|
 | `/` | móvel | 100 | 100 | 100 | 100 | 1,1 s | 1,1 s | 0 | 60 ms |
-| `/` | desktop | 100 | 100 | 100 | 100 | 0,3 s | 0,3 s | 0 | 0 |
+| `/` | desktop | 100 | 100 | 100 | 100 | 0,3 s | 0,3 s | 0,003 | 0 |
 | `/explorar/ansiedade/` | móvel | 100 | 100 | 100 | 100 | 1,1 s | 1,1 s | 0 | 60 ms |
-| `/explorar/ansiedade/` | desktop | 100 | 100 | 100 | 100 | 0,3 s | 0,3 s | 0,003 | 0 |
-| `/sessao/ansiedade-desacelerar/` | móvel | 100 | 100 | 100 | 100 | 1,1 s | 1,1 s | 0 | 50 ms |
+| `/explorar/ansiedade/` | desktop | 100 | 100 | 100 | 100 | 0,3 s | 0,3 s | 0,005 | 0 |
+| `/sessao/ansiedade-desacelerar/` | móvel | 100 | 100 | 100 | 100 | 1,1 s | 1,1 s | 0 | 60 ms |
 | `/sessao/ansiedade-desacelerar/` | desktop | 100 | 100 | 100 | 100 | 0,3 s | 0,3 s | 0 | 0 |
 | `/sobre/` | móvel | 100 | 100 | 100 | 100 | 1,1 s | 1,1 s | 0 | 60 ms |
 | `/sobre/` | desktop | 100 | 100 | 100 | 100 | 0,3 s | 0,3 s | 0 | 0 |
 
-Metas da especificação (Perf ≥ 95, A11y ≥ 95, LCP ≤ 2,5 s): atendidas **nestas condições**. Ressalvas honestas:
+Ressalvas honestas:
 
-- Foi medido contra `localhost` (sem latência de rede/CDN real) com throttling simulado do Lighthouse. **Não** foi medido em produção (Vercel), que é o que importa de fato. Medir novamente após publicar.
-- O Lighthouse mede a página carregada (a configuração da sessão), não a animação durante a prática.
-- Um problema real foi encontrado e corrigido pela medição: a transição de rota começava em `opacity: 0`, adiando a primeira pintura e causando falhas intermitentes `NO_FCP`.
+- Medido contra `localhost` (sem latência real de rede/CDN) com throttling simulado do Lighthouse, no tema padrão (claro, porque o Chromium headless informa preferência clara). **Não** foi medido em produção (Vercel).
+- O Lighthouse mede a página carregada, não a animação durante a prática. A prática foi medida de novo na V1.2 (tabela abaixo).
+- `/` tem CLS 0,003 no desktop (e 0,005 em `/explorar/ansiedade/`): deslocamento mínimo (causa não investigada), dentro da meta (≤ 0,1).
 
-### Desempenho durante a prática (V1.1, animação "flor")
+### Desempenho durante a prática (V1.2, animação "flor" com a paleta Serenity)
 
 Playwright + CPU 4× mais lenta, Pixel 7 emulado, 10 s por sessão, `requestAnimationFrame` + `PerformanceObserver('longtask')`:
 
 | Sessão | Quadros | p50 | p95 | máx. | Tarefas longas |
 |---|---|---|---|---|---|
-| ansiedade-desacelerar (BR-01) | 601 | 16,7 ms | 16,8 ms | 16,8 ms | 0 |
-| estresse-relaxamento-profundo (BR-11) | 600 | 16,7 ms | 16,7 ms | 16,8 ms | 0 |
-| foco-organizar-a-atencao | 600 | 16,7 ms | 16,7 ms | 16,8 ms | 0 |
+| ansiedade-desacelerar (BR-01) | 600 | 16,7 ms | 16,7 ms | 16,8 ms | 0 |
+| estresse-relaxamento-profundo (BR-11) | 601 | 16,7 ms | 16,8 ms | 16,8 ms | 0 |
+| foco-organizar-a-atencao | 601 | 16,7 ms | 16,8 ms | 16,8 ms | 0 |
 
 Emulação em Chromium **não equivale** a aparelhos reais de entrada: o gargalo esperado é GPU/memória em Android antigo (a flor tem 3 camadas de SVG com opacidade + `will-change`), não CPU.
-
-**Lighthouse não foi re-medido na V1.1.** A tabela acima é da V1.0; o launcher mudou. Tratar como desatualizada.
 
 ## Operation Simplicity V1.1 — homologação
 
@@ -75,7 +73,35 @@ Emulação em Chromium **não equivale** a aparelhos reais de entrada: o gargalo
 
 Defeitos reais achados **pela própria homologação** e corrigidos: (1) o brilho da flor interceptava cliques nos botões de início (`pointer-events: none`); (2) o brilho/pétalas extrapolavam a caixa e geravam rolagem horizontal em 320–430 px (`overflow: clip`, brilho contido); (3) texto secundário de `radio-card` reprovava contraste no tema claro (`--color-muted-on-elevated`).
 
-## Critérios de aceite — estado
+## V1.2 — Mobile & Emotional Design: homologação
+
+| Item | Resultado | Evidência |
+|---|---|---|
+| Ponto de restauração da V1.1 | ✅ commit `a2ec27b` na branch de desenvolvimento | `git log` |
+| V1.1 antes de refatorar: build, lint, typecheck, 304 unitários e 220 e2e | ✅ 0 falhas (já homologada no commit anterior) | — |
+| Paleta Serenity Light/Night idêntica à aprovada | ✅ | `contrast.test.ts` ("paleta aprovada") |
+| Contraste: textos ≥ 4,5:1 e controles/ícones/foco ≥ 3:1 nos dois temas | ✅ | `contrast.test.ts` (pares de tokens) + axe |
+| Nenhum HEX em componentes; cores só por tokens | ✅ | `contrast.test.ts` |
+| Axe (WCAG 2.0/2.1/2.2 A+AA): início, catálogo integrado, "Mais durações", Medo, 390 px, configurações, execução, desconforto, resumo × 2 temas | ✅ 0 violações | `a11y.spec.ts` |
+| Claro / Escuro / Automático, padrão Automático, persistência, sem "flash" (testado com JS bloqueado), tokens aplicados no DOM | ✅ | `home.spec.ts`, `settings.spec.ts` |
+| Pergunta "Como você está se sentindo?"; 8 cartões; nada pré-selecionado | ✅ | `catalog.spec.ts`, `home.spec.ts` |
+| Catálogo na mesma página, 4 exercícios, 30 s/1 min iniciam direto; "Mais durações" | ✅ | `home.spec.ts` |
+| 32 sessões × 30 s e 1 min iniciando **pelo catálogo** (64 testes) | ✅ | `home.spec.ts` |
+| 32 sessões × 30 s e 1 min **até o encerramento** (tela de exercício) | ✅ | `catalog.spec.ts` (V1.1, preservado) |
+| Voltar do navegador reabre a categoria; URL do exercício nunca inicia sozinha; `?holds=` ignorado | ✅ | `home.spec.ts`, `safety.spec.ts` |
+| Segurança preservada: Medo sem BR-02/BR-04, BR-04 sem pausas por padrão, desconforto/Encerrar visíveis | ✅ | `home.spec.ts`, `safety.spec.ts` |
+| Alvos de toque ≥ 44×44 (cartões, 30 s/1 min, "Mais durações", engrenagem) em 320 e 390 px; espaçamento ≥ 8 px | ✅ | `home.spec.ts` |
+| Sem rolagem horizontal em 320/375/390/430/768/1024/1440/1920 (início, catálogo aberto, sessão) | ✅ | `responsive.spec.ts` |
+| Folha inferior (largura total, colada na base) no celular; modal centralizado no desktop | ✅ | `home.spec.ts` |
+| `viewport-fit=cover` (áreas seguras) | ✅ meta presente; **comportamento em iPhone real não verificado** | `home.spec.ts` |
+| Teclado: Tab → cartão → Enter → Tab → 30 s → Space inicia; foco visível | ✅ | `a11y.spec.ts` |
+| Movimento reduzido | ✅ | `a11y.spec.ts` |
+| Largura controlada em 1920 px (catálogo centralizado, 4 colunas/2 colunas) | ✅ | `home.spec.ts` |
+| Capturas mobile claro/escuro (início, catálogo, execução, pausa, desconforto, configurações) e 320/768/1440 | ✅ inspecionadas por mim | `docs/evidence/v1.2/` |
+
+Achados da própria V1.2: (1) botão Voltar do navegador perdia a categoria escolhida → agora a seleção inicial vem do endereço; (2) o teste de "flash" inicial bloqueava também o CSS (erro do teste, corrigido); (3) `accent` e `border` aprovados não servem como borda/texto (ver ARCHITECTURE).
+
+## Critérios de aceite — V1.0/V1.1 (mantidos)
 
 | Critério | Estado | Evidência |
 |---|---|---|
@@ -101,6 +127,7 @@ Defeitos reais achados **pela própria homologação** e corrigidos: (1) o brilh
 
 - **Qualidade clínica/percepção da animação e do texto das durações rápidas:** 30 s rendem 1–3 ciclos em ritmos lentos e o último é cortado; o subconjunto `quickSteps` de BR-09/11/12 é decisão de conteúdo sem revisão profissional. Nada disso foi testado com pessoas.
 - **Lighthouse da V1.1** (ver acima) e **Vercel**: a V1.1 não foi publicada; o preview protegido existente ainda tem a V1.0.
+- **Safari iOS e Chrome Android reais: NÃO testados** (o documento pede validação específica). O ambiente só tem Chromium; WebKit não está instalado. O Chrome Android é aproximado pela emulação de Pixel 7 no Chromium (viewport, toque, DPR); isso **não** reproduz barra de endereço dinâmica, teclado virtual, notch/barra de gestos, `100dvh` real nem `<dialog>` do Safari. Antes de publicar: testar em ao menos um iPhone e um Android físicos.
 - **Safari/WebKit, Firefox, Safari iOS, Chrome Android reais.** Só Chromium (desktop e emulação de Pixel 7). WebKit/iOS têm particularidades (viewport dinâmico, `<dialog>`, `backdrop-filter`, timers em segundo plano) que **não** foram testadas.
 - **Bloqueio de tela / segundo plano em aparelhos reais.** A lógica (pausa em `visibilitychange`/`pagehide`/`freeze` + lacuna > 2 s) foi testada por simulação; o comportamento real varia por navegador e SO. Não há Wake Lock: a tela pode apagar durante a prática, o que pausará a sessão.
 - **Leitores de tela** (VoiceOver, TalkBack, NVDA, JAWS): nenhum teste manual. Os `aria-live` foram projetados mas não validados com usuários reais.

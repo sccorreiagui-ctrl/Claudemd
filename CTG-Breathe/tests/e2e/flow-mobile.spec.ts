@@ -1,14 +1,14 @@
 import { expect, test } from "@playwright/test";
-import { freezeClock, installClock, openSession, pressDuration, startNow } from "./helpers";
+import { freezeClock, installClock, openSession, startNow } from "./helpers";
 
 // Emulação de dispositivo no Chromium (toque, viewport). NÃO substitui teste em aparelho físico.
 test("toque: fluxo completo no emulador móvel", async ({ page }) => {
   await installClock(page);
   await page.goto("/");
   await page.getByTestId("emotion-raiva-irritabilidade").tap();
-  await page.getByTestId("session-raiva-interromper-o-impulso").tap();
   await freezeClock(page);
-  await pressDuration(page, { cycles: 3 }, true);
+  await page.getByTestId("more-raiva-interromper-o-impulso").tap();
+  await page.getByTestId("dur-cycles-3-raiva-interromper-o-impulso").tap();
   await expect(page.getByTestId("run-shell")).toHaveAttribute("data-state", "running");
   // BR-02 manual: avança sob controle do usuário
   await expect(page.getByTestId("advance-button")).toBeVisible();

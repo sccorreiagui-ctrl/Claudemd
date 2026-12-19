@@ -100,18 +100,21 @@ describe("catálogo — contagens", () => {
     }
   });
 
-  it("cores e ícones das categorias seguem a identidade aprovada", () => {
-    const spec: Record<string, [string, string]> = {
-      ansiedade: ["#789CCB", "Waves"],
-      "raiva-irritabilidade": ["#C9877D", "Flame"],
-      estresse: ["#C4A16B", "Zap"],
-      tristeza: ["#829EAE", "CloudRain"],
-      "melancolia-ruminacao": ["#A395BE", "Cloud"],
-      "medo-ansiedade-intensa": ["#BD91A6", "HeartPulse"],
-      "dificuldade-dormir": ["#858DBB", "Moon"],
-      "dispersao-concentracao": ["#82AD95", "Target"],
+  it("categorias são identificadas por nome e ícone (sem cor própria por sentimento)", () => {
+    const spec: Record<string, string> = {
+      ansiedade: "Waves",
+      "raiva-irritabilidade": "Flame",
+      estresse: "Zap",
+      tristeza: "CloudRain",
+      "melancolia-ruminacao": "Cloud",
+      "medo-ansiedade-intensa": "HeartPulse",
+      "dificuldade-dormir": "Moon",
+      "dispersao-concentracao": "Target",
     };
-    for (const e of emotions) expect([e.color, e.icon]).toEqual(spec[e.id]);
+    for (const e of emotions) {
+      expect(e.icon).toBe(spec[e.id]);
+      expect(e).not.toHaveProperty("color");
+    }
   });
 });
 

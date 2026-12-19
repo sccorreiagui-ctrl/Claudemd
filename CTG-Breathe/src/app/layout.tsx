@@ -18,8 +18,14 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0D151C",
+  // Barra do navegador acompanha a paleta Serenity (valores iguais aos tokens de fundo; ver tests/unit/contrast.test.ts)
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F5F8F6" },
+    { media: "(prefers-color-scheme: dark)", color: "#101F23" },
+  ],
   colorScheme: "dark light",
+  // Necessário para que as áreas seguras (env(safe-area-inset-*)) valham em iPhones com notch/barra inferior.
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

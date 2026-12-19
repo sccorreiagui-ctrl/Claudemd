@@ -1,9 +1,9 @@
 import type { UserPreferences } from "@/types";
 import { readVersioned, removeKey, resolveStore, STORAGE_KEYS, writeVersioned, type KeyValueStore } from "./storage";
 
-/** Padrões: tema escuro; autoavaliação e histórico DESATIVADOS. */
+/** Padrões: tema automático (preferência do dispositivo); autoavaliação e histórico DESATIVADOS. */
 export const DEFAULT_PREFERENCES: UserPreferences = Object.freeze({
-  theme: "dark",
+  theme: "system",
   preferredDuration: null,
   reducedMotion: null,
   assessmentEnabled: false,

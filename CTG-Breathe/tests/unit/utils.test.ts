@@ -18,8 +18,8 @@ const blocked: KeyValueStore = {
 };
 
 describe("preferências", () => {
-  it("padrões: tema escuro, autoavaliação e histórico desativados", () => {
-    expect(DEFAULT_PREFERENCES).toEqual({ theme: "dark", preferredDuration: null, reducedMotion: null, assessmentEnabled: false, historyEnabled: false });
+  it("padrões: tema automático, autoavaliação e histórico desativados", () => {
+    expect(DEFAULT_PREFERENCES).toEqual({ theme: "system", preferredDuration: null, reducedMotion: null, assessmentEnabled: false, historyEnabled: false });
   });
 
   it("sanitiza valores inválidos para os padrões", () => {

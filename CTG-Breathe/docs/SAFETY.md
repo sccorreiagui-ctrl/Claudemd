@@ -11,7 +11,7 @@ As regras críticas **não dependem da interface** nem de parâmetros de URL:
 | Dados | `src/data/protocols.ts` | `restrictedCategories`, `naturalOnlyCategories`, `breathHolding`, `requiresExplicitRetentionConsent` por protocolo. |
 | Validação | `src/engines/safety.ts` | `validateConfiguration` rejeita: protocolo restrito na categoria, retenção em protocolo/categoria que não admite, retenção sem consentimento explícito, duração/ciclos/ritmo/cadência/visual/contagem fora do autorizado. |
 | Motor | `src/engines/factory.ts`, `runtime.ts` | `SessionController.prepare()` chama `assertConfigurationSafe`; a criação do motor **falha fechada** (lança `SafetyViolationError`; nenhuma prática ocorre). Durante a execução só é possível **remover** retenções, nunca introduzi-las. |
-| Interface | `SessionLauncher.tsx`, `SessionDetails.tsx` | Mostra somente opções permitidas. **Pausas começam desligadas** e só entram com opt-in explícito em "Informações e ajustes"; o motor ainda lança erro se `holds` vier indefinido no BR-04. A interface é conveniência — a garantia está na validação/motor. |
+| Interface | `ExerciseItem.tsx`, `SessionLauncher.tsx`, `SessionDetails.tsx` | Mostra somente opções permitidas. **Pausas começam desligadas** e só entram com opt-in explícito em "Informações e ajustes"; o motor ainda lança erro se `holds` vier indefinido no BR-04. A interface é conveniência — a garantia está na validação/motor. |
 | Testes | `tests/unit/*`, `tests/e2e/safety.spec.ts` | Todas as 32 sessões percorridas ponta a ponta; combinações proibidas rejeitadas; parâmetros de URL ignorados. |
 
 ## Categoria "Medo e ansiedade intensa"
@@ -19,6 +19,13 @@ As regras críticas **não dependem da interface** nem de parâmetros de URL:
 - Nenhuma sessão usa BR-02 (suspiro fisiológico) nem BR-04 (caixa); nenhuma retenção é possível (rejeitada na validação).
 - Prioridade a respiração natural e aterramento externo: BR-09, BR-07 (variante *adaptada*, atenção ao ambiente), BR-01 e BR-11 (variante *suave*, começam em respiração natural).
 - `naturalOnlyCategories` limita BR-11 a respiração natural nesta categoria. Há uma **decisão clínica em aberto** sobre o ritmo opcional do BR-01 suave — ver abaixo.
+
+## Início direto pelo catálogo (V1.2)
+
+- Os botões 30 s / 1 min / "Mais durações" do catálogo só são habilitados se `validateConfiguration` aprovar; ao abrir a sessão, `SessionScreen` valida de novo. A duração viaja em memória (nunca na URL): `?duracao=`/`?holds=` continuam ignorados (teste e2e).
+- Pausas (BR-04) continuam começando **desligadas**; a escolha explícita está em "Informações e ajustes" (link no próprio cartão do exercício). "Medo e ansiedade intensa" mostra o aviso de que não há retenção, suspiro cíclico ou respiração em caixa.
+- A simplificação visual não removeu nada: o botão "Estou sentindo desconforto", Pausar e Encerrar continuam visíveis na execução. O botão de desconforto usa âmbar suave (alerta reservado à segurança).
+- Cores de sentimento foram removidas: a identificação é por nome e ícone; a paleta não carrega nenhuma alegação terapêutica.
 
 ## Durações rápidas (V1.1)
 

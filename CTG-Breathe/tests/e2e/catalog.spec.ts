@@ -4,17 +4,22 @@ import { sessions } from "../../src/data/sessions";
 import { collectConsoleProblems, freezeClock, installClock, openSession, startNow } from "./helpers";
 
 test.describe("catálogo completo", () => {
-  test("home lista as 8 categorias", async ({ page }) => {
+  test("home pergunta como a pessoa está e lista as 8 categorias, sem selecionar nenhuma", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Respire");
-    for (const e of emotions) await expect(page.getByTestId(`emotion-${e.id}`)).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Como você está se sentindo?");
+    for (const e of emotions) {
+      await expect(page.getByTestId(`emotion-${e.id}`)).toBeVisible();
+      await expect(page.getByTestId(`emotion-${e.id}`)).toHaveAttribute("aria-pressed", "false");
+    }
     await expect(page.locator('[data-testid^="emotion-"]')).toHaveCount(8);
+    await expect(page.getByTestId("exercise-section")).toBeHidden();
   });
 
   for (const e of emotions) {
     test(`categoria ${e.id} lista 4 exercícios`, async ({ page }) => {
       await page.goto(`/explorar/${e.id}/`);
-      await expect(page.getByRole("heading", { level: 1 })).toHaveText(e.name);
+      await expect(page.getByTestId("category-title")).toHaveText(e.name);
+      await expect(page.getByTestId(`emotion-${e.id}`)).toHaveAttribute("aria-pressed", "true");
       await expect(page.locator('[data-testid^="session-"]')).toHaveCount(4);
     });
   }

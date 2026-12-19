@@ -10,8 +10,16 @@ Guia para agentes que mexem neste projeto. Linguagem de produto: **português do
 4. **A animação nunca controla o tempo.** O tempo efetivo é do `SessionController` (relógio monotônico). Visuais só leem `VisualFrame` (via `useVisualFrame`, sem renderizar o React por quadro).
 5. **Um único loop de quadros e um único controlador ativo**; tudo é limpo ao sair da rota.
 6. **Dados separados da UI.** Mudar catálogo = mexer em `src/data/*` e atualizar `tests/unit/data.test.ts` (que trava o catálogo aprovado: 8×4=32, 10 protocolos, BR-06/BR-10 reservados).
-7. **Tokens centralizados** (`src/styles/tokens.css`). Texto secundário sobre superfície elevada usa `--color-muted-on-elevated` (o `muted` puro reprova contraste no tema claro).
-8. Não inventar logotipo institucional. A marca é tipográfica provisória.
+7. **Tokens centralizados** (`src/styles/tokens.css`, paleta CTG Serenity aprovada). Nenhum HEX em componentes (teste em `contrast.test.ts`). `--color-accent` é só decorativo (2,2:1 no claro): nunca texto nem borda essencial. Borda de controle = `--color-border-strong` (o `--color-border` aprovado é divisor decorativo).
+8. Não inventar logotipo institucional. A marca é tipográfica provisória (não há ativo oficial da CTG no repositório).
+9. **Sentimentos não têm cor própria** (nome + ícone). Nunca pré-selecionar um sentimento em `/`.
+
+## V1.2 (Mobile & Emotional Design)
+
+- `/` e `/explorar/[categoria]/` renderizam o MESMO `HomeCatalog` (sentimentos + exercícios na mesma página); a categoria vem do endereço (escolha anterior da própria pessoa) e o clique faz `history.replaceState`.
+- Início direto do catálogo: `ExerciseItem` → `setPendingStart` (memória do módulo, **nunca** URL/armazenamento) → `/sessao/[id]/` → `SessionScreen` valida com `validateConfiguration` e abre em execução. Acesso direto à URL do exercício mostra o `SessionLauncher`.
+- Tema: padrão `system`; script inline em `<head>` aplica antes da pintura. `viewport-fit=cover` + `env(safe-area-inset-*)`.
+- testids novos: `emotion-<cat>` (botão, `aria-pressed`), `exercise-section`, `category-title`, `quick-30-<id>`, `quick-60-<id>`, `more-<id>`, `more-list-<id>`, `dur-min-N-<id>`, `dur-cycles-N-<id>`, `details-<id>`.
 
 ## Execução V1.1 (Simplicity)
 

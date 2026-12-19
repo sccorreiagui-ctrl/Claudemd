@@ -1,15 +1,16 @@
-# CTG Breathe — Operation Breathe V1.0 + Operation Simplicity V1.1
+# CTG Breathe — V1.2 (Mobile & Emotional Design)
 
 Aplicativo web de bem-estar com **exercícios guiados de respiração**, organizados pela forma como a pessoa se sente.
 Funciona inteiramente no navegador: sem conta, sem backend, sem anúncios, sem analytics.
 
 > Prática de bem-estar. Não é tratamento, não faz diagnóstico e não substitui acompanhamento profissional.
-> **Status: V1.1 (Simplicity) homologada localmente; a V1.0 está num preview protegido na Vercel, a V1.1 ainda NÃO foi publicada.** Leia `docs/VALIDATION.md` (o que foi e o que **não** foi verificado) e `docs/SAFETY.md` (decisões clínicas em aberto) antes de qualquer publicação.
+> **Status: V1.2 homologada localmente (Chromium); NÃO publicada.** O preview protegido na Vercel ainda tem a V1.0. Histórico: V1.0 (Operation Breathe) → V1.1 (Simplicity: sessões de 30 s/1 min, flor respiratória) → V1.2 (mobile first + paleta CTG Serenity). Leia `docs/VALIDATION.md` (o que foi e o que **não** foi verificado) e `docs/SAFETY.md` (decisões clínicas em aberto) antes de qualquer publicação.
 
 ## Conteúdo
 
 - 8 categorias emocionais × 4 sessões = **32 sessões**; 10 protocolos (BR-06 e BR-10 reservados); 6 motores (M01–M06).
-- Tema escuro (padrão), claro e do sistema; movimento reduzido; português do Brasil.
+- **Início (V1.2):** "Como você está se sentindo?" com 8 cartões compactos (2 colunas no celular). Ao escolher, os 4 exercícios aparecem na mesma página, cada um com **30 segundos** e **1 minuto** que já iniciam a sessão — duas interações até respirar.
+- Paleta **CTG Serenity** (Claro e Noite) em tokens semânticos; aparência Claro / Escuro / Automático (padrão = dispositivo, sem "flash"). Movimento reduzido; português do Brasil.
 - **Início imediato (V1.1):** toda sessão abre com **30 segundos** e **1 minuto** a um toque; as durações longas ficam em "Mais durações"; ajustes e ciência ficam em "Informações e ajustes". Animação única "flor" (pétalas translúcidas) para todas as técnicas.
 - Ao final: "Retorne à sua respiração natural."
 - Botão permanente **"Estou sentindo desconforto"**; SAMU 192 / CVV 188 em `/sobre`.
@@ -32,8 +33,8 @@ Qualidade:
 ```bash
 npm run typecheck
 npm run lint
-npm test                                   # 304 testes unitários (Vitest)
-npm run test:e2e                           # 220 testes e2e (Playwright); precisa de `npm run build` antes
+npm test                                   # 310 testes unitários (Vitest)
+npm run test:e2e                           # 328 testes e2e (Playwright); precisa de `npm run build` antes
 CHROMIUM_PATH=/caminho/chromium npm run test:e2e   # se o Chromium do Playwright não estiver instalado
 npm run check                              # typecheck + lint + unitários + build + e2e
 ```
@@ -49,7 +50,7 @@ src/components  layout · emotions · exercises · breathing · session · safet
 src/app         rotas: /  /explorar/[categoria]  /sessao/[id]  /sobre
 src/styles      tokens.css (tokens centralizados) · globals.css
 tests/unit      Vitest        tests/e2e   Playwright + axe-core
-docs/           PROTOCOLS · ARCHITECTURE · SAFETY · VALIDATION
+docs/           PROTOCOLS · ARCHITECTURE · SAFETY · VALIDATION · evidence/v1.2 (capturas mobile claro/escuro)
 ```
 
 ## Publicação (NÃO executada)

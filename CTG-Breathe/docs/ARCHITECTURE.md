@@ -18,6 +18,12 @@ src/
 
 Dados são **completamente separados** de componentes. Tempos nos dados estão em segundos; o runtime trabalha em milissegundos.
 
+## Início e catálogo (V1.2)
+
+- `HomeCatalog` (client) é usado por `/` e por `/explorar/[categoria]/` (este abre com a categoria já selecionada; as 8 páginas continuam estáticas). Sentimentos são botões `aria-pressed` (`FeelingCard`); os 4 exercícios (`ExerciseItem`) aparecem na mesma página, com foco movido para o título da categoria. `history.replaceState` mantém o endereço coerente e o botão Voltar do navegador reabre a categoria.
+- Início direto: `ExerciseItem` guarda a duração em `utils/pendingStart.ts` (memória do módulo) e navega; `SessionScreen` lê com `peek`, valida na MESMA validação do motor e limpa em efeito. Nada de duração/retenção vem da URL.
+- Mobile first: CSS escrito para 320–430 px e ampliado (`feel-grid` 2→4 colunas em ≥768 px, `exercise-grid` 1→2 colunas em ≥640 px, conteúdo centralizado em ≤56 rem). Folha inferior de configurações (`dialog.sheet` + alça) no celular, modal centralizado no desktop.
+
 ## Experiência de execução (V1.1 — Operation Simplicity)
 
 - `SessionLauncher` (tela de abertura da sessão): nome, `BloomVisual` em repouso, botões **30 segundos** / **1 minuto** (`start-30`, `start-60`), "Mais durações" (`more-durations`), aviso curto de segurança e "Informações e ajustes" (`SessionDetails`: preparo, ajustes, pausas com consentimento, ciência). Os padrões vêm de `launcherConfiguration()` (`src/engines/config.ts`): **pausas desligadas**, contagem BR-08 **mental**; `withQuickStart()` acrescenta `skipTransition: true` (sem os 5 s de acomodação).
@@ -54,18 +60,22 @@ Ver `docs/SAFETY.md`. Resumo: validação em `engines/safety.ts`, criação de m
 ## Armazenamento e privacidade
 
 - LocalStorage **versionado** (`{ v: 1, d: ... }`); dados inválidos/corrompidos ⇒ padrão. Se o LocalStorage estiver bloqueado, cai em memória (vale até fechar a página).
-- Preferências: tema (escuro por padrão), movimento, duração preferida, autoavaliação (**desativada**), histórico (**desativado**).
+- Preferências: aparência (automática por padrão), movimento, duração preferida, autoavaliação (**desativada**), histórico (**desativado**).
 - Histórico: só grava se o usuário ativar; máx. 200 entradas; apagável (histórico ou tudo).
 - Nenhuma requisição externa durante a navegação (verificado por e2e). Links externos (DOI) abrem em nova aba com `noopener noreferrer`.
 - `Referrer-Policy: no-referrer` (meta + `vercel.json`), `Link prefetch={false}` e sem analytics.
 - **Ressalva:** os slugs das sessões são legíveis (ex.: `/sessao/ansiedade-desacelerar/`), como pede a especificação. O provedor de hospedagem pode registrar URLs acessadas em logs técnicos. O app não identifica o usuário, mas essa exposição existe e está descrita em /sobre.
 - Next.js coleta telemetria *de build* por padrão; desativada neste repositório com `next telemetry disable` (ver README). Isso não afeta o app em produção.
 
-## Tema e tokens
+## Tema e tokens (CTG Serenity, V1.2)
 
-`tokens.css` centraliza cores (tema claro como base, `[data-theme="dark"]` sobrescreve), espaço, raios, movimento e escala tipográfica (`clamp`). Um script inline no `<head>` aplica tema/movimento **antes da pintura** (sem "flash"); `ThemeProvider` hidrata o estado e o mantém sincronizado. Tema padrão: escuro.
+`tokens.css` centraliza cores (Serenity Light como base; `[data-theme="dark"]` = Serenity Night), espaço, raios, movimento e escala tipográfica (`clamp`). Valores aprovados: Light — fundo #F5F8F6, superfície #FFFFFF, primária #2D6D65, accent #7CB5AA, texto #20352F, muted #50665F, soft surface #DEEEEA, borda #D4E3DE, texto sobre primário #FFFFFF. Night — fundo #101F23, superfície #192D30, primária #91C7B9, accent #578F83, texto #E7F2EF, muted #A7BCB7, texto sobre primário #101F23.
 
-Achado de contraste: `#5F706A` sobre `#E7EEEA` (claro) dá 4,44:1 (< 4,5). Sem alterar a paleta aprovada, foi criado `--color-muted-on-elevated`; usar **sempre** que texto secundário estiver sobre superfície elevada. `tests/unit/contrast.test.ts` mede os pares nos dois temas.
+Tokens **derivados** (não vieram do documento; decisões minhas, medidas): `--color-elevated` (soft surface; no Night #213A3D), `--color-border-strong` (#6F8A83 / #648B86, ≥ 3:1 para bordas de controles), `--color-border` Night #2A4347, `--color-primary-hover`, `--color-selected` (mistura de 14 % da primária sobre a superfície), `--color-focus`, `--color-safety/-bg` (âmbar suave), `--color-error`, `--orb-*` (derivados de primária/accent) e `--ambient-strength` (0,9 claro / 0,55 noite: iluminação ambiente reduzida à noite).
+
+Achados de contraste da paleta aprovada: a borda #D4E3DE tem só 1,2–1,3:1 (serve de divisor, não de borda de controle) e o accent #7CB5AA tem 2,2:1 sobre o fundo claro (só decorativo: animação/realces). `tests/unit/contrast.test.ts` trava a paleta, mede os pares nos dois temas e proíbe HEX avulso em componentes.
+
+Aparência: Claro / Escuro / Automático. **Padrão = Automático** (dispositivo). Script inline no `<head>` aplica tema/movimento antes da pintura (sem "flash"); `ThemeProvider` hidrata e acompanha mudanças do sistema. Cores do navegador (`themeColor` no layout, `manifest.json`) são HEX estáticos iguais aos fundos dos tokens (verificado por teste).
 
 ## Acessibilidade
 
@@ -73,7 +83,7 @@ Alvos ≥ 44–48 px; foco visível (3 px); `role="timer"` sem anúncio por segu
 
 ## Recursos institucionais
 
-Não foram encontrados logotipo/fontes oficiais da CTG. A marca "CTG Breathe" é **tipográfica provisória** (CTG semibold + Breathe light, Inter) e o ícone (`public/icons/icon.svg`) é uma esfera genérica — **não é um logotipo institucional**. Substituir quando houver ativos oficiais.
+Inspeção da V1.2: `public/brand` e `public/fonts` estão vazios e não há logotipo da CTG em nenhum lugar do repositório (o outro projeto ali — orçamentos — usa uma paleta própria que não é identidade de marca). Não foram encontrados logotipo/fontes oficiais da CTG. A marca "CTG Breathe" é **tipográfica provisória** (CTG semibold + Breathe light, Inter) e o ícone (`public/icons/icon.svg`) é uma esfera genérica — **não é um logotipo institucional**. Substituir quando houver ativos oficiais.
 
 ## Decisões autônomas a revisar
 

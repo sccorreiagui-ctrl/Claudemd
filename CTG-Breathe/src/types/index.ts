@@ -178,7 +178,6 @@ export interface EmotionCategory {
   name: string;
   short: string;
   icon: "Waves" | "Flame" | "Zap" | "CloudRain" | "Cloud" | "HeartPulse" | "Moon" | "Target";
-  color: string;
   guidance: string;
   order: number;
   note?: string;

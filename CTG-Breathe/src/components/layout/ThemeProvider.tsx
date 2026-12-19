@@ -15,7 +15,7 @@ interface ThemeContextValue {
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: "dark",
+  theme: "system",
   resolvedTheme: "dark",
   reducedMotion: false,
   setTheme: () => undefined,
@@ -24,7 +24,7 @@ const ThemeContext = createContext<ThemeContextValue>({
 export const useTheme = () => useContext(ThemeContext);
 
 /**
- * Tema (escuro por padrão, claro, sistema) e preferência de movimento.
+ * Tema (automático por padrão, claro ou escuro) e preferência de movimento.
  * O script inline do layout aplica o tema antes da pintura (sem "flash"); aqui o estado
  * persistido é hidratado depois da montagem e mantido em sincronia.
  */

@@ -1,6 +1,5 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { emotions } from "@/data/emotions";
 
 const css = readFileSync(new URL("../../src/styles/tokens.css", import.meta.url), "utf8");
 
@@ -31,26 +30,44 @@ export const contrast = (a: string, b: string) => {
 
 const themes = { claro: light, escuro: dark } as const;
 
-describe("tokens aprovados", () => {
-  it("modo escuro segue exatamente a paleta do documento", () => {
+describe("CTG Serenity — paleta aprovada", () => {
+  it("Serenity Night (escuro) segue exatamente a paleta do documento", () => {
     expect(dark).toMatchObject({
-      "color-background": "#0D151C",
-      "color-surface": "#152129",
-      "color-elevated": "#203039",
-      "color-primary": "#92C7BA",
-      "color-text": "#EAF2F0",
-      "color-muted": "#9BAFB2",
+      "color-background": "#101F23",
+      "color-surface": "#192D30",
+      "color-primary": "#91C7B9",
+      "color-accent": "#578F83",
+      "color-text": "#E7F2EF",
+      "color-muted": "#A7BCB7",
+      "color-on-primary": "#101F23",
     });
   });
-  it("modo claro segue exatamente a paleta do documento", () => {
+  it("Serenity Light (claro) segue exatamente a paleta do documento", () => {
     expect(light).toMatchObject({
-      "color-background": "#F5F7F5",
+      "color-background": "#F5F8F6",
       "color-surface": "#FFFFFF",
-      "color-elevated": "#E7EEEA",
-      "color-primary": "#39786B",
-      "color-text": "#192824",
-      "color-muted": "#5F706A",
+      "color-primary": "#2D6D65",
+      "color-accent": "#7CB5AA",
+      "color-text": "#20352F",
+      "color-muted": "#50665F",
+      "color-elevated": "#DEEEEA", // Soft Surface
+      "color-border": "#D4E3DE",
+      "color-on-primary": "#FFFFFF",
     });
+  });
+  it("as cores de tema do navegador (layout/manifest) coincidem com o fundo de cada tema", () => {
+    const layout = readFileSync(new URL("../../src/app/layout.tsx", import.meta.url), "utf8");
+    expect(layout).toContain(light["color-background"]!);
+    expect(layout).toContain(dark["color-background"]!);
+    const manifest = readFileSync(new URL("../../public/manifest.json", import.meta.url), "utf8");
+    expect(manifest).toContain(dark["color-background"]!);
+  });
+  it("nenhum componente ou CSS fora dos tokens usa HEX arbitrário", () => {
+    const files = [
+      "../../src/styles/globals.css",
+      ...["components/home/HomeCatalog.tsx", "components/home/FeelingCard.tsx", "components/home/ExerciseItem.tsx", "components/breathing/BloomVisual.tsx", "components/session/SessionLauncher.tsx", "components/session/SessionRunner.tsx"].map((f) => `../../src/${f}`),
+    ];
+    for (const f of files) expect(readFileSync(new URL(f, import.meta.url), "utf8"), f).not.toMatch(/#[0-9a-fA-F]{6}\b/);
   });
 });
 
@@ -71,6 +88,7 @@ describe.each(Object.entries(themes))("contraste WCAG 2.2 AA — tema %s", (_nam
     ["muted-on-elevated", "elevated"],
     ["primary", "background"],
     ["primary", "surface"],
+    ["primary", "elevated"],
     ["on-primary", "primary"],
     ["safety", "safety-bg"],
     ["error", "surface"],
@@ -86,14 +104,16 @@ describe.each(Object.entries(themes))("contraste WCAG 2.2 AA — tema %s", (_nam
     ["border-strong", "surface"],
     ["border-strong", "background"],
     ["primary", "surface"],
+    ["primary", "elevated"],
   ])("componente/indicador %s sobre %s ≥ 3:1", (fg, bg) => {
     expect(c(fg, bg)).toBeGreaterThanOrEqual(3);
   });
 });
 
-describe("cores emocionais", () => {
-  it("são usadas apenas como acento: o texto sempre usa os tokens de texto", () => {
-    // O ícone mistura o acento com a cor de texto; aqui conferimos o pior caso (acento puro sobre a superfície escura)
-    for (const e of emotions) expect(contrast(e.color, dark["color-surface"]!)).toBeGreaterThanOrEqual(4.5);
+describe("accent (decorativo)", () => {
+  it("o accent aprovado nunca é usado como texto: só realce da animação e do núcleo", () => {
+    const css2 = readFileSync(new URL("../../src/styles/globals.css", import.meta.url), "utf8");
+    expect(css2).not.toMatch(/color:\s*var\(--color-accent\)/);
+    expect(css2).not.toMatch(/border[^;]*var\(--color-accent\)/);
   });
 });

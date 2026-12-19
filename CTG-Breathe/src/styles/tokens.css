@@ -4,31 +4,37 @@
  * `@theme static` expõe os tokens também como utilitários do Tailwind (bg-surface, text-muted…).
  */
 @theme static {
-  /* Tema claro (base) */
-  --color-background: #F5F7F5;
+  /* ===== CTG Serenity Light (tema claro; base) — paleta aprovada ===== */
+  --color-background: #F5F8F6;
   --color-surface: #FFFFFF;
-  --color-elevated: #E7EEEA;
-  --color-primary: #39786B;
-  --color-text: #192824;
-  --color-muted: #5F706A;
-
-  /* Tokens semânticos adicionais */
-  /* Texto secundário sobre superfície elevada (muted puro dá 4,44:1 no tema claro) */
-  --color-muted-on-elevated: #566761;
+  --color-primary: #2D6D65;
+  --color-accent: #7CB5AA; /* decorativo (animação, realces): 2,2:1 sobre o fundo — nunca texto nem borda essencial */
+  --color-text: #20352F;
+  --color-muted: #50665F;
+  --color-elevated: #DEEEEA; /* "Soft Surface" */
+  --color-border: #D4E3DE; /* divisores decorativos (1,2:1): NÃO usar como borda de controle */
   --color-on-primary: #FFFFFF;
-  --color-border: #D3DDD8;
-  --color-border-strong: #7C8D86;
-  --color-focus: #2B6A5D;
-  --color-error: #B3261E;
-  --color-safety: #7A4F00;
-  --color-safety-bg: #FFF4DE;
-  --color-overlay: rgb(25 40 36 / 0.5);
 
-  /* Esfera respiratória (adaptada ao tema) */
-  --orb-center: #A9D6C9;
-  --orb-mid: #4F8E81;
-  --orb-edge: #2A5A56;
-  --orb-glow: rgb(57 120 107 / 0.28);
+  /* ===== Tokens derivados (mantêm o contraste medido em tests/unit/contrast.test.ts) ===== */
+  /* Texto secundário sobre superfície elevada: igual ao muted (5,1:1 sobre #DEEEEA). */
+  --color-muted-on-elevated: #50665F;
+  /* Borda de controles e ícones essenciais (≥ 3:1 sobre fundo e superfície). */
+  --color-border-strong: #6F8A83;
+  --color-focus: #2D6D65;
+  --color-primary-hover: #25605A;
+  --color-selected: color-mix(in srgb, var(--color-primary) 14%, var(--color-surface));
+  --color-error: #B3261E;
+  /* Alerta de segurança: tom suave, só onde a segurança exige */
+  --color-safety: #6B4A12;
+  --color-safety-bg: #FBF3E4;
+  --color-overlay: rgb(32 53 47 / 0.5);
+
+  /* Flor respiratória (derivada da paleta; nada de HEX avulso nos componentes) */
+  --orb-center: color-mix(in srgb, var(--color-accent) 55%, #FFFFFF);
+  --orb-mid: var(--color-accent);
+  --orb-edge: var(--color-primary);
+  --orb-glow: color-mix(in srgb, var(--color-accent) 42%, transparent);
+  --ambient-strength: 0.9;
 
   --font-sans: var(--font-family);
 
@@ -67,26 +73,31 @@
   --text-phase: clamp(1.5rem, 1.3rem + 1vw, 2rem); /* 24–32 / 500 */
 }
 
+/* ===== CTG Serenity Night (tema escuro) — paleta aprovada ===== */
 [data-theme="dark"] {
-  --color-background: #0D151C;
-  --color-surface: #152129;
-  --color-elevated: #203039;
-  --color-primary: #92C7BA;
-  --color-text: #EAF2F0;
-  --color-muted: #9BAFB2;
+  --color-background: #101F23;
+  --color-surface: #192D30;
+  --color-primary: #91C7B9;
+  --color-accent: #578F83;
+  --color-text: #E7F2EF;
+  --color-muted: #A7BCB7;
+  --color-elevated: #213A3D;
+  --color-border: #2A4347;
+  --color-on-primary: #101F23;
 
-  --color-muted-on-elevated: #9BAFB2;
-  --color-on-primary: #0D151C;
-  --color-border: #2A3C46;
-  --color-border-strong: #5F7885;
+  --color-muted-on-elevated: #A7BCB7;
+  --color-border-strong: #648B86;
   --color-focus: #B4E1D5;
+  --color-primary-hover: #A5D3C7;
   --color-error: #FFB4A9;
-  --color-safety: #F0CE8C;
-  --color-safety-bg: #2B2414;
-  --color-overlay: rgb(3 8 12 / 0.7);
+  --color-safety: #EBCB8B;
+  --color-safety-bg: #2A2819;
+  --color-overlay: rgb(5 12 14 / 0.72);
 
-  --orb-center: #C3E5DA;
-  --orb-mid: #639D91;
-  --orb-edge: #305A60;
-  --orb-glow: rgb(146 199 186 / 0.22);
+  /* À noite a iluminação ambiente é mais discreta (sem perder a legibilidade). */
+  --orb-center: color-mix(in srgb, var(--color-primary) 80%, #FFFFFF);
+  --orb-mid: var(--color-accent);
+  --orb-edge: color-mix(in srgb, var(--color-accent) 60%, var(--color-background));
+  --orb-glow: color-mix(in srgb, var(--color-primary) 16%, transparent);
+  --ambient-strength: 0.55;
 }

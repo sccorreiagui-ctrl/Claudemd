@@ -18,8 +18,7 @@ test.describe("rotas", () => {
     });
     await page.goto("/");
     await page.getByTestId("emotion-estresse").click();
-    await page.getByTestId("session-estresse-desacelerar-o-corpo").click();
-    await page.getByTestId("start-60").click();
+    await page.getByTestId("quick-60-estresse-desacelerar-o-corpo").click();
     await page.waitForTimeout(500);
     expect(external).toEqual([]);
   });
