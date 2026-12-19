@@ -1,7 +1,7 @@
 {
   "generatedAt": "2026-12-16",
   "origin": "https://www.gelateriafilodilatte.com.br",
-  "count": 37,
+  "count": 55,
   "assets": [
     {
       "company": "Filo di Latte — Águas Claras, Brasília",
@@ -978,6 +978,524 @@
       "product": "croissant-queijo-presunto-pesto",
       "alt": "Croissant de queijo, presunto e pesto de pistache",
       "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Croissant%20de%20queijo,%20presunto%20e%20pesto%20de%20pistache.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Autorização da proprietária informada pela CTG em 2026-12-17 — comprovante a arquivar (escopo: ativos publicados no site oficial)",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience",
+        "cardapio"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-edicao-kids-negresco-nutella",
+      "name": "Edição Kids — gelato com negresco e recheio de Nutella",
+      "type": "gelato",
+      "originalPath": "/gallery/Edição Kids - Gelato com negresco e recheio de nutella.webp",
+      "product": "edicao-kids-negresco-nutella",
+      "alt": "Edição Kids — gelato com negresco e recheio de Nutella",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Edi%C3%A7%C3%A3o%20Kids%20-%20Gelato%20com%20negresco%20e%20recheio%20de%20nutella.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Autorização da proprietária informada pela CTG em 2026-12-17 — comprovante a arquivar (escopo: ativos publicados no site oficial)",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience",
+        "cardapio"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-soda-maca-verde",
+      "name": "Soda italiana de maçã verde",
+      "type": "bebida",
+      "originalPath": "/gallery/Soda italiana de maçã verde.webp",
+      "product": "soda-italiana-maca-verde",
+      "alt": "Soda italiana de maçã verde",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Soda%20italiana%20de%20ma%C3%A7%C3%A3%20verde.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Autorização da proprietária informada pela CTG em 2026-12-17 — comprovante a arquivar (escopo: ativos publicados no site oficial)",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience",
+        "cardapio"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-soda-frutas-vermelhas",
+      "name": "Soda italiana de frutas vermelhas",
+      "type": "bebida",
+      "originalPath": "/gallery/Soda italiana de frutas vermelhas.webp",
+      "product": "soda-italiana-frutas-vermelhas",
+      "alt": "Soda italiana de frutas vermelhas",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Soda%20italiana%20de%20frutas%20vermelhas.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Autorização da proprietária informada pela CTG em 2026-12-17 — comprovante a arquivar (escopo: ativos publicados no site oficial)",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience",
+        "cardapio"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-soda-refrescante",
+      "name": "Soda italiana refrescante",
+      "type": "bebida",
+      "originalPath": "/gallery/Soda italiana refrescante.webp",
+      "product": null,
+      "alt": "Soda italiana refrescante",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Soda%20italiana%20refrescante.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Autorização da proprietária informada pela CTG em 2026-12-17 — comprovante a arquivar (escopo: ativos publicados no site oficial)",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience",
+        "cardapio"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-soda-italiana",
+      "name": "Soda italiana",
+      "type": "bebida",
+      "originalPath": "/gallery/Soda italiana.webp",
+      "product": null,
+      "alt": "Soda italiana",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Soda%20italiana.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Autorização da proprietária informada pela CTG em 2026-12-17 — comprovante a arquivar (escopo: ativos publicados no site oficial)",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience",
+        "cardapio"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-casquinha-trufada-tres-sabores",
+      "name": "Sorvete na casquinha Artigianale, trufada com 3 sabores",
+      "type": "gelato",
+      "originalPath": "/gallery/Sorvete na casquinha Artigianale, trufada com 3 sabores.webp",
+      "product": null,
+      "alt": "Sorvete na casquinha Artigianale, trufada com 3 sabores",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Sorvete%20na%20casquinha%20Artigianale,%20trufada%20com%203%20sabores.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Autorização da proprietária informada pela CTG em 2026-12-17 — comprovante a arquivar (escopo: ativos publicados no site oficial)",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience",
+        "cardapio"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-casquinha-trufada-pistache",
+      "name": "Sorvete na casquinha Artigianale, trufada com ganache de pistache",
+      "type": "gelato",
+      "originalPath": "/gallery/Sorvete na casquinha Artegianale, trufada com ganache de pistache.webp",
+      "product": null,
+      "alt": "Sorvete na casquinha Artigianale, trufada com ganache de pistache",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Sorvete%20na%20casquinha%20Artegianale,%20trufada%20com%20ganache%20de%20pistache.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Autorização da proprietária informada pela CTG em 2026-12-17 — comprovante a arquivar (escopo: ativos publicados no site oficial)",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience",
+        "cardapio"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-cestinha-sorvete",
+      "name": "Sorvete na Cestinha Artigianale",
+      "type": "gelato",
+      "originalPath": "/gallery/Sorvete na Cestinha Artigianale.webp",
+      "product": "cestinha-artigianale",
+      "alt": "Sorvete na Cestinha Artigianale",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Sorvete%20na%20Cestinha%20Artigianale.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Autorização da proprietária informada pela CTG em 2026-12-17 — comprovante a arquivar (escopo: ativos publicados no site oficial)",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience",
+        "cardapio"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-gelatos-deliciosos",
+      "name": "Gelatos deliciosos",
+      "type": "gelato",
+      "originalPath": "/gallery/Gelatos deliciosos.webp",
+      "product": null,
+      "alt": "Gelatos deliciosos",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Gelatos%20deliciosos.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Autorização da proprietária informada pela CTG em 2026-12-17 — comprovante a arquivar (escopo: ativos publicados no site oficial)",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience",
+        "cardapio"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-pao-artesanal-a",
+      "name": "Pão artesanal com creme de alho, bacon e molho de tâmara",
+      "type": "padaria",
+      "originalPath": "/gallery/Pão artesanal com creme de alho, bacon e molho de tâmara.webp",
+      "product": "pao-artesanal-alho-bacon-tamara",
+      "alt": "Pão artesanal com creme de alho, bacon e molho de tâmara",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/P%C3%A3o%20artesanal%20com%20creme%20de%20alho,%20bacon%20e%20molho%20de%20t%C3%A2mara.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Autorização da proprietária informada pela CTG em 2026-12-17 — comprovante a arquivar (escopo: ativos publicados no site oficial)",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience",
+        "cardapio"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-pao-artesanal-b",
+      "name": "Pão artesanal com creme de alho, bacon e molho de tâmara",
+      "type": "padaria",
+      "originalPath": "/gallery/Delicioso pão artesanal com creme de alho, bacon e molho de tâmara.webp",
+      "product": "pao-artesanal-alho-bacon-tamara",
+      "alt": "Pão artesanal com creme de alho, bacon e molho de tâmara",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Delicioso%20p%C3%A3o%20artesanal%20com%20creme%20de%20alho,%20bacon%20e%20molho%20de%20t%C3%A2mara.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Autorização da proprietária informada pela CTG em 2026-12-17 — comprovante a arquivar (escopo: ativos publicados no site oficial)",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience",
+        "cardapio"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-pao-artesanal-c",
+      "name": "Pão artesanal com creme de alho, bacon e molho de tâmara",
+      "type": "padaria",
+      "originalPath": "/gallery/Maravilhoso pão artesanal com creme de alho, bacon e molho de tâmara.webp",
+      "product": "pao-artesanal-alho-bacon-tamara",
+      "alt": "Pão artesanal com creme de alho, bacon e molho de tâmara",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Maravilhoso%20p%C3%A3o%20artesanal%20com%20creme%20de%20alho,%20bacon%20e%20molho%20de%20t%C3%A2mara.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Autorização da proprietária informada pela CTG em 2026-12-17 — comprovante a arquivar (escopo: ativos publicados no site oficial)",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience",
+        "cardapio"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-sandwiche-croissant-focaccia",
+      "name": "Sandwiche, disponível no croissant e na focaccia, com creme de alho, bacon e molho de tâmara",
+      "type": "padaria",
+      "originalPath": "/gallery/Sandwiche, disponível no Croissant e na Focaccia, com creme de alho, bacon e molho de tâmara.webp",
+      "product": "sandwiche-alho-bacon-tamara",
+      "alt": "Sandwiche, disponível no croissant e na focaccia, com creme de alho, bacon e molho de tâmara",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Sandwiche,%20dispon%C3%ADvel%20no%20Croissant%20e%20na%20Focaccia,%20com%20creme%20de%20alho,%20bacon%20e%20molho%20de%20t%C3%A2mara.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Autorização da proprietária informada pela CTG em 2026-12-17 — comprovante a arquivar (escopo: ativos publicados no site oficial)",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience",
+        "cardapio"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-iogurte-kinder",
+      "name": "Iogurte com frutas vermelhas e café com Kinder Bueno",
+      "type": "bebida",
+      "originalPath": "/gallery/Iogurte com frutas vermelhas e café com kinder bueno.webp",
+      "product": "bebida-iogurte-frutas-vermelhas",
+      "alt": "Iogurte com frutas vermelhas e café com Kinder Bueno",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Iogurte%20com%20frutas%20vermelhas%20e%20caf%C3%A9%20com%20kinder%20bueno.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Autorização da proprietária informada pela CTG em 2026-12-17 — comprovante a arquivar (escopo: ativos publicados no site oficial)",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-espaco",
+      "name": "Espaço Filo di Latte",
+      "type": "ambiente",
+      "originalPath": "/gallery/Espaço Filo di Latte.webp",
+      "product": null,
+      "alt": "Espaço Filo di Latte",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Espa%C3%A7o%20Filo%20di%20Latte.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Autorização da proprietária informada pela CTG em 2026-12-17 — comprovante a arquivar (escopo: ativos publicados no site oficial)",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-gelateria-cafeteria",
+      "name": "Filo di Latte — Gelateria e Cafeteria Gourmet",
+      "type": "ambiente",
+      "originalPath": "/gallery/Filo di Latte - Gelateria e Cafeteria Gourmet.webp",
+      "product": null,
+      "alt": "Filo di Latte — Gelateria e Cafeteria Gourmet",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Filo%20di%20Latte%20-%20Gelateria%20e%20Cafeteria%20Gourmet.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Autorização da proprietária informada pela CTG em 2026-12-17 — comprovante a arquivar (escopo: ativos publicados no site oficial)",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-fachada",
+      "name": "Fachada da Filo di Latte",
+      "type": "ambiente",
+      "originalPath": "/gallery/Fachada da Filo di Latte - Gelateria e Cafeteria Gourmet.webp",
+      "product": null,
+      "alt": "Fachada da Filo di Latte",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Fachada%20da%20Filo%20di%20Latte%20-%20Gelateria%20e%20Cafeteria%20Gourmet.webp"
+    },
+    {
+      "company": "Filo di Latte — Águas Claras, Brasília",
+      "sourcePage": "https://www.gelateriafilodilatte.com.br/galeria",
+      "consultedAt": "2026-12-16",
+      "authenticity": "Oficial confirmado (publicado no domínio oficial; correspondência visual ainda não inspecionada)",
+      "authorization": "Autorização da proprietária informada pela CTG em 2026-12-17 — comprovante a arquivar (escopo: ativos publicados no site oficial)",
+      "localPath": null,
+      "width": null,
+      "height": null,
+      "format": "webp",
+      "bytes": null,
+      "sha256": null,
+      "sections": [
+        "the-filo-experience"
+      ],
+      "effects": [
+        "M05",
+        "M10",
+        "M13"
+      ],
+      "id": "galeria-menu-casa",
+      "name": "Menu da Filo di Latte",
+      "type": "ambiente",
+      "originalPath": "/gallery/Menu da Filo di Latte.webp",
+      "product": null,
+      "alt": "Menu da Filo di Latte",
+      "officialUrl": "https://www.gelateriafilodilatte.com.br/gallery/Menu%20da%20Filo%20di%20Latte.webp"
     },
     {
       "company": "Filo di Latte — Águas Claras, Brasília",

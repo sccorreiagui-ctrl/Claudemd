@@ -31,6 +31,25 @@ const gallery = [
   ["croissant-pistache-morango", "/gallery/Croissant com ganache de pistache e morango.webp", "padaria", "croissant-ganache-pistache-morango", "Croissant com ganache de pistache e morango"],
   ["croissant-morango-nutella", "/gallery/Croissant com morango e nutella.webp", "padaria", "croissant-morango-nutella", "Croissant com morango e Nutella"],
   ["croissant-queijo-presunto-pesto", "/gallery/Croissant de queijo, presunto e pesto de pistache.webp", "padaria", "croissant-queijo-presunto-pesto", "Croissant de queijo, presunto e pesto de pistache"],
+  // Fotos adicionais publicadas na galeria oficial (conferidas em 2026-12-19; legenda = nome do arquivo oficial).
+  ["edicao-kids-negresco-nutella", "/gallery/Edição Kids - Gelato com negresco e recheio de nutella.webp", "gelato", "edicao-kids-negresco-nutella", "Edição Kids — gelato com negresco e recheio de Nutella"],
+  ["soda-maca-verde", "/gallery/Soda italiana de maçã verde.webp", "bebida", "soda-italiana-maca-verde", "Soda italiana de maçã verde"],
+  ["soda-frutas-vermelhas", "/gallery/Soda italiana de frutas vermelhas.webp", "bebida", "soda-italiana-frutas-vermelhas", "Soda italiana de frutas vermelhas"],
+  ["soda-refrescante", "/gallery/Soda italiana refrescante.webp", "bebida", null, "Soda italiana refrescante"],
+  ["soda-italiana", "/gallery/Soda italiana.webp", "bebida", null, "Soda italiana"],
+  ["casquinha-trufada-tres-sabores", "/gallery/Sorvete na casquinha Artigianale, trufada com 3 sabores.webp", "gelato", null, "Sorvete na casquinha Artigianale, trufada com 3 sabores"],
+  ["casquinha-trufada-pistache", "/gallery/Sorvete na casquinha Artegianale, trufada com ganache de pistache.webp", "gelato", null, "Sorvete na casquinha Artigianale, trufada com ganache de pistache"],
+  ["cestinha-sorvete", "/gallery/Sorvete na Cestinha Artigianale.webp", "gelato", "cestinha-artigianale", "Sorvete na Cestinha Artigianale"],
+  ["gelatos-deliciosos", "/gallery/Gelatos deliciosos.webp", "gelato", null, "Gelatos deliciosos"],
+  ["pao-artesanal-a", "/gallery/Pão artesanal com creme de alho, bacon e molho de tâmara.webp", "padaria", "pao-artesanal-alho-bacon-tamara", "Pão artesanal com creme de alho, bacon e molho de tâmara"],
+  ["pao-artesanal-b", "/gallery/Delicioso pão artesanal com creme de alho, bacon e molho de tâmara.webp", "padaria", "pao-artesanal-alho-bacon-tamara", "Pão artesanal com creme de alho, bacon e molho de tâmara"],
+  ["pao-artesanal-c", "/gallery/Maravilhoso pão artesanal com creme de alho, bacon e molho de tâmara.webp", "padaria", "pao-artesanal-alho-bacon-tamara", "Pão artesanal com creme de alho, bacon e molho de tâmara"],
+  ["sandwiche-croissant-focaccia", "/gallery/Sandwiche, disponível no Croissant e na Focaccia, com creme de alho, bacon e molho de tâmara.webp", "padaria", "sandwiche-alho-bacon-tamara", "Sandwiche, disponível no croissant e na focaccia, com creme de alho, bacon e molho de tâmara"],
+  ["iogurte-kinder", "/gallery/Iogurte com frutas vermelhas e café com kinder bueno.webp", "bebida", "bebida-iogurte-frutas-vermelhas", "Iogurte com frutas vermelhas e café com Kinder Bueno"],
+  ["espaco", "/gallery/Espaço Filo di Latte.webp", "ambiente", null, "Espaço Filo di Latte"],
+  ["gelateria-cafeteria", "/gallery/Filo di Latte - Gelateria e Cafeteria Gourmet.webp", "ambiente", null, "Filo di Latte — Gelateria e Cafeteria Gourmet"],
+  ["fachada", "/gallery/Fachada da Filo di Latte - Gelateria e Cafeteria Gourmet.webp", "ambiente", null, "Fachada da Filo di Latte"],
+  ["menu-casa", "/gallery/Menu da Filo di Latte.webp", "ambiente", null, "Menu da Filo di Latte"],
 ];
 
 const products = [

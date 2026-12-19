@@ -1,6 +1,6 @@
 # Manifesto de ativos
 
-Fonte única: `src/data/assets-manifest.json` (gerado por `scripts/build-manifest.mjs`). **37 ativos oficiais identificados. Os 24 caminhos da galeria foram confirmados em 2026-12-17 (`/gallery/<nome>.webp`, 1920×1280); os demais caminhos ainda não foram validados individualmente.**
+Fonte única: `src/data/assets-manifest.json` (gerado por `scripts/build-manifest.mjs`). **55 ativos oficiais identificados. Os 24 primeiros caminhos da galeria foram confirmados em 2026-12-17 (`/gallery/<nome>.webp`, 1920×1280); outros 18 foram listados em 2026-12-19 a partir da página `/galeria` oficial (renderizada por completo) e só terão o download confirmado no primeiro `assets:fetch` com acesso à rede; os demais caminhos ainda não foram validados individualmente.**
 
 | Grupo | Qtde | IDs |
 |---|---|---|
@@ -8,7 +8,7 @@ Fonte única: `src/data/assets-manifest.json` (gerado por `scripts/build-manifes
 | Fachada/ambiente | 1 | `store-interior` |
 | Hero | 1 | `hero-gelato-cherry` |
 | Grupos do cardápio | 6 | `grupo-*` |
-| Galeria | 24 | `galeria-*` |
+| Galeria | 42 | `galeria-*` (24 + 18 adicionadas em 2026-12-19) |
 | Miniaturas de vídeo | 3 | `video-thumb-*` |
 
 Todos: `authorization` registra a autorização da proprietária informada pela CTG em 2026-12-17 (comprovante a arquivar); `localPath/width/height/bytes/sha256 = null` até o download. `officialUrl` = origem + caminho original (validade do caminho direto **não verificada**).

@@ -285,7 +285,7 @@ export default async function Home() {
           </h2>
           <Gallery items={galleryItems(galleryIds)} />
           <p className="lede" style={{ marginTop: 18, fontSize: ".9rem" }}>
-            A galeria oficial publica mais fotografias de forma dinâmica; a lista completa será incorporada após a conferência com a casa.
+            Fotografias publicadas na galeria oficial da casa; novas imagens são incorporadas após a conferência com a proprietária.
           </p>
           <div className="videos">
             {videos.map((v) => (

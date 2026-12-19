@@ -14,3 +14,5 @@
 | Domínio definitivo e QR Code | Não definido | Definir URL; QR aponta para `?origem=qr` |
 | Banco remoto | Não provisionado | Aplicar `supabase/schema.sql` só com autorização |
 | Fotografias 360° do pote de gelato (turntable) | Não produzidas | Sessão de fotos pela casa; roteiro em `docs/FRAME_SEQUENCE.md`; componente pronto e desligado |
+| Fotos oficiais de Affogato al caffè, Torta de gelato, Crepe de casquinha, Sorbet Natural e capa de "Gelatos de frutas" | Não existem no site oficial (2026-12-19); itens vêm de postagens da casa | Proprietária envia as fotos (ou autoriza o uso das postagens); até lá permanecem como "Fotografia oficial" |
+| Conferência visual das 18 fotos adicionadas à galeria (legenda ↔ conteúdo, recorte das capas Kids/Croissants) | Mapeamento por legenda do arquivo | Revisão no preview com as fotos reais |
