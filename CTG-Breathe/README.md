@@ -1,15 +1,17 @@
-# CTG Breathe — Operation Breathe V1.0
+# CTG Breathe — Operation Breathe V1.0 + Operation Simplicity V1.1
 
 Aplicativo web de bem-estar com **exercícios guiados de respiração**, organizados pela forma como a pessoa se sente.
 Funciona inteiramente no navegador: sem conta, sem backend, sem anúncios, sem analytics.
 
 > Prática de bem-estar. Não é tratamento, não faz diagnóstico e não substitui acompanhamento profissional.
-> **Status: V1.0 homologada localmente; NÃO publicada.** Leia `docs/VALIDATION.md` (o que foi e o que **não** foi verificado) e `docs/SAFETY.md` (decisões clínicas em aberto) antes de qualquer publicação.
+> **Status: V1.1 (Simplicity) homologada localmente; a V1.0 está num preview protegido na Vercel, a V1.1 ainda NÃO foi publicada.** Leia `docs/VALIDATION.md` (o que foi e o que **não** foi verificado) e `docs/SAFETY.md` (decisões clínicas em aberto) antes de qualquer publicação.
 
 ## Conteúdo
 
 - 8 categorias emocionais × 4 sessões = **32 sessões**; 10 protocolos (BR-06 e BR-10 reservados); 6 motores (M01–M06).
 - Tema escuro (padrão), claro e do sistema; movimento reduzido; português do Brasil.
+- **Início imediato (V1.1):** toda sessão abre com **30 segundos** e **1 minuto** a um toque; as durações longas ficam em "Mais durações"; ajustes e ciência ficam em "Informações e ajustes". Animação única "flor" (pétalas translúcidas) para todas as técnicas.
+- Ao final: "Retorne à sua respiração natural."
 - Botão permanente **"Estou sentindo desconforto"**; SAMU 192 / CVV 188 em `/sobre`.
 - Autoavaliação opcional (0–10) e histórico local opcional — **ambos desativados por padrão**, apagáveis.
 
@@ -30,8 +32,8 @@ Qualidade:
 ```bash
 npm run typecheck
 npm run lint
-npm test                                   # 222 testes unitários (Vitest)
-npm run test:e2e                           # 148 testes e2e (Playwright); precisa de `npm run build` antes
+npm test                                   # 304 testes unitários (Vitest)
+npm run test:e2e                           # 220 testes e2e (Playwright); precisa de `npm run build` antes
 CHROMIUM_PATH=/caminho/chromium npm run test:e2e   # se o Chromium do Playwright não estiver instalado
 npm run check                              # typecheck + lint + unitários + build + e2e
 ```

@@ -410,6 +410,8 @@ export const protocols: BreathingProtocol[] = [
     preparation: ["Mantenha os olhos preferencialmente abertos. Você pode pular qualquer instrução que cause desconforto."],
     instructions: [],
     steps: groundingSteps,
+    // Versões breves: menos etapas, cada uma com tempo para ser lida e percebida.
+    quickSteps: { 30: ["g1", "g2", "g4"], 60: ["g1", "g2", "g3", "g4"] },
     closing: ["Retorne ao seu ritmo natural."],
     safetyNotes: [
       "Esta prática de aterramento não é um tratamento para crises de pânico. Se pular alguma instrução, tudo bem.",
@@ -453,6 +455,7 @@ export const protocols: BreathingProtocol[] = [
       { id: "ex", phase: "exhale", text: "Solte o ar e permita que a região relaxe, sem forçar." },
     ],
     steps: relaxationSteps,
+    quickSteps: { 30: ["r3", "r5", "r8"], 60: ["r1", "r3", "r5", "r7", "r8"] },
     closing: ["Retorne ao seu ritmo natural."],
     safetyNotes: [
       "Esta é uma adaptação de atenção ao corpo e não reproduz o protocolo clínico de relaxamento muscular progressivo.",
@@ -493,6 +496,7 @@ export const protocols: BreathingProtocol[] = [
     ],
     instructions: [],
     steps: acceptanceSteps,
+    quickSteps: { 30: ["a1", "a4", "a5"], 60: ["a1", "a3", "a4", "a5"] },
     closing: ["Retome suas atividades quando se sentir preparado."],
     safetyNotes: [
       "Se a prática intensificar pensamentos repetitivos ou desconforto, use o apoio do ambiente ou encerre a sessão.",

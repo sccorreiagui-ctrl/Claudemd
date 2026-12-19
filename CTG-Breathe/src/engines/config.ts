@@ -9,6 +9,7 @@ import type {
   EmotionCategory,
   ExerciseSession,
   PacingType,
+  SequenceStep,
   SessionCompletionCondition,
   SessionConfiguration,
 } from "@/types";
@@ -118,8 +119,35 @@ export function defaultConfiguration(sessionId: string, prefs: PreferenceInputs 
   };
 }
 
+/**
+ * Padrões da tela de exercício (início direto): nada que exija escolha ou toques repetidos para começar.
+ *  - retenções DESLIGADAS (só entram por escolha explícita do usuário, nos protocolos em que são opcionais);
+ *  - contagem mental no BR-08 (o registro por toque continua disponível em "Informações e ajustes").
+ * Cadência, ritmo e demais restrições (inclusive as da categoria de medo) continuam vindo de `defaultConfiguration`.
+ */
+export function launcherConfiguration(sessionId: string, prefs: PreferenceInputs = {}): SessionConfiguration {
+  const base = defaultConfiguration(sessionId, prefs);
+  const { protocol } = mustGetBundle(sessionId);
+  return { ...base, holds: base.holds ?? false, countingMode: protocol.countingModes ? "mental" : base.countingMode };
+}
+
+/** Configuração final de uma execução iniciada pela tela de exercício: duração escolhida e sem etapa de acomodação. */
+export function withQuickStart(config: SessionConfiguration, completion: SessionCompletionCondition, reducedMotion: boolean): SessionConfiguration {
+  return { ...config, completion, holds: config.holds ?? false, reducedMotion, skipTransition: true };
+}
+
 export function getRhythm(protocol: BreathingProtocol, rhythmId?: string): BreathingPreset | undefined {
   return protocol.rhythms.find((r) => r.id === rhythmId) ?? protocol.rhythms.find((r) => r.id === protocol.defaultRhythmId);
+}
+
+/** Etapas efetivas: nas versões breves de protocolos sequenciais usa-se o subconjunto autorizado em `quickSteps`. */
+export function resolveSteps(protocol: BreathingProtocol, completion: SessionCompletionCondition): SequenceStep[] {
+  const steps = protocol.steps ?? [];
+  if (completion.kind !== "time") return steps;
+  const ids = (protocol.quickSteps as Record<number, string[] | undefined> | undefined)?.[completion.durationSec];
+  if (!ids) return steps;
+  const subset = ids.map((id) => steps.find((s) => s.id === id)).filter((s): s is SequenceStep => s !== undefined);
+  return subset.length > 0 ? subset : steps;
 }
 
 export function targetsFor(config: SessionConfiguration): { targetMs?: number; targetCycles?: number } {

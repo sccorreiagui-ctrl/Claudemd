@@ -43,6 +43,7 @@
   .type-secondary { font-size: var(--text-secondary); font-weight: 400; color: var(--color-muted); }
   .type-meta { font-size: var(--text-meta); font-weight: 500; letter-spacing: 0.01em; color: var(--color-muted); }
   .type-timer { font-size: var(--text-timer); font-weight: 300; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .type-clock { font-size: clamp(1.75rem, 1.5rem + 1.2vw, 2.25rem); font-weight: 300; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; color: var(--color-text); }
   .type-phase { font-size: var(--text-phase); font-weight: 500; line-height: 1.2; }
   .tabular { font-variant-numeric: tabular-nums; }
 
@@ -140,6 +141,7 @@
     padding: var(--space-4); background: var(--color-surface);
     transition: border-color var(--motion-fast) ease, background-color var(--motion-fast) ease;
   }
+  .radio-card .type-secondary { color: var(--color-muted-on-elevated); }
   .radio-card:has(input:checked) { border-color: var(--color-primary); background: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface)); box-shadow: inset 0 0 0 1px var(--color-primary); }
   .radio-card:has(input:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 3px; }
   .radio-card input { margin-top: 4px; width: 20px; height: 20px; accent-color: var(--color-primary); flex: none; }
@@ -173,30 +175,24 @@
     dialog.sheet[open] { animation: sheet-in var(--motion-normal) var(--ease-out) both; }
   }
 
-  /* ---------- Esfera respiratória ---------- */
-  .visual-box { position: relative; width: min(64vw, 32dvh, 21rem); aspect-ratio: 1; margin: var(--space-4) auto; display: grid; place-items: center; }
-  .orb-core, .orb-glow, .orb-ring { position: absolute; inset: 0; border-radius: 50%; will-change: transform, opacity; transform-origin: center; }
-  .orb-core {
-    background:
-      radial-gradient(circle at 50% 38%, var(--orb-center) 0%, var(--orb-mid) 52%, var(--orb-edge) 100%);
-    box-shadow: inset 0 -10px 30px rgb(0 0 0 / 0.18), inset 0 6px 22px rgb(255 255 255 / 0.12), 0 0 0 1px color-mix(in srgb, var(--color-primary) 55%, transparent);
+  /* ---------- Flor respiratória (visual único do CTG Breathe) ---------- */
+  /* Decorativo: nunca captura toque/clique (o brilho extrapola a caixa e cobre botões vizinhos). */
+  .bloom { position: relative; width: min(72vw, 38dvh, 22rem); aspect-ratio: 1; margin: var(--space-3) auto; display: grid; place-items: center; pointer-events: none; overflow: clip; }
+  .bloom[data-size="compact"] { width: min(56vw, 26dvh, 15rem); }
+  .bloom-layer, .bloom-glow, .bloom-core { position: absolute; inset: 0; will-change: transform, opacity; transform-origin: center; }
+  .bloom-layer svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .bloom-petals ellipse { stroke: color-mix(in srgb, var(--color-primary) 38%, transparent); stroke-width: 0.7; }
+  /* O brilho fica DENTRO da caixa (overflow: clip no .bloom): fora dela gerava rolagem horizontal em telas estreitas. */
+  .bloom-glow { inset: 0; background: radial-gradient(circle closest-side, var(--orb-glow) 0%, transparent 100%); }
+  .bloom-core {
+    inset: 38%; border-radius: 50%;
+    background: radial-gradient(circle at 50% 40%, var(--orb-center) 0%, color-mix(in srgb, var(--orb-mid) 70%, transparent) 70%, transparent 100%);
+    opacity: 0.85;
   }
-  .orb-glow { background: radial-gradient(circle, var(--orb-glow) 0%, transparent 68%); inset: -22%; }
-  .orb-ring { border: 1.5px solid color-mix(in srgb, var(--color-primary) 42%, transparent); }
-  .orb-marker { position: absolute; border: 1.5px dashed color-mix(in srgb, var(--color-muted) 70%, transparent); border-radius: 50%; inset: 0; pointer-events: none; }
-
-  /* Campo ambiental sem cadência */
-  .ambient-field { position: relative; width: min(64vw, 30dvh, 19rem); aspect-ratio: 1; margin: var(--space-4) auto; }
-  .ambient-blob { position: absolute; border-radius: 50%; filter: blur(26px); opacity: 0.55; animation: ambient-drift 18s ease-in-out infinite alternate; }
-  .ambient-blob.b1 { inset: 8% 18% 22% 6%; background: radial-gradient(circle, var(--orb-mid), transparent 70%); }
-  .ambient-blob.b2 { inset: 22% 4% 6% 24%; background: radial-gradient(circle, var(--orb-center), transparent 70%); animation-duration: 24s; animation-delay: -6s; opacity: 0.4; }
-  .ambient-blob.b3 { inset: 30% 30% 30% 30%; background: radial-gradient(circle, var(--orb-glow), transparent 75%); animation-duration: 30s; animation-delay: -12s; }
-  [data-dim="true"] .ambient-blob { opacity: 0.28; }
-  [data-dim="true"] .orb-core { filter: brightness(0.82) saturate(0.9); }
-
-  /* Barra de progresso */
-  .progress-track { height: 6px; border-radius: var(--radius-full); background: var(--color-elevated); overflow: hidden; }
-  .progress-fill { height: 100%; width: 100%; background: var(--color-primary); transform-origin: left center; transform: scaleX(0); border-radius: inherit; will-change: transform; }
+  .bloom[data-dim="true"] { filter: brightness(0.82) saturate(0.9); }
+  /* Repouso (respiração natural, pausa, tela inicial): deriva lentíssima, sem cadência. */
+  .bloom[data-ambient="true"] .bloom-drift { animation: bloom-drift 120s linear infinite; }
+  .bloom[data-ambient="true"] .bloom-drift[data-dir="ccw"] { animation-direction: reverse; animation-duration: 160s; }
 
   /* Indicadores circulares (BR-08) */
   .count-dot {
@@ -206,14 +202,6 @@
     transition: background-color var(--motion-normal) ease, border-color var(--motion-normal) ease, transform var(--motion-normal) var(--ease-out);
   }
   .count-dot[data-on="true"] { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); transform: scale(1.06); }
-
-  /* Mapa corporal */
-  .body-region { fill: var(--color-elevated); stroke: var(--color-border-strong); stroke-width: 1.4; transition: fill var(--motion-slow) ease, stroke var(--motion-slow) ease, filter var(--motion-slow) ease; }
-  .body-region[data-active="true"] { fill: color-mix(in srgb, var(--color-primary) 78%, transparent); stroke: var(--color-primary); filter: drop-shadow(0 0 8px var(--orb-glow)); }
-
-  /* Caixa (BR-04) */
-  .box-side { stroke: var(--color-border-strong); stroke-width: 3; stroke-linecap: round; transition: stroke var(--motion-fast) ease; }
-  .box-side[data-active="true"] { stroke: var(--color-primary); stroke-width: 4.5; }
 
   .fade-swap { animation: fade-in var(--motion-normal) ease both; }
   .page-enter { animation: page-in var(--motion-normal) var(--ease-out) both; }
@@ -241,10 +229,7 @@
 @keyframes page-in { from { transform: translateY(6px); } to { transform: none; } }
 @keyframes sheet-up { from { transform: translateY(32px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes sheet-in { from { transform: scale(0.97); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes ambient-drift {
-  from { transform: translate3d(-4%, -3%, 0) scale(1); }
-  to { transform: translate3d(5%, 4%, 0) scale(1.08); }
-}
+@keyframes bloom-drift { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
 /* ---------- Movimento reduzido ---------- */
 /* Aplicado por preferência explícita (data-motion) ou, sem preferência salva, pelo sistema. */
@@ -256,6 +241,5 @@
   transition-duration: 0.001ms !important;
   scroll-behavior: auto !important;
 }
-[data-motion="reduced"] .ambient-blob { animation: none; }
-[data-motion="reduced"] .orb-glow { opacity: 0.5 !important; }
+[data-motion="reduced"] .bloom-drift { animation: none !important; }
 [data-motion="reduced"] .card-link:hover, [data-motion="reduced"] .btn:hover { transform: none; }

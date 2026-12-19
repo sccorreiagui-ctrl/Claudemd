@@ -36,4 +36,29 @@ test.describe("catálogo completo", () => {
       expect(problems).toEqual([]);
     });
   }
+
+  // Homologação V1.1: as 32 sessões em 30 s e 1 min, do início ao resumo, com texto, cronômetro e flor coerentes.
+  for (const s of sessions) {
+    for (const sec of [30, 60] as const) {
+      test(`sessão ${s.id} em ${sec} s: executa até a mensagem final`, async ({ page }) => {
+        const problems = collectConsoleProblems(page);
+        await installClock(page);
+        await openSession(page, s.id);
+        await freezeClock(page);
+        await startNow(page, { duration: { sec } });
+        await expect(page.getByTestId("bloom")).toBeVisible();
+        for (let t = 0; t < sec; t += 5) {
+          await expect(page.getByTestId("phase-label")).not.toBeEmpty();
+          await page.clock.runFor(Math.min(5000, sec * 1000 - t * 1000));
+        }
+        await page.clock.runFor(600);
+        await expect.poll(() => page.getByTestId("run-shell").getAttribute("data-state")).toBe("closing");
+        await expect(page.getByTestId("phase-label")).toHaveText("Retorne à sua respiração natural.");
+        await page.clock.runFor(5_500);
+        await expect(page.getByTestId("session-summary")).toBeVisible();
+        await expect(page.getByTestId("summary-time")).toHaveText(sec === 30 ? "00:30" : "01:00");
+        expect(problems).toEqual([]);
+      });
+    }
+  }
 });

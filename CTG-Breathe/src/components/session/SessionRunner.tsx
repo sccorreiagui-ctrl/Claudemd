@@ -16,7 +16,6 @@ import type { SessionConfiguration, SessionSummary as Summary } from "@/types";
 import { historyStore } from "@/utils/history";
 import { PhaseIndicator } from "./PhaseIndicator";
 import { SessionControls } from "./SessionControls";
-import { SessionProgress } from "./SessionProgress";
 import { SessionSummary } from "./SessionSummary";
 import { SessionTimer } from "./SessionTimer";
 
@@ -111,13 +110,13 @@ export function SessionRunner({ bundle, config, before, categoryHref, onRepeat }
 
   return (
     <div className="run-shell" data-dim={dim} data-state={runtime?.state ?? "starting"} data-testid="run-shell">
-      <header className="container-narrow flex items-center justify-between gap-3 py-4 pt-[max(var(--space-4),env(safe-area-inset-top))]">
-        <p className="type-meta">
-          {category.short} · {session.name}
-        </p>
+      <header className="container-narrow pb-1 pt-[max(var(--space-4),env(safe-area-inset-top))] text-center">
+        <h1 className="type-meta" data-testid="run-title">
+          {session.name}
+        </h1>
       </header>
 
-      <main className="container-narrow flex flex-1 flex-col items-center justify-center gap-6 pb-4 text-center" id="conteudo">
+      <main className="container-narrow flex flex-1 flex-col items-center justify-center gap-3 pb-2 text-center" id="conteudo">
         {runtime && controller ? (
           ended && summary ? (
             <SessionSummary
@@ -144,8 +143,6 @@ export function SessionRunner({ bundle, config, before, categoryHref, onRepeat }
               <BreathVisual animation={config.animation} controller={controller} runtime={runtime} reducedMotion={reduced} dim={dim} />
               <PhaseIndicator runtime={runtime} engine={protocol.engine} />
               <SessionTimer runtime={runtime} />
-              <SessionProgress controller={controller} value={runtime.progress} />
-              <SessionControls controller={controller} runtime={runtime} protocol={protocol} onEnd={() => controller.end()} />
             </>
           )
         ) : (
@@ -155,13 +152,12 @@ export function SessionRunner({ bundle, config, before, categoryHref, onRepeat }
         )}
       </main>
 
-      {runtime && !ended ? (
-        <footer className="container-narrow flex flex-col items-center gap-2 pb-2">
-          {!discomfort ? (
-            <button type="button" className="btn btn-safety w-full sm:w-auto" onClick={() => controller?.reportDiscomfort()} data-testid="discomfort-button">
-              Estou sentindo desconforto
-            </button>
-          ) : null}
+      {runtime && controller && !ended && !discomfort ? (
+        <footer className="container-narrow flex flex-col items-center gap-3 pb-1 pt-2">
+          <SessionControls controller={controller} runtime={runtime} protocol={protocol} onEnd={() => controller.end()} />
+          <button type="button" className="btn btn-safety w-full max-w-[28rem]" onClick={() => controller.reportDiscomfort()} data-testid="discomfort-button">
+            Estou sentindo desconforto
+          </button>
         </footer>
       ) : null}
     </div>

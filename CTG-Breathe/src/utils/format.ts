@@ -29,5 +29,6 @@ export function spokenTime(ms: number): string {
 }
 
 export function formatCompletion(c: SessionCompletionCondition): string {
-  return c.kind === "time" ? `${Math.round(c.durationSec / 60)} min` : c.cycles === 1 ? "1 ciclo" : `1–${c.cycles} ciclos`;
+  if (c.kind === "cycles") return c.cycles === 1 ? "1 ciclo" : `1–${c.cycles} ciclos`;
+  return c.durationSec < 60 || c.durationSec % 60 !== 0 ? `${c.durationSec} s` : `${c.durationSec / 60} min`;
 }

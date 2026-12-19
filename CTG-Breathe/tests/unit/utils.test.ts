@@ -165,6 +165,8 @@ describe("formatação", () => {
   });
   it("rotula duração ou ciclos", () => {
     expect(formatCompletion({ kind: "time", durationSec: 180 })).toBe("3 min");
+    expect(formatCompletion({ kind: "time", durationSec: 30 })).toBe("30 s");
+    expect(formatCompletion({ kind: "time", durationSec: 60 })).toBe("1 min");
     expect(formatCompletion({ kind: "cycles", cycles: 3 })).toBe("1–3 ciclos");
   });
 });

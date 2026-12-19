@@ -1,12 +1,20 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { freezeClock, installClock, openSession, seedPrefs, startNow } from "./helpers";
+import { freezeClock, installClock, openDetails, openSession, seedPrefs, startNow } from "./helpers";
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
 /** Espera as animações CSS terminarem (axe mede contraste com a opacidade corrente). */
 async function settle(page: Page) {
-  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))));
+  // só animações finitas: a deriva ambiente da flor é infinita (120 s) e nunca "termina"
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((a) => a.effect?.getComputedTiming().iterations !== Infinity)
+        .map((a) => a.finished.catch(() => undefined)),
+    ),
+  );
 }
 
 async function audit(page: Page, label: string) {
@@ -28,6 +36,14 @@ for (const theme of ["dark", "light"] as const) {
         await audit(page, path);
       });
     }
+
+    test("tela de exercício com 'Mais durações' e 'Informações e ajustes' abertos", async ({ page }) => {
+      await page.goto("/sessao/foco-organizar-a-atencao/");
+      await page.getByTestId("more-durations").click();
+      await openDetails(page);
+      await settle(page);
+      await audit(page, "tela de exercício expandida");
+    });
 
     test("configurações abertas", async ({ page }) => {
       await page.goto("/");
@@ -56,9 +72,9 @@ for (const theme of ["dark", "light"] as const) {
   });
 }
 
-test("navegação por teclado: Tab alcança Começar e Enter inicia", async ({ page }) => {
+test("navegação por teclado: Tab alcança '30 segundos' e Enter inicia", async ({ page }) => {
   await page.goto("/sessao/ansiedade-desacelerar/");
-  const start = page.getByTestId("start-button");
+  const start = page.getByTestId("start-30");
   for (let i = 0; i < 40; i++) {
     await page.keyboard.press("Tab");
     if (await start.evaluate((el) => el === document.activeElement)) break;
@@ -68,7 +84,7 @@ test("navegação por teclado: Tab alcança Começar e Enter inicia", async ({ p
   await expect(page.getByTestId("run-shell")).toBeVisible();
 });
 
-test("movimento reduzido do sistema: data-motion=reduced e amplitude da esfera reduzida", async ({ browser }) => {
+test("movimento reduzido do sistema: data-motion=reduced e amplitude da flor reduzida e sem rotação", async ({ browser }) => {
   const ctx = await browser.newContext({ reducedMotion: "reduce" });
   const page = await ctx.newPage();
   await installClock(page);
@@ -81,12 +97,19 @@ test("movimento reduzido do sistema: data-motion=reduced e amplitude da esfera r
     await page.clock.runFor(1000);
     scales.push(
       await page.evaluate(() => {
-        const m = /scale\(([\d.]+)\)/.exec((document.querySelector(".orb-core") as HTMLElement).style.transform);
+        const m = /scale\(([\d.]+)\)/.exec((document.querySelectorAll(".bloom-layer")[1] as HTMLElement).style.transform);
         return m ? parseFloat(m[1]!) : 0;
       }),
     );
   }
   expect(Math.max(...scales) - Math.min(...scales)).toBeLessThan(0.2);
   expect(Math.min(...scales)).toBeGreaterThan(0.8);
+  // sem deriva decorativa nem rotação com movimento reduzido
+  const motion = await page.evaluate(() => ({
+    rotate: (document.querySelectorAll(".bloom-layer")[1] as HTMLElement).style.transform,
+    drift: getComputedStyle(document.querySelector(".bloom-drift") as Element).animationName,
+  }));
+  expect(motion.rotate).toMatch(/^rotate\(0(\.0+)?deg\)/);
+  expect(motion.drift).toBe("none");
   await ctx.close();
 });

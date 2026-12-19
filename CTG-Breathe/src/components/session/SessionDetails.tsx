@@ -3,19 +3,16 @@
 import { useId } from "react";
 import { ShieldAlert } from "lucide-react";
 import { EvidencePanel } from "@/components/exercises/EvidencePanel";
-import { allowedAnimations, allowedPacings, allowedRhythms, resolveContent, type SessionBundle } from "@/engines/config";
-import { validateConfiguration } from "@/engines/safety";
+import { allowedPacings, allowedRhythms, resolveContent, type SessionBundle } from "@/engines/config";
 import { GENERAL_SAFETY_NOTES } from "@/data/labels";
 import { FEAR_CATEGORY_ID } from "@/data/emotions";
-import type { AnimationType, PacingType, SessionConfiguration } from "@/types";
-import { formatCompletion } from "@/utils/format";
+import type { PacingType, SessionConfiguration } from "@/types";
 import { EmotionAssessment } from "./EmotionAssessment";
 
 interface Props {
   bundle: SessionBundle;
   config: SessionConfiguration;
   onChange: (patch: Partial<SessionConfiguration>) => void;
-  onStart: () => void;
   assessmentEnabled: boolean;
   before?: number;
   onBeforeChange: (v: number | undefined) => void;
@@ -26,40 +23,21 @@ const PACING_LABEL: Record<PacingType, string> = {
   natural: "No meu ritmo natural",
   manual: "No meu ritmo (manual)",
 };
-const ANIMATION_LABEL: Partial<Record<AnimationType, string>> = {
-  orb: "Esfera",
-  wave: "Ondas",
-  ambient: "Campo ambiental",
-  none: "Sem animação",
-};
 
-export function SessionSetup({ bundle, config, onChange, onStart, assessmentEnabled, before, onBeforeChange }: Props) {
-  const { session, protocol, category } = bundle;
+/**
+ * Informações e ajustes — conteúdo SECUNDÁRIO da tela de exercício: preparação, avisos de segurança,
+ * opções da técnica e evidências. Nada aqui é obrigatório para praticar.
+ */
+export function SessionDetails({ bundle, config, onChange, assessmentEnabled, before, onBeforeChange }: Props) {
+  const { protocol, category } = bundle;
   const content = resolveContent(protocol, config.variant);
   const rhythms = allowedRhythms(bundle);
   const pacings = allowedPacings(bundle);
-  const animations = allowedAnimations(protocol);
   const needsConsent = Boolean(protocol.safety.requiresExplicitRetentionConsent) && category.id !== FEAR_CATEGORY_ID;
-  const errors = validateConfiguration(config, true);
-  const blocked = errors.length > 0;
   const helpId = useId();
 
-  const timeOptions = config.completion.kind === "time" ? protocol.availableDurations : [];
-  const cycleOptions = config.completion.kind === "cycles" ? (protocol.cycleOptions ?? []) : [];
-
   return (
-    <div className="flex flex-col gap-6" data-testid="session-setup">
-      <header className="flex flex-col gap-2">
-        <p className="type-meta">{category.name}</p>
-        <h1 className="type-page" data-testid="session-title">
-          {session.name}
-        </h1>
-        <p className="type-body text-muted">{protocol.summary}</p>
-        <p className="type-meta">
-          {protocol.technicalName} · {formatCompletion(config.completion)}
-        </p>
-      </header>
-
+    <div className="flex flex-col gap-6 text-left" data-testid="session-details">
       <section className="panel flex flex-col gap-4" aria-labelledby="prep-title">
         <h2 id="prep-title" className="type-component">
           Antes de começar
@@ -85,49 +63,11 @@ export function SessionSetup({ bundle, config, onChange, onStart, assessmentEnab
         {category.note ? <p className="type-secondary">{category.note}</p> : null}
       </section>
 
-      {(timeOptions.length > 1 || cycleOptions.length > 1 || rhythms.length > 1 || pacings.length > 1 || animations.length > 1 || protocol.countingModes || needsConsent) && (
+      {(rhythms.length > 1 || pacings.length > 1 || protocol.countingModes || needsConsent) && (
         <section className="panel flex flex-col gap-6" aria-labelledby="options-title">
           <h2 id="options-title" className="type-component">
             Ajustes
           </h2>
-
-          {timeOptions.length > 1 ? (
-            <fieldset className="flex flex-col gap-2">
-              <legend className="type-body mb-1 font-medium">Duração</legend>
-              <div className="flex flex-wrap gap-2">
-                {timeOptions.map((m) => (
-                  <label key={m} className="chip">
-                    <input
-                      type="radio"
-                      name="duration"
-                      checked={config.completion.kind === "time" && config.completion.durationSec === m * 60}
-                      onChange={() => onChange({ completion: { kind: "time", durationSec: m * 60 } })}
-                    />
-                    <span>{m} min</span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-          ) : null}
-
-          {cycleOptions.length > 1 ? (
-            <fieldset className="flex flex-col gap-2">
-              <legend className="type-body mb-1 font-medium">Número de ciclos</legend>
-              <div className="flex flex-wrap gap-2">
-                {cycleOptions.map((n) => (
-                  <label key={n} className="chip">
-                    <input
-                      type="radio"
-                      name="cycles"
-                      checked={config.completion.kind === "cycles" && config.completion.cycles === n}
-                      onChange={() => onChange({ completion: { kind: "cycles", cycles: n } })}
-                    />
-                    <span>{n === 1 ? "1 ciclo" : `${n} ciclos`}</span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-          ) : null}
 
           {pacings.length > 1 ? (
             <fieldset className="flex flex-col gap-2">
@@ -188,25 +128,11 @@ export function SessionSetup({ bundle, config, onChange, onStart, assessmentEnab
             </fieldset>
           ) : null}
 
-          {animations.length > 1 ? (
-            <fieldset className="flex flex-col gap-2">
-              <legend className="type-body mb-1 font-medium">Visual</legend>
-              <div className="flex flex-wrap gap-2">
-                {animations.map((a) => (
-                  <label key={a} className="chip">
-                    <input type="radio" name="animation" checked={config.animation === a} onChange={() => onChange({ animation: a })} />
-                    <span>{ANIMATION_LABEL[a] ?? a}</span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-          ) : null}
-
           {needsConsent ? (
             <fieldset className="flex flex-col gap-2" aria-describedby={helpId} data-testid="holds-consent">
               <legend className="type-body mb-1 font-medium">Pausas na respiração</legend>
               <p id={helpId} className="type-secondary mb-1">
-                Este exercício pode incluir breves pausas com os pulmões cheios ou vazios. Escolha com consciência — você pode remover as pausas a qualquer momento.
+                Por padrão este exercício começa SEM pausas. Se quiser, você pode incluir breves pausas com os pulmões cheios ou vazios — escolha com consciência; é possível removê-las a qualquer momento.
               </p>
               <div className="flex flex-col gap-2">
                 <label className="radio-card">
@@ -217,9 +143,9 @@ export function SessionSetup({ bundle, config, onChange, onStart, assessmentEnab
                   </span>
                 </label>
                 <label className="radio-card">
-                  <input type="radio" name="holds" checked={config.holds === false} onChange={() => onChange({ holds: false })} data-testid="holds-no" />
+                  <input type="radio" name="holds" checked={config.holds !== true} onChange={() => onChange({ holds: false })} data-testid="holds-no" />
                   <span className="flex flex-col gap-1">
-                    <span className="type-body font-medium">Sem pausas</span>
+                    <span className="type-body font-medium">Sem pausas (padrão)</span>
                     <span className="type-secondary">Respiração regular e simétrica, sem retenções.</span>
                   </span>
                 </label>
@@ -242,19 +168,6 @@ export function SessionSetup({ bundle, config, onChange, onStart, assessmentEnab
       ) : null}
 
       <EvidencePanel protocol={protocol} />
-
-      <div className="flex flex-col gap-3">
-        <button type="button" className="btn btn-primary btn-lg w-full sm:w-auto sm:self-start" onClick={onStart} disabled={blocked} data-testid="start-button">
-          Começar
-        </button>
-        {blocked ? (
-          <p className="type-secondary" role="status" data-testid="start-blocked">
-            {needsConsent && config.holds === undefined ? "Escolha se deseja incluir pausas para continuar." : errors[0]?.message}
-          </p>
-        ) : (
-          <p className="type-meta">Durante a prática, o botão &ldquo;Estou sentindo desconforto&rdquo; ficará sempre visível.</p>
-        )}
-      </div>
     </div>
   );
 }

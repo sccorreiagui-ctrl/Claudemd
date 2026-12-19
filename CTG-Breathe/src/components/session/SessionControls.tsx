@@ -11,101 +11,89 @@ interface Props {
   onEnd: () => void;
 }
 
-/** Controles contextuais. "Encerrar" é sempre imediato e sem confirmação. */
+/**
+ * Controles da prática, no rodapé (alcance do polegar). Linha principal: Pausar/Retomar e Encerrar —
+ * "Encerrar" é sempre imediato e sem confirmação. Ações específicas de cada técnica ficam em uma linha
+ * secundária discreta; a técnica manual (BR-02) e a contagem interativa (BR-08) têm um botão principal.
+ */
 export function SessionControls({ controller, runtime, protocol, onEnd }: Props) {
   const { state } = runtime;
   const running = state === "running";
   const paused = state === "paused" && runtime.pauseReason !== "discomfort";
   const transition = state === "initial-transition";
+  const closing = state === "closing";
   const engine = protocol.engine;
 
   const canSwitchNatural = engine === "M01" && running && runtime.pacing === "timed" && protocol.safety.allowNaturalPacing;
+  const manualPrimary = running && engine === "M02" && runtime.pacing === "manual" && runtime.manualNextLabel;
+  const skipStep = running && (engine === "M05" || engine === "M06") && runtime.manualNextLabel;
+  const secondary = canSwitchNatural || skipStep || (running && engine === "M06") || (running && engine === "M02" && runtime.holdsActive);
 
   return (
     <div className="flex w-full flex-col items-center gap-3" data-testid="session-controls">
-      {/* Ação principal da prática (varia conforme o motor) */}
       {running && engine === "M04" && runtime.count?.interactive ? (
-        <div className="flex w-full flex-col items-center gap-3 sm:flex-row sm:justify-center">
-          <button
-            type="button"
-            className="btn btn-primary btn-lg w-full sm:w-auto"
-            onClick={() => controller.act({ type: "count" })}
-            data-testid="count-button"
-          >
+        <div className="flex w-full flex-col items-center gap-3">
+          <button type="button" className="btn btn-primary btn-lg w-full max-w-[28rem]" onClick={() => controller.act({ type: "count" })} data-testid="count-button">
             Registrei uma respiração
           </button>
-          <button type="button" className="btn btn-secondary" onClick={() => controller.act({ type: "reset-count" })} data-testid="reset-count">
+          <button type="button" className="btn btn-ghost" onClick={() => controller.act({ type: "reset-count" })} data-testid="reset-count">
             Recomeçar a contagem
           </button>
         </div>
       ) : null}
 
-      {running && runtime.manualNextLabel ? (
-        <button
-          type="button"
-          className={`btn ${engine === "M02" ? "btn-primary btn-lg" : "btn-secondary"} w-full sm:w-auto`}
-          onClick={() => controller.act({ type: "advance" })}
-          data-testid="advance-button"
-        >
+      {manualPrimary ? (
+        <button type="button" className="btn btn-primary btn-lg w-full max-w-[28rem]" onClick={() => controller.act({ type: "advance" })} data-testid="advance-button">
           <SkipForward size={20} aria-hidden="true" />
           {runtime.manualNextLabel}
         </button>
       ) : null}
 
-      {running && engine === "M06" ? (
-        <button
-          type="button"
-          className="btn btn-secondary w-full sm:w-auto"
-          aria-pressed={Boolean(runtime.groundingActive)}
-          onClick={() => controller.act({ type: "toggle-grounding" })}
-          data-testid="grounding-button"
-        >
-          {runtime.groundingActive ? "Retomar a prática" : "Voltar ao ambiente"}
-        </button>
-      ) : null}
-
-      {running && engine === "M02" && runtime.holdsActive ? (
-        <button type="button" className="btn btn-secondary w-full sm:w-auto" onClick={() => controller.act({ type: "disable-holds" })} data-testid="disable-holds">
-          Continuar sem pausas
-        </button>
-      ) : null}
-
-      {canSwitchNatural ? (
-        <button
-          type="button"
-          className="btn btn-ghost w-full sm:w-auto"
-          onClick={() => controller.act({ type: "set-pacing", pacing: "natural" })}
-          data-testid="switch-natural"
-        >
-          <Wind size={20} aria-hidden="true" />
-          Respirar no meu ritmo
-        </button>
-      ) : null}
-
-      {transition ? (
-        <button type="button" className="btn btn-secondary w-full sm:w-auto" onClick={() => controller.skipTransition()} data-testid="skip-transition">
-          Começar agora
-        </button>
-      ) : null}
-
-      <div className="flex w-full flex-col-reverse items-stretch gap-3 sm:flex-row sm:justify-center">
-        <button type="button" className="btn btn-ghost" onClick={onEnd} data-testid="end-button">
-          <Square size={18} aria-hidden="true" />
-          Encerrar
-        </button>
+      <div className="grid w-full max-w-[28rem] grid-cols-2 gap-3">
         {running || transition ? (
-          <button type="button" className="btn btn-secondary" onClick={() => controller.pause("user")} data-testid="pause-button">
+          <button type="button" className="btn btn-secondary btn-lg" onClick={() => controller.pause("user")} data-testid="pause-button">
             <Pause size={20} aria-hidden="true" />
             Pausar
           </button>
-        ) : null}
-        {paused ? (
+        ) : paused ? (
           <button type="button" className="btn btn-primary btn-lg" onClick={() => controller.resume()} data-testid="resume-button">
             <Play size={20} aria-hidden="true" />
             Retomar
           </button>
-        ) : null}
+        ) : (
+          <span aria-hidden="true" />
+        )}
+        <button type="button" className="btn btn-secondary btn-lg" onClick={onEnd} data-testid="end-button">
+          <Square size={18} aria-hidden="true" />
+          {closing ? "Concluir" : "Encerrar"}
+        </button>
       </div>
+
+      {secondary ? (
+        <div className="flex flex-wrap justify-center gap-x-2 gap-y-1" data-testid="secondary-controls">
+          {skipStep ? (
+            <button type="button" className="btn btn-ghost" onClick={() => controller.act({ type: "advance" })} data-testid="advance-button">
+              {runtime.manualNextLabel}
+            </button>
+          ) : null}
+          {running && engine === "M06" ? (
+            <button type="button" className="btn btn-ghost" aria-pressed={Boolean(runtime.groundingActive)} onClick={() => controller.act({ type: "toggle-grounding" })} data-testid="grounding-button">
+              {runtime.groundingActive ? "Retomar a prática" : "Voltar ao ambiente"}
+            </button>
+          ) : null}
+          {running && engine === "M02" && runtime.holdsActive ? (
+            <button type="button" className="btn btn-ghost" onClick={() => controller.act({ type: "disable-holds" })} data-testid="disable-holds">
+              Continuar sem pausas
+            </button>
+          ) : null}
+          {canSwitchNatural ? (
+            <button type="button" className="btn btn-ghost" onClick={() => controller.act({ type: "set-pacing", pacing: "natural" })} data-testid="switch-natural">
+              <Wind size={20} aria-hidden="true" />
+              Respirar no meu ritmo
+            </button>
+          ) : null}
+        </div>
+      ) : null}
     </div>
   );
 }

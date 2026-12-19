@@ -151,6 +151,12 @@ export interface BreathingProtocol {
   preparation: string[];
   instructions: Instruction[];
   steps?: SequenceStep[];
+  /**
+   * Etapas usadas nas versões breves (30 s / 1 min) de protocolos sequenciais: ids em ordem.
+   * Reduz o NÚMERO DE ETAPAS (não há cadência respiratória a preservar nesses motores) para que cada
+   * orientação continue legível. Ausente = usa todas as etapas.
+   */
+  quickSteps?: Partial<Record<30 | 60, string[]>>;
   closing: string[];
   naturalInstruction?: string;
   comfortNote?: string;
@@ -242,7 +248,6 @@ export interface SessionRuntime {
   manualNextLabel?: string;
   groundingActive?: boolean;
   transitionRemainingSec?: number;
-  closingMessage?: string;
 }
 
 export interface SessionSummary {

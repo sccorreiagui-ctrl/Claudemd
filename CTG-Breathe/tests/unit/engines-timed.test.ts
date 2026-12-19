@@ -99,7 +99,7 @@ describe("M01 — BR-01 Respiração diafragmática", () => {
     expect(h.c.getSnapshot().remainingMs).toBe(1000);
     run(h, 100);
     expect(h.c.state).toBe("closing");
-    expect(h.c.getSnapshot().instruction).toBe("Retorne ao seu ritmo natural.");
+    expect(h.c.getSnapshot().phaseLabel).toBe("Retorne à sua respiração natural.");
     expect(h.c.getSnapshot().completedCycles).toBe(30);
     run(h, 5000);
     expect(h.c.state).toBe("completed");

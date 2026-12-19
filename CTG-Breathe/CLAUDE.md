@@ -13,6 +13,13 @@ Guia para agentes que mexem neste projeto. Linguagem de produto: **português do
 7. **Tokens centralizados** (`src/styles/tokens.css`). Texto secundário sobre superfície elevada usa `--color-muted-on-elevated` (o `muted` puro reprova contraste no tema claro).
 8. Não inventar logotipo institucional. A marca é tipográfica provisória.
 
+## Execução V1.1 (Simplicity)
+
+- Início: `SessionLauncher` (30 s / 1 min / "Mais durações" / "Informações e ajustes" → `SessionDetails`). Padrões em `launcherConfiguration()`; `withQuickStart()` pula a transição. Durações rápidas em `src/data/durations.ts`; sequenciais usam `quickSteps`.
+- Um único visual (`BloomVisual`); decorativo ⇒ **`pointer-events: none`**, nunca remover. BR-08 interativo mantém `BreathCounter`.
+- Mensagem final fixa: `RETURN_TO_NATURAL` ("Retorne à sua respiração natural."). Tela de prática sem códigos de protocolo nem texto científico.
+- testids: `start-30`, `start-60`, `more-durations`, `start-min-N`, `info-toggle`, `session-details`, `phase-label`, `summary-time`.
+
 ## Convenções
 
 - TypeScript estrito (`noUncheckedIndexedAccess`). Não suprimir erros de TS/ESLint; o lint inclui regras do React Compiler (nada de `setState` síncrono em efeito — use derivação ou `useExternalValue`).

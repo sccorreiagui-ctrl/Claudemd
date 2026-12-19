@@ -18,9 +18,18 @@ src/
 
 Dados são **completamente separados** de componentes. Tempos nos dados estão em segundos; o runtime trabalha em milissegundos.
 
+## Experiência de execução (V1.1 — Operation Simplicity)
+
+- `SessionLauncher` (tela de abertura da sessão): nome, `BloomVisual` em repouso, botões **30 segundos** / **1 minuto** (`start-30`, `start-60`), "Mais durações" (`more-durations`), aviso curto de segurança e "Informações e ajustes" (`SessionDetails`: preparo, ajustes, pausas com consentimento, ciência). Os padrões vêm de `launcherConfiguration()` (`src/engines/config.ts`): **pausas desligadas**, contagem BR-08 **mental**; `withQuickStart()` acrescenta `skipTransition: true` (sem os 5 s de acomodação).
+- `SessionRunner` (tela de prática): somente nome do exercício, instrução de fase, animação, cronômetro, Pausar/Retomar, Encerrar e o botão de desconforto. Sem códigos de protocolo, sem texto científico.
+- Durações rápidas (`src/data/durations.ts`): 30 s e 60 s são autorizadas para **todos** os protocolos na validação (`isQuickDuration`). A cadência **não** é alterada; a sessão termina exatamente no alvo (ciclo incompleto não é contado). Para os sequenciais (BR-09, BR-11, BR-12) o campo `quickSteps` seleciona um subconjunto de etapas (cada uma ≥ 7 s).
+- Animação única `BloomVisual` (3 camadas de pétalas SVG, brilho e núcleo; sem biblioteca). Lê apenas o `VisualFrame`. Fora de `running` (pausa, encerramento, tela inicial) o controlador devolve um quadro de repouso (nível 0,5, `ambient`), e `useVisualFrame` assenta a forma suavemente. O elemento é decorativo e tem `pointer-events: none` (o brilho extrapola a caixa e já interceptou cliques nos botões — bug encontrado pelo e2e).
+- Exceção: BR-08 no modo interativo mantém `BreathCounter` (os pontos são o próprio controle).
+- Encerramento: `phaseLabel = "Retorne à sua respiração natural."` (`RETURN_TO_NATURAL`, `src/data/labels.ts`), sem instrução auxiliar.
+
 ## Máquina de estados da sessão
 
-`configuration → preparation → initial-transition (5 s, opcional) → running ⇄ paused → closing (5 s) → completed | interrupted`
+`configuration → preparation → initial-transition (5 s, opcional; omitida nos inícios do launcher) → running ⇄ paused → closing (5 s) → completed | interrupted`
 
 - `SessionController` (`src/engines/runtime.ts`) é o único dono do estado, do relógio e do motor. Há **no máximo um controlador ativo**: criar um novo descarta o anterior.
 - **Tempo efetivo** (`effectiveMs`) só avança em `running`, a partir de diferenças de um relógio monotônico (`performance.now`). Preparação, pausa, transição e encerramento nunca contam.

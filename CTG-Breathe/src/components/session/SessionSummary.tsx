@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { RotateCcw } from "lucide-react";
+import { RETURN_TO_NATURAL } from "@/data/labels";
 import { EmotionAssessment } from "./EmotionAssessment";
 import type { SessionSummary as Summary, EmotionalAssessment } from "@/types";
 import { assessmentMessage } from "@/utils/assessment";
@@ -19,44 +20,28 @@ interface Props {
   onRepeat: () => void;
 }
 
-/** Resumo neutro: sem pontuação, sem cobrança por melhora, sem linguagem clínica. */
+/** Fim da prática: uma mensagem simples. Sem pontuação, sem cobrança por melhora, sem linguagem clínica. */
 export function SessionSummary({ summary, categoryHref, assessmentEnabled, before, onAfterChange, historySaved, onRepeat }: Props) {
   const [after, setAfter] = useState<number | undefined>(undefined);
   const completed = summary.state === "completed";
   const msg = assessmentMessage({ before, after } satisfies EmotionalAssessment);
 
   return (
-    <section className="panel flex w-full max-w-[36rem] flex-col gap-5 text-left" aria-labelledby="summary-title" data-testid="session-summary">
-      <div className="flex flex-col gap-2">
+    <section className="flex w-full max-w-[32rem] flex-col items-center gap-6 text-center" aria-labelledby="summary-title" data-testid="session-summary">
+      <div className="flex flex-col items-center gap-3">
         <h2 id="summary-title" className="type-page">
-          {completed ? "Sessão concluída" : "Sessão encerrada"}
+          {RETURN_TO_NATURAL}
         </h2>
-        <p className="type-body">
-          {completed
-            ? "Retorne ao seu ritmo natural e retome suas atividades quando se sentir preparado."
-            : "Tudo bem encerrar quando quiser. Retorne ao seu ritmo natural."}
+        <p className="type-secondary">
+          {completed ? "Sessão concluída" : "Sessão encerrada — tudo bem encerrar quando quiser"} ·{" "}
+          <span className="tabular" data-testid="summary-time">
+            {formatElapsed(summary.effectiveSec * 1000)}
+          </span>
         </p>
       </div>
 
-      <dl className="grid grid-cols-2 gap-3">
-        <div className="inset">
-          <dt className="type-meta">Tempo de prática</dt>
-          <dd className="type-component tabular mt-1" data-testid="summary-time">
-            {formatElapsed(summary.effectiveSec * 1000)}
-          </dd>
-        </div>
-        {summary.completedCycles !== undefined ? (
-          <div className="inset">
-            <dt className="type-meta">{summary.sequences !== undefined ? "Sequências" : "Ciclos"}</dt>
-            <dd className="type-component tabular mt-1" data-testid="summary-cycles">
-              {summary.completedCycles}
-            </dd>
-          </div>
-        ) : null}
-      </dl>
-
       {assessmentEnabled ? (
-        <div className="flex flex-col gap-3">
+        <div className="panel flex w-full flex-col gap-3 text-left">
           <EmotionAssessment
             name="after"
             legend="Como você está agora? (opcional)"
@@ -77,16 +62,13 @@ export function SessionSummary({ summary, categoryHref, assessmentEnabled, befor
 
       {historySaved ? <p className="type-meta">Registrado no histórico deste dispositivo. Você pode apagá-lo nas configurações.</p> : null}
 
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <button type="button" className="btn btn-primary" onClick={onRepeat} data-testid="repeat-button">
+      <div className="flex w-full flex-col gap-3 sm:flex-row sm:justify-center">
+        <button type="button" className="btn btn-primary btn-lg" onClick={onRepeat} data-testid="repeat-button">
           <RotateCcw size={18} aria-hidden="true" />
           Repetir
         </button>
-        <Link href={categoryHref} prefetch={false} className="btn btn-secondary" data-testid="back-to-category">
+        <Link href={categoryHref} prefetch={false} className="btn btn-secondary btn-lg" data-testid="back-to-category">
           Ver outros exercícios
-        </Link>
-        <Link href="/" prefetch={false} className="btn btn-ghost">
-          Início
         </Link>
       </div>
     </section>

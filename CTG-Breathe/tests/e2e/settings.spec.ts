@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { freezeClock, installClock, openSession, seedPrefs, seedStorage, startNow, STORAGE_HISTORY, STORAGE_PREFS } from "./helpers";
+import { freezeClock, installClock, openDetails, openSession, seedPrefs, seedStorage, startNow, STORAGE_HISTORY, STORAGE_PREFS } from "./helpers";
 
 async function finishQuickSession(page: import("@playwright/test").Page, id = "ansiedade-desacelerar") {
   await installClock(page);
@@ -83,6 +83,9 @@ test.describe("configurações e privacidade", () => {
     await seedPrefs(page, { assessmentEnabled: true });
     await installClock(page);
     await openSession(page, "ansiedade-desacelerar");
+    // Autoavaliação nunca bloqueia nem aparece na frente da prática: fica em "Informações e ajustes".
+    await expect(page.getByTestId("assessment-before")).toHaveCount(0);
+    await openDetails(page);
     await expect(page.getByTestId("assessment-before")).toBeVisible();
     await freezeClock(page);
     // pode iniciar sem responder
@@ -97,6 +100,7 @@ test.describe("configurações e privacidade", () => {
     await seedPrefs(page, { assessmentEnabled: true });
     await installClock(page);
     await openSession(page, "ansiedade-desacelerar");
+    await openDetails(page);
     await page.getByTestId("assessment-before").getByText("7", { exact: true }).click();
     await freezeClock(page);
     await startNow(page);

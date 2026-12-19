@@ -175,10 +175,10 @@ describe("BR-07 — Respiração consciente (M03)", () => {
     expect(h.c.getFrame().slew).toBeLessThanOrEqual(0.6);
   });
 
-  it("encerra com a orientação de voltar ao ambiente", () => {
+  it("encerra com a mensagem única de retorno à respiração natural", () => {
     const h = startRunning("tristeza-um-momento-comigo");
     run(h, 300_000, 500);
-    expect(h.c.getSnapshot().instruction).toBe("Volte sua atenção ao ambiente.");
+    expect(h.c.getSnapshot().phaseLabel).toBe("Retorne à sua respiração natural.");
   });
 
   it("instruções rotacionam após a última e nunca repetem a de abertura", () => {

@@ -47,7 +47,9 @@ export function useVisualFrame(
     }
     let shown: number | null = null;
     let last = performance.now();
-    const handle = (frame: VisualFrame) => {
+    let raf: number | null = null;
+
+    const step = (frame: VisualFrame) => {
       const now = performance.now();
       const dt = Math.min(0.25, (now - last) / 1000);
       last = now;
@@ -58,7 +60,32 @@ export function useVisualFrame(
       }
       applyRef.current({ level: shown, frame });
     };
+
+    // Fora da prática o controlador não emite quadros: este assentamento visual (que só termina quando
+    // a forma alcança o nível informado pelo motor) evita que ela fique "congelada" no meio de uma fase.
+    // Nunca roda durante a prática e nunca determina o tempo.
+    const settle = (frame: VisualFrame) => {
+      raf = requestAnimationFrame(() => {
+        raf = null;
+        step(frame);
+        if (shown !== null && Math.abs(frame.level - shown) > 0.002) settle(frame);
+      });
+    };
+
+    const handle = (frame: VisualFrame) => {
+      if (raf !== null) {
+        cancelAnimationFrame(raf);
+        raf = null;
+      }
+      step(frame);
+      if (!frame.running && shown !== null && Math.abs(frame.level - shown) > 0.002) settle(frame);
+    };
+
     handle(controller.getFrame());
-    return controller.subscribeFrame(handle);
+    const unsubscribe = controller.subscribeFrame(handle);
+    return () => {
+      unsubscribe();
+      if (raf !== null) cancelAnimationFrame(raf);
+    };
   }, [controller, staticLevel, staticTrace]);
 }

@@ -18,6 +18,8 @@ BR-06 e BR-10 permanecem **reservados** (não implementados; `RESERVED_PROTOCOL_
 | BR-11 | Respiração com relaxamento muscular | M05 | natural — I 4 s / E 6 s | 5/10/15 min | não | adaptação funcional |
 | BR-12 | Respiração com acolhimento emocional | M06 | natural | 5/10 min | não | indireto |
 
+Além das durações da coluna, **todos** os protocolos aceitam **30 s** e **1 min** (V1.1, `src/data/durations.ts`), sem alterar a cadência. BR-09, BR-11 e BR-12 usam um subconjunto de etapas nessas durações (`quickSteps`).
+
 Legenda do respaldo: ver "Classificação de evidência" abaixo. "Cadência" mostra o ritmo padrão e os alternativos autorizados.
 
 ## Motores

@@ -1,6 +1,6 @@
 import { phaseLabels } from "@/data/labels";
 import type { EngineType, PacingType, SequenceStep } from "@/types";
-import { getRhythm } from "./config";
+import { getRhythm, resolveSteps } from "./config";
 import { PhaseCycler, phaseLevel } from "./cycler";
 import { StepSchedule } from "./schedule";
 import type { EngineAction, EngineContext, EngineLogic, EngineView } from "./types";
@@ -20,8 +20,8 @@ export class StepEngine implements EngineLogic {
     protected readonly ctx: EngineContext,
     readonly engine: EngineType,
   ) {
-    const steps = ctx.protocol.steps;
-    if (!steps || steps.length === 0) throw new Error(`Protocolo ${ctx.protocol.id} sem etapas`);
+    const steps = resolveSteps(ctx.protocol, ctx.config.completion);
+    if (steps.length === 0) throw new Error(`Protocolo ${ctx.protocol.id} sem etapas`);
     if (ctx.targetMs === undefined) throw new Error(`${engine} requer sessão por tempo`);
     this.steps = steps;
     this.schedule = new StepSchedule(

@@ -1,4 +1,4 @@
-import { phaseLabels } from "@/data/labels";
+import { RETURN_TO_NATURAL } from "@/data/labels";
 import type {
   PauseReason,
   SessionConfiguration,
@@ -297,8 +297,21 @@ export class SessionController {
   getSnapshot = (): SessionRuntime => this.snapshot;
 
   getFrame(): VisualFrame {
-    const f = this.logic.view(this.effMs).frame;
-    return { ...f, running: this._state === "running" || this._state === "closing" };
+    // Fora da prática (pausa, acomodação, encerramento) a forma volta suavemente ao repouso neutro:
+    // nenhuma fase é "congelada" no meio e nenhuma cadência é sugerida.
+    if (this._state !== "running") {
+      return {
+        level: 0.5,
+        slew: 0.45,
+        phase: "natural",
+        phaseProgress: 0,
+        trace: 0,
+        cycleProgress: 0,
+        running: this._state === "closing",
+        ambient: true,
+      };
+    }
+    return { ...this.logic.view(this.effMs).frame, running: true };
   }
 
   private emitFrame(): void {
@@ -345,7 +358,6 @@ export class SessionController {
     const targetMs = this.ctx.targetMs;
     const targetCycles = this.ctx.targetCycles;
     const st = this._state;
-    const closingMessage = this.ctx.content.closing[0];
 
     let progress = 0;
     if (targetMs !== undefined) progress = Math.min(1, eff / targetMs);
@@ -371,8 +383,8 @@ export class SessionController {
       phaseRemainingSec = undefined;
     } else if (st === "closing" || st === "completed" || st === "interrupted") {
       phase = "natural";
-      phaseLabel = phaseLabels.natural;
-      instruction = closingMessage ?? "Retorne ao seu ritmo natural.";
+      phaseLabel = RETURN_TO_NATURAL;
+      instruction = "";
       phaseRemainingSec = undefined;
     }
 
@@ -398,7 +410,6 @@ export class SessionController {
       manualNextLabel: view.manualNextLabel,
       groundingActive: view.groundingActive,
       transitionRemainingSec,
-      closingMessage,
     };
   }
 

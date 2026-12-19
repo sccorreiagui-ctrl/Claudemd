@@ -5,11 +5,11 @@ import Link from "next/link";
 import { AppFooter } from "@/components/layout/AppFooter";
 import { AppHeader } from "@/components/layout/AppHeader";
 import { useTheme } from "@/components/layout/ThemeProvider";
-import { defaultConfiguration, getBundle } from "@/engines/config";
+import { getBundle, launcherConfiguration, withQuickStart } from "@/engines/config";
 import { usePreferences } from "@/hooks/usePreferences";
-import type { SessionConfiguration } from "@/types";
+import type { SessionCompletionCondition, SessionConfiguration } from "@/types";
 import { SessionRunner } from "./SessionRunner";
-import { SessionSetup } from "./SessionSetup";
+import { SessionLauncher } from "./SessionLauncher";
 
 /** Fluxo da sessão: configuração → execução → resumo. Rotas inválidas nunca chegam aqui. */
 export function SessionScreen({ sessionId }: { sessionId: string }) {
@@ -29,10 +29,13 @@ export function SessionScreen({ sessionId }: { sessionId: string }) {
     window.scrollTo(0, 0);
   }, [stage]);
 
-  const config = useMemo<SessionConfiguration | null>(
-    () => (bundle ? { ...defaultConfiguration(sessionId, { preferredDuration: prefs.preferredDuration }), ...overrides } : null),
-    [bundle, sessionId, prefs.preferredDuration, overrides],
-  );
+  // Padrões da tela de exercício (início direto): retenções desligadas e contagem mental. Retenções só entram por
+  // escolha explícita em "Informações e ajustes".
+  const config = useMemo<SessionConfiguration | null>(() => {
+    if (!bundle) return null;
+    const merged: SessionConfiguration = { ...launcherConfiguration(sessionId, { preferredDuration: prefs.preferredDuration }), ...overrides };
+    return { ...merged, holds: merged.holds ?? false };
+  }, [bundle, sessionId, prefs.preferredDuration, overrides]);
 
   if (!bundle || !config) {
     return (
@@ -55,7 +58,7 @@ export function SessionScreen({ sessionId }: { sessionId: string }) {
         before={prefs.assessmentEnabled ? before : undefined}
         categoryHref={categoryHref}
         onRepeat={() => {
-          // Nova sessão sempre volta à configuração: retenções exigem nova escolha explícita.
+          // Nova sessão sempre volta ao início: as retenções voltam a ser desligadas e exigem nova escolha explícita.
           if (bundle.protocol.safety.requiresExplicitRetentionConsent) setOverrides((o) => ({ ...o, holds: undefined }));
           setBefore(undefined);
           setStage("setup");
@@ -68,15 +71,18 @@ export function SessionScreen({ sessionId }: { sessionId: string }) {
     <>
       <AppHeader back={{ href: categoryHref, label: `Voltar para ${bundle.category.name}` }} />
       <main className="container-narrow flex flex-col gap-6 pb-6 pt-4" id="conteudo">
-        <SessionSetup
+        <SessionLauncher
           bundle={bundle}
           config={config}
           onChange={(patch) => setOverrides((o) => ({ ...o, ...patch }))}
           assessmentEnabled={prefs.assessmentEnabled}
           before={before}
           onBeforeChange={setBefore}
-          onStart={() => {
-            setRunConfig({ ...config, reducedMotion });
+          reducedMotion={reducedMotion}
+          preferredDuration={prefs.preferredDuration}
+          onStart={(completion: SessionCompletionCondition) => {
+            // Começa direto: sem etapa de acomodação e sem configuração obrigatória.
+            setRunConfig(withQuickStart(config, completion, reducedMotion));
             setStage("run");
           }}
         />

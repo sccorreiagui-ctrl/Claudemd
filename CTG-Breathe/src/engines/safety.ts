@@ -1,3 +1,4 @@
+import { isQuickDuration } from "@/data/durations";
 import type { SessionConfiguration } from "@/types";
 import { allowedAnimations, allowedPacings, allowedRhythms, getBundle } from "./config";
 
@@ -62,9 +63,12 @@ export function validateConfiguration(config: SessionConfiguration, requireConse
 
   // Conclusão (tempo ou ciclos)
   if (config.completion.kind === "time") {
-    const min = config.completion.durationSec / 60;
-    if (!Number.isInteger(min) || !protocol.availableDurations.includes(min)) {
-      errors.push({ code: "duration-not-allowed", message: `Duração de ${min} min não autorizada para ${protocol.id}.` });
+    const sec = config.completion.durationSec;
+    const min = sec / 60;
+    // 30 s e 1 min valem para todos os protocolos; as demais durações vêm de cada protocolo.
+    const allowed = isQuickDuration(sec) || (Number.isInteger(min) && protocol.availableDurations.includes(min));
+    if (!allowed) {
+      errors.push({ code: "duration-not-allowed", message: `Duração de ${sec} s não autorizada para ${protocol.id}.` });
     }
   } else {
     if (!protocol.cycleOptions) {

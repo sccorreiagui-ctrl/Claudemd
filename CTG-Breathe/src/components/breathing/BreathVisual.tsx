@@ -2,12 +2,8 @@
 
 import type { SessionController } from "@/engines/runtime";
 import type { AnimationType, SessionRuntime } from "@/types";
-import { AmbientVisual } from "./AmbientVisual";
-import { BodyRelaxationMap } from "./BodyRelaxationMap";
-import { BoxBreathingVisual } from "./BoxBreathingVisual";
+import { BloomVisual } from "./BloomVisual";
 import { BreathCounter } from "./BreathCounter";
-import { BreathingOrb } from "./BreathingOrb";
-import { BreathingWave } from "./BreathingWave";
 
 interface Props {
   animation: AnimationType;
@@ -17,25 +13,13 @@ interface Props {
   dim?: boolean;
 }
 
-/** Seleciona o visual do protocolo. Os visuais são intercambiáveis e não afetam o tempo. */
+/**
+ * Visual único do CTG Breathe: a flor de pétalas acompanha o quadro do motor em qualquer técnica.
+ * Técnicas sem cadência (respiração natural, orientações sequenciais) recebem a forma em repouso.
+ * Única exceção: a contagem interativa (BR-08), que precisa mostrar a sequência de 1 a 9.
+ */
 export function BreathVisual({ animation, controller, runtime, reducedMotion, dim }: Props) {
-  switch (animation) {
-    case "orb":
-      return <BreathingOrb controller={controller} reducedMotion={reducedMotion} />;
-    case "orb-two-step":
-      return <BreathingOrb controller={controller} reducedMotion={reducedMotion} twoStep />;
-    case "box":
-      return <BoxBreathingVisual controller={controller} />;
-    case "wave":
-      return <BreathingWave controller={controller} reducedMotion={reducedMotion} />;
-    case "counter":
-      return runtime?.count ? <BreathCounter count={runtime.count} /> : null;
-    case "body-map":
-      return <BodyRelaxationMap active={runtime?.step?.region} />;
-    case "none":
-      return null;
-    case "ambient":
-    default:
-      return <AmbientVisual dim={dim} />;
-  }
+  if (animation === "none") return null;
+  if (runtime?.count?.interactive) return <BreathCounter count={runtime.count} />;
+  return <BloomVisual controller={controller} reducedMotion={reducedMotion} dim={dim} />;
 }
